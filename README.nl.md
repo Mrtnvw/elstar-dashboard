@@ -1,0 +1,227 @@
+# Elstar dashboard
+
+[English](README.md) · **Nederlands**
+
+Een rustig dashboard in glasstijl voor Home Assistant, dat zichzelf vult met jouw eigen kamers. Een voor je telefoon en een voor je grote scherm, met het gevoel van een app die op het apparaat thuishoort.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/hero-dark.webp">
+  <img src="images/hero-light.webp" alt="Elstar Desktop op een groot scherm met Elstar Mobile ernaast">
+</picture>
+
+- **Niets om in te vullen.** Elstar leest je ruimtes en apparaten en bouwt zelf de kamers, de lampen, het klimaat, de energie en de agenda. Geen YAML om te kopiëren, geen entiteiten om op te zoeken.
+- **Je ziet hoe het ervoor staat, geen muur van knoppen.** De bediening zit achter een tik.
+- **Het beweegt als een app.** Pop-ups groeien uit de kaart die je aanraakt, het vlak in de tabbalk glijdt mee en schakelaars reageren meteen.
+- **Licht, donker, Engels en Nederlands**, allemaal helemaal af.
+
+Alle afbeeldingen tonen een verzonnen huis, met de Engelse versie. Het dashboard zelf volgt de taal van je Home Assistant.
+
+**Op deze pagina:** [Wat het anders maakt](#wat-het-anders-maakt) · [Wat je ziet](#wat-je-ziet) · [Hoe het voelt](#hoe-het-voelt) · [Wat je nodig hebt](#wat-je-nodig-hebt) · [Installeren](#installeren) · [Je startpagina](#maak-het-je-startpagina) · [Naar je hand zetten](#zet-het-naar-je-hand) · [Stijlboek (Engels)](docs/style-guide.md) · [Updates](#updates) · [Vragen](#vragen)
+
+## Wat het anders maakt
+
+**Het meldt zich alleen als er iets te melden is.** Is alles goed, dan zie je één groene regel: "Alles in orde". Staat er een raam open, is een rookmelder offline of is een lekkagesensor nat, dan maakt die regel plaats voor wat je aandacht vraagt. Het ernstigste staat bovenaan, met de ruimte erbij. Lege batterijen wachten op een stille grijze regel. Wat nu aanstaat, zoals een timer, muziek of de zonnepanelen, zie je als kleine chips die verdwijnen zodra het stopt.
+
+**Het doet nooit alsof.** Een sensor die offline is, staat er als offline en niet als "dicht" of "veilig". Een agenda die niet bereikbaar is, wordt genoemd in plaats van een lege dag te tonen. Een schakelaar die geen antwoord krijgt, veert terug en vertelt waarom, met een knop om het opnieuw te proberen.
+
+**Kleur betekent iets.** Oranje is warmte of aandacht, amber is licht, blauw is kou of stroom, groen is goed en rood is gevaar. Een instelling die gewoon een instelling is, blijft grijs. Zo is één blik genoeg.
+
+**Twee dashboards, elk gemaakt voor zijn scherm.** De telefoonversie is één kolom die je met je duim bedient. De grote versie heeft een glazen zijbalk met de klok, het weer en wie er thuis is, en daarnaast tot drie kolommen. Ze delen dezelfde onderdelen, dus je hoeft niets twee keer te leren. Je voegt één dashboard toe, en dat toont de versie die bij het scherm past.
+
+**Het blijft van jou, en het blijft bij.** Het dashboard bouwt zichzelf elke keer dat je het opent. Je keuzes staan in je eigen Home Assistant, dus een update overschrijft ze nooit, en een nieuwe lamp verschijnt vanzelf.
+
+## Wat je ziet
+
+![Elstar Mobile in licht: thuis, een kamer, energie en klimaat](images/phone-light.webp)
+
+| Scherm | Wat er staat |
+|---|---|
+| **Thuis** | Begroeting en weer, wie er thuis is, stroom, temperatuur en lampen, wat nu aanstaat, status, klimaat, de eerstvolgende dag in je agenda en je kamers |
+| **Energie** | Waar je stroom op dit moment vandaan komt en heen gaat, de totalen van vandaag, wat het meeste gebruikt en een grafiek van de laatste 24 uur |
+| **Klimaat** | Elke thermostaat, de temperatuur en luchtvochtigheid per kamer en een grafiek |
+| **Agenda** | De komende twee weken uit al je agenda's, en je takenlijsten |
+| **Meer** | Alle lampen, status, automatiseringen, je eigen modi zoals Vakantie, en onderhoud |
+
+Een scherm dat niets te tonen heeft, wordt weggelaten. Geen agenda betekent geen tab Agenda.
+
+**Tik op een kamer** en hij opent met alles erin: scènes, klimaat, ramen, lampen, gordijnen, media, apparaten en automatiseringen, in de volgorde waarin je ze gebruikt. De scène die je het laatst koos, blijft opgelicht.
+
+![Een kamer op een groot scherm](images/desktop-room.webp)
+
+![Energie op een groot scherm in donker](images/desktop-energy.webp)
+
+![Elstar Mobile in donker: thuis, een kamer, agenda en meer](images/phone-dark.webp)
+
+## Hoe het voelt
+
+![Van tab wisselen, een kamer openen, een schakelaar en vasthouden om te herstarten](images/motion.gif)
+
+- **Tabs glijden.** Het vlak vertrekt zodra je tikt en komt aan terwijl het scherm wisselt. De beweging die je het vaakst ziet, is de rustigste.
+- **Pop-ups groeien** uit de kaart waarop je tikte, dus je weet waar ze vandaan komen.
+- **Schakelaars reageren meteen** en veren zacht op hun plek. Je wacht nooit tot de lamp zich meldt.
+- **Vasthouden om te herstarten.** Home Assistant herstarten kost 1,2 seconde vasthouden. Laat je los, dan gebeurt er niets. Daarna toont een balk de voortgang tot het echt terug is.
+- **Klaar is klaar.** Een vinkje verschijnt pas als alle lampen echt uit zijn.
+- **Knoppen zijn makkelijk te raken.** Om kleine knoppen zit onzichtbare ruimte.
+- **Elk scherm heeft zijn eigen licht**, dus je weet waar je bent voordat je de titel hebt gelezen. Op een groot scherm volgt de weerkaart de zon, en het regent er als het regent.
+
+Vraagt je apparaat om minder beweging, minder doorzichtigheid of meer contrast? Elstar volgt dat. Je kunt de animaties ook uitzetten in de instellingen.
+
+De gedachte erachter, met elke kleur, maat en beweging, staat in het [stijlboek](docs/style-guide.md) (in het Engels).
+
+## Wat je nodig hebt
+
+Home Assistant 2026.11 of nieuwer, en deze onderdelen uit de Marketplace ervan (in oudere versies heet die HACS):
+
+| Naam | | Wat het hier doet |
+|---|---|---|
+| [button-card](https://github.com/custom-cards/button-card) | **nodig** | tekent de kaarten |
+| [Bubble Card](https://github.com/Clooos/Bubble-Card) | **nodig** | opent de pop-ups |
+| [Elstar theme](https://github.com/Mrtnvw/elstar-theme) | aanbevolen | de juiste kleuren in licht en donker |
+| [Plotly Graph Card](https://github.com/dbuezas/lovelace-plotly-graph-card) | mooier met | de grafieken van temperatuur en stroom |
+| [Calendar Card Pro](https://github.com/alexpfau/calendar-card-pro) | mooier met | het scherm Agenda |
+| [Power Flow Card Plus](https://github.com/flixlix/power-flow-card-plus) | mooier met | waar stroom vandaan komt en heen gaat |
+| [Kiosk Mode](https://github.com/NemesisRE/kiosk-mode) | mooier met | verbergt het menu van Home Assistant |
+
+Installeer ze allemaal om precies te krijgen wat je op de afbeeldingen ziet. Zonder de onderdelen met "mooier met" werkt Elstar ook: het gebruikt dan de grafiek en agenda van Home Assistant zelf, of laat dat deel weg. Voeg je er later een toe, dan wordt die vanzelf gebruikt.
+
+De Marketplace installeert deze niet voor je. Ontbreekt er een die nodig is, dan zegt het dashboard welke, met een link.
+
+## Installeren
+
+Elke link opent je eigen Home Assistant. Kies daar **Installeren**. De eerste keer laat de Marketplace zien waar je op moet letten.
+
+1. [button-card](https://my.home-assistant.io/redirect/hacs_repository/?owner=custom-cards&repository=button-card&category=plugin)
+2. [Bubble Card](https://my.home-assistant.io/redirect/hacs_repository/?owner=Clooos&repository=Bubble-Card&category=plugin)
+3. [Elstar theme](https://my.home-assistant.io/redirect/hacs_repository/?owner=Mrtnvw&repository=elstar-theme&category=theme)
+4. [Elstar dashboard](https://my.home-assistant.io/redirect/hacs_repository/?owner=Mrtnvw&repository=elstar-dashboard&category=plugin)
+5. Als je wilt: [Plotly Graph Card](https://my.home-assistant.io/redirect/hacs_repository/?owner=dbuezas&repository=lovelace-plotly-graph-card&category=plugin), [Calendar Card Pro](https://my.home-assistant.io/redirect/hacs_repository/?owner=alexpfau&repository=calendar-card-pro&category=plugin), [Power Flow Card Plus](https://my.home-assistant.io/redirect/hacs_repository/?owner=flixlix&repository=power-flow-card-plus&category=plugin) en [Kiosk Mode](https://my.home-assistant.io/redirect/hacs_repository/?owner=NemesisRE&repository=kiosk-mode&category=plugin)
+
+Link 3 en 4 voegen dit project toe als aangepaste repository. Daarvoor vraagt Home Assistant je eenmalig om een GitHub-account te koppelen. Open de link daarna opnieuw.
+
+## Voeg het dashboard toe
+
+1. **Herlaad de pagina** na het installeren. Sluit op een telefoon de app en open hem opnieuw.
+2. Ga naar **Instellingen > Dashboards** en kies **Dashboard toevoegen**.
+3. Scrol naar **Community-dashboards**, kies **Elstar** en dan **Aanmaken**. Je vindt het in de zijbalk.
+
+![Het venster Dashboard toevoegen in het Engels, met Elstar onder Community dashboards](images/add-dashboard.webp)
+
+**Zie je dat kopje niet?** Het bestaat alleen als er een communitydashboard is geïnstalleerd. Controleer dus of Elstar dashboard is geïnstalleerd, en herlaad de pagina nog een keer.
+
+Het dashboard gebruikt het Elstar-thema vanzelf zodra dat is geïnstalleerd. Je hoeft geen thema te kiezen in je profiel.
+
+| Dashboard | Wat het toont |
+|---|---|
+| **Elstar** | de telefoonversie op een klein scherm, de grote versie vanaf 1000 px breed. Het wisselt als je een tablet draait |
+| **Elstar Mobile** | altijd de telefoonversie |
+| **Elstar Desktop** | altijd de grote versie |
+
+## Maak het je startpagina
+
+Zo opent Home Assistant met Elstar, op elk apparaat:
+
+1. Open [je profiel](https://my.home-assistant.io/redirect/profile/), of klik op je naam onderaan de zijbalk.
+2. Kies **Uiterlijk**.
+3. Kies bij **Dashboard** voor **Elstar**.
+
+Dit doe je één keer. Home Assistant bewaart deze keuze bij je account en niet bij het apparaat, dus ze geldt op je telefoon en op je computer. Daar is het dashboard **Elstar** voor: het kiest op elk apparaat de juiste versie.
+
+- **Voor iedereen thuis:** ga naar **Instellingen > Dashboards**, open het menu naast Elstar en kies **Stel in als standaard**. Dat geldt voor iedereen die zelf geen dashboard heeft gekozen.
+- **Een apparaat dat altijd dezelfde versie moet tonen**, zoals een tablet aan de muur: geef het een eigen gebruiker en kies in dat profiel **Elstar Mobile** of **Elstar Desktop**.
+
+## Het toont wat er in je ruimtes staat
+
+Deel je apparaten in bij **Instellingen > Ruimtes, labels en zones**. Elke ruimte wordt een kamer.
+
+- Noem een lamp "Keuken plafond" in de ruimte "Keuken", en je ziet "Plafond".
+- Geef een ruimte een icoon, en de kamer gebruikt het.
+- Verborgen entiteiten blijven verborgen.
+- Energie komt uit het energiedashboard van Home Assistant, als je dat hebt ingesteld.
+- Scènes, automatiseringen, thermostaten en sensoren staan in de ruimte waaraan ze zijn toegewezen.
+
+De statuskaart let op rook-, gas-, koolmonoxide- en lekkagemelders, op deuren en ramen, en op batterijen onder 20%. **Het is een weergave, geen alarm.** Blijf voor je veiligheid een echt alarm en meldingen gebruiken.
+
+## Zet het naar je hand
+
+Onder **Meer > Dashboard instellen** pas je het dashboard aan zonder code. Alles is optioneel.
+
+| Instelling | Naam in YAML | Zonder keuze |
+|---|---|---|
+| Naam | `name` | Thuis |
+| Weer | `weather_entity` | je eerste weerentiteit |
+| Binnentemperatuur | `indoor_entity` | de eerste kamer met een thermostaat |
+| Vermogen van het net nu | `power_entity` | uit het energiedashboard |
+| Vermogen van de zonnepanelen nu | `solar_entity` | uit het energiedashboard |
+| Vermogen van de batterij nu | `battery_entity` | uit het energiedashboard |
+| Stroomprijs | `price_entity` | niet getoond |
+| Agenda's | `calendars` | allemaal |
+| Takenlijsten | `todo` | allemaal |
+| Schakelaars die als modus onder Meer staan | `modes` | geen |
+| Mensen | `people` | iedereen met een gevolgd apparaat |
+| Aantal kamertegels | `room_tiles` | 4 |
+| Ruimtes die vooraan staan | `area_order` | op verdieping, dan op naam |
+| Ruimtes verbergen | `hide_areas` | geen |
+| Entiteiten verbergen | `hide` | geen |
+| Starten in kioskmodus | `hide_header` | uit |
+| Kioskschakelaar delen tussen apparaten | `kiosk_entity` | elk apparaat heeft zijn eigen |
+| Animaties | `animations` | aan |
+
+### Kioskmodus
+
+Met [Kiosk Mode](https://github.com/NemesisRE/kiosk-mode) geïnstalleerd verbergt een schakelaar onder **Meer** het menu en de zijbalk van Home Assistant, alleen op dat apparaat. Wil je hem liever delen? Maak een schakelaarhelper en kies die in de instellingen.
+
+Heb je jezelf buitengesloten? Zet `?disable_km` achter het adres, en het menu is terug.
+
+### Je eigen kaarten
+
+In de ruwe configuratie-editor kun je eigen inhoud toevoegen. `links` zet extra links in de zijbalk van de grote versie. Ook `language` (`en` of `nl`), `background` en `energy: false` staan daar.
+
+```yaml
+strategy:
+  type: custom:elstar
+  extra_cards:              # op het scherm Thuis
+    - type: custom:button-card
+      template: th          # de glazen kaart
+      entity: sensor.washing_machine
+      custom_fields:
+        c: |
+          [[[ const h = variables.h;
+              return h.row('mdi:washing-machine', h.C.blue, 'Wasmachine', entity.state, '', false); ]]]
+  extra_views:              # na de ingebouwde schermen
+    - title: Tuin
+      path: garden
+      cards: []
+```
+
+Het [stijlboek](docs/style-guide.md#build-your-own-card) laat zien welke bouwstenen je kunt gebruiken, zodat jouw kaart eruitziet alsof hij er altijd al was.
+
+## Updates
+
+Updates verschijnen onder **Instellingen > Updates**, net als alle andere. Je instellingen staan in je eigen dashboard, dus een update overschrijft ze nooit. Herlaad de pagina na het bijwerken.
+
+Kies niet voor **Controle overnemen** als je updates wilt blijven krijgen: daarmee wordt het dashboard een vaste kopie.
+
+## Vragen
+
+**Werkt het op een tablet?** Ja. **Elstar** toont de telefoonversie als je hem rechtop houdt, en de grote versie als daar ruimte voor is.
+
+**Kunnen mijn telefoon en mijn computer met een ander dashboard openen?** Niet met één account: Home Assistant gebruikt op al je apparaten dezelfde startpagina. **Elstar** lost dat op door zich aan het scherm aan te passen.
+
+**Werkt het op Android en Windows?** Het is een gewone webpagina in Home Assistant, dus ja. Het is ontworpen voor een iPhone en een Mac en gebruikt het lettertype van je eigen apparaat, dus letters kunnen er iets anders uitzien.
+
+**Verstuurt Elstar iets?** Nee. Het draait in je browser en praat alleen met je eigen Home Assistant.
+
+**Ontbreekt er iets of gaat er iets mis?** Open een [issue](https://github.com/Mrtnvw/elstar-dashboard/issues), met je versie van Home Assistant en een afbeelding. Controleer die eerst op namen en adressen. Nederlands mag.
+
+## Gebouwd op
+
+[button-card](https://github.com/custom-cards/button-card) (MIT) en [Bubble Card](https://github.com/Clooos/Bubble-Card) (MIT), en als je ze installeert [Plotly Graph Card](https://github.com/dbuezas/lovelace-plotly-graph-card), [Calendar Card Pro](https://github.com/alexpfau/calendar-card-pro), [Power Flow Card Plus](https://github.com/flixlix/power-flow-card-plus) en [Kiosk Mode](https://github.com/NemesisRE/kiosk-mode). Je installeert ze apart. Ze zitten niet in dit pakket en hebben elk hun eigen licentie.
+
+## Vermeldingen
+
+- Elstar is een onafhankelijk project van de community. Het is niet gemaakt, goedgekeurd of ondersteund door Apple, Home Assistant of de Open Home Foundation.
+- iPhone en Mac zijn merken van Apple Inc. Home Assistant is een merk van zijn eigenaar. De namen staan hier alleen om te zeggen waar dit mee werkt.
+- Dit project bevat geen lettertypen, iconen, afbeeldingen of code van Apple. Tekst gebruikt het lettertype dat al op je apparaat staat. Iconen worden bij naam opgevraagd uit Material Design Icons, dat in Home Assistant zit.
+- Het ontwerp is door een mens geleid en de code is geschreven met hulp van Claude, een AI-model van Anthropic.
+
+MIT-licentie, zie [LICENSE](LICENSE). Bij verschillen geldt de [Engelse beschrijving](README.md).

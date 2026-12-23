@@ -25,6 +25,8 @@ Every picture on this page is taken from the dashboard itself, with made-up data
 | Background | three spots of colour under a veil of 64% background colour | the same spots at full strength on a dark ground |
 | Pop-up | rises from the bottom, 130 px free at the end for the tab bar | centred, 620 px wide, 28 px free at the end |
 
+The dashboard **Elstar** shows the phone version on a small screen and the large version from 1000 px wide. A new part has to work in both.
+
 **Order of the home view:** greeting, people, three key figures, what is on now, status, climate, calendar, rooms. On a large screen the people move to the sidebar, and a weather card takes their place.
 
 **Order in a room:** title with the key figures, scenes, climate and openings, lights, covers, media, devices, automations. What you use most is at the top.

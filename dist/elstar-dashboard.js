@@ -1,8 +1,9 @@
 /**
  * Elstar dashboard for Home Assistant
- * Two dashboard strategies that build a glass-style dashboard from your own areas:
+ * Dashboard strategies that build a glass-style dashboard from your own areas:
+ *   custom:elstar          picks one of the two below by the width of the screen
  *   custom:elstar-mobile   one column, floating tab bar
- *   custom:elstar-desktop  sidebar, up to four columns
+ *   custom:elstar-desktop  sidebar and up to three columns
  *
  * No build step: this file is the source. MIT licence, see LICENSE.
  * Needs button-card and Bubble Card. Colours come from the Elstar theme, with built-in fallbacks.
@@ -1514,18 +1515,26 @@ border:.5px solid var(--${ID}-line,rgba(255,255,255,.26));box-shadow:var(--${ID}
   define(`${ID}-time`, Time);
   define(`${ID}-strategy-editor`, Editor);
 
-  for (const [kind, desktop, description] of [
-    ['mobile', false, 'Glass-style dashboard for phones, such as an iPhone. Fills itself from your areas.'],
-    ['desktop', true, 'Glass-style dashboard with a sidebar for large screens, such as a Mac. Fills itself from your areas.'],
+  // Home Assistant keeps one default dashboard per user, the same on every device. So the first one picks the version that fits the screen.
+  const WIDE = matchMedia('(min-width: 1000px)');
+  window.customStrategies = window.customStrategies || [];
+  for (const [type, name, isWide, icon, description] of [
+    [ID, NAME, () => WIDE.matches, 'mdi:home-variant', 'Glass-style dashboard that fills itself from your areas. Shows the phone or the large version, whichever fits your screen.'],
+    [`${ID}-mobile`, `${NAME} Mobile`, () => false, 'mdi:cellphone', 'Always the version for phones, such as an iPhone.'],
+    [`${ID}-desktop`, `${NAME} Desktop`, () => true, 'mdi:monitor', 'Always the version with a sidebar for large screens, such as a Mac.'],
   ]) {
-    define(`ll-strategy-dashboard-${ID}-${kind}`, class extends HTMLElement {
-      static async generate(config, hass) { return generate(config, hass, desktop); }
+    define(`ll-strategy-dashboard-${type}`, class extends HTMLElement {
+      static async generate(config, hass) { return generate(config, hass, isWide()); }
       static async getConfigElement() { return document.createElement(`${ID}-strategy-editor`); }
-      static getCreateSuggestions() { return { title: NAME, icon: desktop ? 'mdi:monitor' : 'mdi:cellphone' }; }
+      static getCreateSuggestions() { return { title: NAME, icon }; }
       static get registryDependencies() { return ['entities', 'devices', 'areas', 'floors']; }
     });
-    window.customStrategies = window.customStrategies || [];
-    window.customStrategies.push({ type: `${ID}-${kind}`, strategyType: 'dashboard', name: `${NAME} ${kind === 'mobile' ? 'Mobile' : 'Desktop'}`, description, documentationURL: DOCS });
+    window.customStrategies.push({ type, strategyType: 'dashboard', name, description, documentationURL: DOCS });
   }
+  // A tablet that is turned or a window that is resized gets the other version, but never while someone is editing.
+  WIDE.addEventListener('change', () => {
+    const root = dashboardRoot(), l = root?.lovelace;
+    if (l && !l.editMode && l.rawConfig?.strategy?.type === `custom:${ID}`) root.dispatchEvent(new CustomEvent('config-refresh', { bubbles: true, composed: true }));
+  });
   console.info(`%c ${NAME} dashboard ${VERSION} `, 'background:#0A84FF;color:#fff;border-radius:6px');
 })();

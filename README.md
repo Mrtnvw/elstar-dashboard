@@ -1,5 +1,9 @@
 # Elstar dashboard
 
+<!-- ha-marketplace:exclude-start -->
+**English** · [Nederlands](README.nl.md)
+<!-- ha-marketplace:exclude-end -->
+
 A calm, glass-style dashboard for Home Assistant that fills itself from your own rooms. One for your phone, one for your large screen, with the feel of an app that belongs on the device.
 
 <picture>
@@ -14,7 +18,7 @@ A calm, glass-style dashboard for Home Assistant that fills itself from your own
 
 All pictures show an invented home.
 
-**On this page:** [What makes it different](#what-makes-it-different) · [What you see](#what-you-see) · [How it feels](#how-it-feels) · [What you need](#what-you-need) · [Install](#install) · [Make it yours](#make-it-yours) · [Style guide](docs/style-guide.md) · [Updates](#updates) · [Questions](#questions)
+**On this page:** [What makes it different](#what-makes-it-different) · [What you see](#what-you-see) · [How it feels](#how-it-feels) · [What you need](#what-you-need) · [Install](#install) · [Your start page](#make-it-your-start-page) · [Make it yours](#make-it-yours) · [Style guide](docs/style-guide.md) · [Updates](#updates) · [Questions](#questions)
 
 ## What makes it different
 
@@ -24,7 +28,7 @@ All pictures show an invented home.
 
 **Colour means something.** Orange is heat or attention, amber is light, blue is cold or power, green is fine, red is danger. A setting that is simply a setting stays grey. So one glance is enough.
 
-**Two dashboards, each made for its screen.** The phone version is one column you can use with one thumb. The large version has a glass sidebar with the clock, the weather and who is home, and up to three columns of content next to it. They share the same parts, so you never have to learn anything twice.
+**Two dashboards, each made for its screen.** The phone version is one column you can use with one thumb. The large version has a glass sidebar with the clock, the weather and who is home, and up to three columns of content next to it. They share the same parts, so you never have to learn anything twice. Add one dashboard, and it shows the version that fits the screen.
 
 **It stays yours, and up to date.** The dashboard builds itself every time it opens. Your choices are kept in your own Home Assistant, so an update never overwrites them, and a new lamp appears by itself.
 
@@ -87,7 +91,7 @@ The Marketplace does not install these for you. If a required one is missing, th
 <!-- ha-marketplace:exclude-start -->
 ## Install
 
-Each link opens your own Home Assistant. Choose **Download** there.
+Each link opens your own Home Assistant. Choose **Install** there. The first time, the Marketplace shows what to be careful with.
 
 1. [button-card](https://my.home-assistant.io/redirect/hacs_repository/?owner=custom-cards&repository=button-card&category=plugin)
 2. [Bubble Card](https://my.home-assistant.io/redirect/hacs_repository/?owner=Clooos&repository=Bubble-Card&category=plugin)
@@ -95,24 +99,43 @@ Each link opens your own Home Assistant. Choose **Download** there.
 4. [Elstar dashboard](https://my.home-assistant.io/redirect/hacs_repository/?owner=Mrtnvw&repository=elstar-dashboard&category=plugin)
 5. If you like: [Plotly Graph Card](https://my.home-assistant.io/redirect/hacs_repository/?owner=dbuezas&repository=lovelace-plotly-graph-card&category=plugin), [Calendar Card Pro](https://my.home-assistant.io/redirect/hacs_repository/?owner=alexpfau&repository=calendar-card-pro&category=plugin), [Power Flow Card Plus](https://my.home-assistant.io/redirect/hacs_repository/?owner=flixlix&repository=power-flow-card-plus&category=plugin) and [Kiosk Mode](https://my.home-assistant.io/redirect/hacs_repository/?owner=NemesisRE&repository=kiosk-mode&category=plugin)
 
-Links 3 and 4 add this project as a custom repository. That asks you to connect a GitHub account once.
+Links 3 and 4 add this project as a custom repository. For that, Home Assistant asks you to connect a GitHub account, once. After connecting, open the link again.
 <!-- ha-marketplace:exclude-end -->
 
 ## Add the dashboard
 
-1. **Reload the page** after the downloads. On a phone, close the app and open it again.
+1. **Reload the page** after installing. On a phone, close the app and open it again.
 2. Go to **Settings > Dashboards** and choose **Add dashboard**.
-3. Scroll down to **Community dashboards** and pick **Elstar Mobile** or **Elstar Desktop**.
+3. Scroll down to **Community dashboards**, pick **Elstar** and choose **Create**. You find it in the sidebar.
 
 ![The window Add dashboard, with Elstar under Community dashboards](images/add-dashboard.webp)
 
-**Don't see that heading?** It exists only when a community dashboard is installed. So check that Elstar dashboard is downloaded, and reload the page once more. In another language it has another name: in Dutch it is "Community-dashboards".
+**Don't see that heading?** It exists only when a community dashboard is installed. So check that Elstar dashboard is installed, and reload the page once more. In another language it has another name: in Dutch it is "Community-dashboards".
 
-The dashboard uses the Elstar theme by itself once that is installed. You don't have to change your profile.
+The dashboard uses the Elstar theme by itself once that is installed. You don't have to choose a theme in your profile.
+
+| Dashboard | What it shows |
+|---|---|
+| **Elstar** | the phone version on a small screen, the large version from 1000 px wide. It switches when you turn a tablet |
+| **Elstar Mobile** | always the phone version |
+| **Elstar Desktop** | always the large version |
+
+## Make it your start page
+
+So that Home Assistant opens with Elstar, on every device:
+
+1. Open [your profile](https://my.home-assistant.io/redirect/profile/), or click your name at the bottom of the sidebar.
+2. Choose **Appearance**.
+3. At **Dashboard**, pick **Elstar**.
+
+You do this once. Home Assistant keeps this choice with your account, not with the device, so it counts on your phone and on your computer. That is what the dashboard **Elstar** is for: it picks the right version on each of them.
+
+- **For everyone at home:** go to **Settings > Dashboards**, open the menu next to Elstar and choose **Set as default**. It counts for everyone who has not chosen a dashboard of their own.
+- **One device that must always show the same version**, such as a tablet on the wall: give it its own user, and pick **Elstar Mobile** or **Elstar Desktop** in that user's profile.
 
 ## It shows what your areas contain
 
-Assign your devices to areas under **Settings > Areas**. Every area becomes a room.
+Assign your devices to areas under **Settings > Areas, labels & zones**. Every area becomes a room.
 
 - Name a lamp "Kitchen ceiling" in the area "Kitchen", and it shows as "Ceiling".
 - Give an area an icon, and the room uses it.
@@ -159,7 +182,7 @@ In the raw configuration editor you can add your own content. `links` puts extra
 
 ```yaml
 strategy:
-  type: custom:elstar-mobile
+  type: custom:elstar
   extra_cards:              # shown on the home view
     - type: custom:button-card
       template: th          # the glass card
@@ -184,7 +207,9 @@ Don't use **Take control** if you want to keep getting updates: that turns the d
 
 ## Questions
 
-**Can I use the phone version on a tablet?** Yes. The large version is made for 1000 px and wider, the phone version for anything smaller.
+**Does it work on a tablet?** Yes. **Elstar** shows the phone version when you hold it upright, and the large version when there is room for it.
+
+**Can my phone and my computer open with a different dashboard?** Not with one account: Home Assistant uses the same start page on all your devices. **Elstar** solves that by adapting to the screen.
 
 **Does it work on Android and Windows?** It is an ordinary web page inside Home Assistant, so yes. It is designed for an iPhone and a Mac, and uses the font of your own device, so letters may look a little different.
 
