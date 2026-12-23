@@ -99,7 +99,7 @@ Each link opens your own Home Assistant. Choose **Install** there. The first tim
 4. [Elstar dashboard](https://my.home-assistant.io/redirect/hacs_repository/?owner=Mrtnvw&repository=elstar-dashboard&category=plugin)
 5. If you like: [Plotly Graph Card](https://my.home-assistant.io/redirect/hacs_repository/?owner=dbuezas&repository=lovelace-plotly-graph-card&category=plugin), [Calendar Card Pro](https://my.home-assistant.io/redirect/hacs_repository/?owner=alexpfau&repository=calendar-card-pro&category=plugin), [Power Flow Card Plus](https://my.home-assistant.io/redirect/hacs_repository/?owner=flixlix&repository=power-flow-card-plus&category=plugin) and [Kiosk Mode](https://my.home-assistant.io/redirect/hacs_repository/?owner=NemesisRE&repository=kiosk-mode&category=plugin)
 
-Links 3 and 4 add this project as a custom repository. For that, Home Assistant asks you to connect a GitHub account, once. After connecting, open the link again.
+**Links 3 and 4 have one step more:** Home Assistant first asks whether to add this project as a custom repository. Choose **Add**, and then **Install**. If it asks you to connect a GitHub account, do that once and open the link again.
 <!-- ha-marketplace:exclude-end -->
 
 ## Add the dashboard
