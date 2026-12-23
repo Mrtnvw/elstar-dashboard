@@ -97,7 +97,7 @@ Elstar has a few layers, from back to front.
 | View | Spots of colour | Ground on large screens |
 |---|---|---|
 | Home | `#5E8BFF` `#B76BE0` `#FF8E6E` | `#1E2A6E` to `#4A2470` |
-| Energy | `#1DA277` `#B07C1D` `#1E86BC` | `#0E3B4A` to `#2C4A1E` |
+| Energy | `#1DA277` `#A8751A` `#1E86BC` | `#0E3B4A` to `#2C4A1E` |
 | Climate | `#FF9F5A` `#E0546B` `#5E7BFF` | `#3A1C3F` to `#1C2A5E` |
 | Calendar | `#C86DD7` `#FF6F91` `#6E8BFF` | `#3B1D5A` to `#5A1D3E` |
 | More | `#7D8BA6` `#5E6BFF` `#4FC3B8` | `#1C2230` to `#2A2F4A` |
@@ -210,7 +210,7 @@ Only what is on or running at this moment. When nothing is, the whole row disapp
 
 ![Status card](images/status.webp)
 
-Nothing wrong is one green line. Otherwise there is a line per point, the most serious one first: red for danger and failure, orange for attention. A sensor called "Smoke" does not tell you where to look, so the room is added when the name does not contain it. Maintenance, such as low batteries, stays on one grey line that shows what fits and ends with "+2 more".
+Nothing wrong is one green line. Otherwise there is a line per point, the most serious one first: red for danger and failure, orange for attention. A sensor called "Smoke" does not tell you where to look, so the room is added when the name does not contain it. Maintenance, such as low batteries, stays in one grey line that names the first and ends with "+2 more".
 
 ### System card
 
@@ -222,13 +222,15 @@ For a system with several parts: the status on the card, the controls in the pop
 
 ![Calendar card](images/agenda.webp)
 
-The next day that has something on it, with every event of that day. All-day events come first. A calendar that can't be reached is named, instead of showing "Nothing planned".
+Today and tomorrow, each with its own heading. Today shows five events at most and tomorrow three, followed by "+3 more". Only when both days are empty does the card show the next day that has something on it. All-day events come first. An event that is going on says "Now", and one that lasts longer says until when: "to Fri 25".
+
+A calendar that can't be reached keeps the events it had. When a second try fails too, the card names it, instead of showing "Nothing planned".
 
 ### Room tile
 
 ![Room tiles](images/rooms.webp)
 
-A room and its light. The lamp button acts, the rest of the tile opens the room. With the light on, the whole tile takes on a touch of amber: 10% in light mode, 7% in dark. A small badge appears only for an exception: a door or window is open, or the room is heating. Two next to each other, four in total by default; other rooms are rows below.
+A room and its light. The lamp button acts, the rest of the tile opens the room. The tile is made of the same glass as the other cards. With the light on, the glass takes on a touch of amber: 10% in light mode, 7% in dark. A small badge appears only for an exception: a door or window is open, or the room is heating. Two next to each other, four in total by default; other rooms are rows below.
 
 ### Scene pills
 
@@ -246,7 +248,7 @@ Lights, thermostats, covers and fans use Home Assistant's own tile card, so they
 
 ![Lock](images/lock.webp)
 
-A lock is a row of its own: green when it is locked, orange when it is not. One tap locks it, unlocking takes 1.2 seconds of holding. A lock that needs a code keeps Home Assistant's tile, which asks for the code.
+A lock is a row of its own: green when it is locked, orange when it is not. The name has the next step under it ("Hold to unlock", "Tap to lock") and the state on the right. One tap locks it, unlocking takes 1.2 seconds of holding. Let go too soon and it says "Released, still locked". A lock that needs a code keeps Home Assistant's tile, which asks for the code.
 
 ### Graph
 
@@ -281,6 +283,7 @@ Everything about one room or system. It starts with its own title and key figure
 - A **tap** on a card with an arrow opens a pop-up or a view. A tap on a row with a value opens the details. A lamp button, tile or switch acts.
 - **Holding does nothing**, except where it is the confirmation: unlocking a door and restarting Home Assistant take 1.2 seconds of holding.
 - **Ask for confirmation only for something you rarely do or that has large effects**, such as unlocking a door, all lights off or a restart. Never for lights, scenes and other things you use every day.
+- **"Lights on" and "All lights off" are about the house itself.** Lights in an outdoor area, such as the garden, don't count. They stay in their own room and in the list of all lights.
 - **At least 44 px to hit.** A smaller button has invisible room around it.
 - With a screen reader or voice control, holding is replaced by a normal question.
 

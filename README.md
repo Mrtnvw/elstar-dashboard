@@ -38,7 +38,7 @@ All pictures show an invented home.
 
 | View | What is there |
 |---|---|
-| **Home** | Greeting and weather, who is home, power, temperature and lights, what is on now, status, climate, the next day in your calendar and your rooms |
+| **Home** | Greeting and weather, who is home, power, temperature and lights, what is on now, status, climate, today and tomorrow in your calendar and your rooms |
 | **Energy** | Where your power comes from and goes to at this moment, today's totals, what uses the most, and a graph of the last 24 hours |
 | **Climate** | Every thermostat, the temperature and humidity in the other rooms, and a graph |
 | **Calendar** | The next two weeks from all your calendars, and your to-do lists |
@@ -165,6 +165,7 @@ Under **More > Dashboard settings** you change the dashboard without any code. E
 | Number of room tiles | `room_tiles` | 4 |
 | Rooms to show first | `area_order` | by floor, then by name |
 | Rooms to hide | `hide_areas` | none |
+| Outdoor areas: their lights don't count for "Lights on" and "All lights off" | `outdoor_areas` | none |
 | Entities to hide | `hide` | none |
 | Start in kiosk mode | `hide_header` | off |
 | Share the kiosk switch between devices | `kiosk_entity` | each device has its own |

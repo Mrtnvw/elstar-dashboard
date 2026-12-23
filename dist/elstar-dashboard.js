@@ -33,15 +33,15 @@
       update_1: 'update available', about: 'About', now: 'Now', sunrise: 'sunrise', sunset: 'sunset', closed: 'closed',
       temperature: 'Temperature', humidity: 'Humidity', on: 'on', room_temps: 'Temperature per room', other_rooms: 'Other rooms', turn_off_all: 'All lights off',
       turn_off_confirm: 'Turn off every light in the house?',
-      calendar: 'Calendar', today: 'Today', tomorrow: 'Tomorrow', all_day: 'All day', nothing_planned: 'Nothing planned', unreachable: '{x} can’t be reached', todo: 'To do',
+      calendar: 'Calendar', today: 'Today', tomorrow: 'Tomorrow', all_day: 'All day', nothing_planned: 'Nothing planned', unreachable: '{x} can’t be reached', unreachable_all: 'Can’t be reached', until: 'to {x}', till: 'till {x}', event: 'Event', todo: 'To do',
       all_lights: 'All lights', lamps_on: 'lights on', lamp_on: 'light on', modes: 'Modes', upkeep: 'Maintenance and setup', last24: 'Last 24 hours', period: 'Period',
-      price_now: 'Electricity price now', grid: 'Grid', solar: 'Solar', battery: 'Battery', from_grid: 'From the grid', to_grid: 'Returned', using: 'Using power now', using_none: 'No appliance is using power',
+      price_now: 'Electricity price now', grid: 'Grid', solar: 'Solar', no_sun: 'No sun', battery: 'Battery', from_grid: 'From the grid', to_grid: 'Returned', using: 'Using power now', using_none: 'No appliance is using power',
       charging: 'Charging', discharging: 'Discharging', heats: 'Heating', room: 'Room', playing: 'playing', cleaning: 'cleaning', unlocked: 'unlocked', armed: 'on', timer: 'timer', backup: 'Backup', no_backup: 'No automatic backup found', more_n: 'more',
       kiosk: 'Kiosk mode', kiosk_on: 'Menu and sidebar are hidden', kiosk_off: 'Full menu visible', kiosk_need: 'Needs Kiosk Mode from the Marketplace',
       edit: 'Dashboard settings', edit_sub: 'Rooms, sensors and animations',
       restart: 'Restart Home Assistant', restart_ask: 'Restart Home Assistant? The dashboard and automations are unavailable for about a minute.', restart_rest: 'Asks for confirmation first',
       hold: { rest: 'Hold to restart', hold: 'Keep holding…', off: 'Released, nothing happened', busy: 'Restarting…', done: 'Connected again', fail: 'Restarting did not work' },
-      lock: { is: { locked: 'Locked', unlocked: 'Unlocked', locking: 'Locking…', unlocking: 'Unlocking…', open: 'Open', opening: 'Opening…', jammed: 'Jammed' }, rest: 'Hold to unlock', tap: 'Tap to lock', ask: 'Unlock {x}?', hold: 'Keep holding…', off: 'Released, still locked', busy: 'Unlocking…' },
+      lock: { is: { locked: 'Locked', unlocked: 'Unlocked', locking: 'One moment', unlocking: 'One moment', open: 'Open', opening: 'One moment', jammed: 'Jammed' }, rest: 'Hold to unlock', tap: 'Tap to lock', ask: 'Unlock {x}?', hold: 'Keep holding…', off: 'Released, still locked', busy: 'One moment' },
       say: { silent: 'no response. The switch is back where it was.', again: 'Retry' },
       missing: 'This dashboard needs one more thing',
       missing_text: 'Install these dashboard cards from Settings > Marketplace (HACS on older versions) and reload the page:',
@@ -63,15 +63,15 @@
       update_1: 'update beschikbaar', about: 'Over', now: 'Nu', sunrise: 'zon op', sunset: 'zon onder', closed: 'dicht',
       temperature: 'Temperatuur', humidity: 'Luchtvochtigheid', on: 'aan', room_temps: 'Temperatuur per ruimte', other_rooms: 'Andere ruimtes', turn_off_all: 'Alle lampen uit',
       turn_off_confirm: 'Alle lampen in huis uitzetten?',
-      calendar: 'Agenda', today: 'Vandaag', tomorrow: 'Morgen', all_day: 'Hele dag', nothing_planned: 'Niets gepland', unreachable: '{x} niet bereikbaar', todo: 'Te doen',
+      calendar: 'Agenda', today: 'Vandaag', tomorrow: 'Morgen', all_day: 'Hele dag', nothing_planned: 'Niets gepland', unreachable: '{x} niet bereikbaar', unreachable_all: 'Niet bereikbaar', until: 't/m {x}', till: 'tot {x}', event: 'Afspraak', todo: 'Te doen',
       all_lights: 'Alle lampen', lamps_on: 'lampen aan', lamp_on: 'lamp aan', modes: 'Modi', upkeep: 'Onderhoud en instellingen', last24: 'Afgelopen 24 uur', period: 'Periode',
-      price_now: 'Stroomprijs nu', grid: 'Net', solar: 'Zon', battery: 'Batterij', from_grid: 'Van het net', to_grid: 'Teruggeleverd', using: 'Verbruikers nu', using_none: 'Geen apparaat verbruikt stroom',
-      charging: 'Laadt op', discharging: 'Levert', heats: 'Verwarmt', room: 'Kamer', playing: 'speelt', cleaning: 'zuigt', unlocked: 'van slot', armed: 'aan', timer: 'timer', backup: 'Back-up', no_backup: 'Geen automatische back-up gevonden', more_n: 'meer',
+      price_now: 'Stroomprijs nu', grid: 'Net', solar: 'Zon', no_sun: 'Geen zon', battery: 'Batterij', from_grid: 'Van het net', to_grid: 'Teruggeleverd', using: 'Verbruikers nu', using_none: 'Geen apparaat verbruikt stroom',
+      charging: 'Laadt op', discharging: 'Levert', heats: 'Verwarmt', room: 'Kamer', playing: 'speelt', cleaning: 'zuigt', unlocked: 'niet op slot', armed: 'aan', timer: 'timer', backup: 'Back-up', no_backup: 'Geen automatische back-up gevonden', more_n: 'meer',
       kiosk: 'Kioskmodus', kiosk_on: 'Menu en zijbalk zijn verborgen', kiosk_off: 'Volledig menu zichtbaar', kiosk_need: 'Vraagt Kiosk Mode uit de Marketplace',
       edit: 'Dashboard instellen', edit_sub: 'Ruimtes, sensoren en animaties',
       restart: 'Home Assistant herstarten', restart_ask: 'Home Assistant herstarten? Het dashboard en alle automatiseringen zijn dan ongeveer een minuut niet beschikbaar.', restart_rest: 'Vraagt eerst om bevestiging',
       hold: { rest: 'Houd ingedrukt om te herstarten', hold: 'Blijf vasthouden…', off: 'Losgelaten, er is niets gebeurd', busy: 'Bezig met herstarten…', done: 'Weer verbonden', fail: 'Herstarten is niet gelukt' },
-      lock: { is: { locked: 'Op slot', unlocked: 'Van slot', locking: 'Gaat op slot…', unlocking: 'Gaat van slot…', open: 'Open', opening: 'Gaat open…', jammed: 'Geblokkeerd' }, rest: 'Houd ingedrukt om te ontgrendelen', tap: 'Tik om op slot te doen', ask: '{x} ontgrendelen?', hold: 'Blijf vasthouden…', off: 'Losgelaten, nog op slot', busy: 'Bezig met ontgrendelen…' },
+      lock: { is: { locked: 'Op slot', unlocked: 'Niet op slot', locking: 'Even geduld', unlocking: 'Even geduld', open: 'Open', opening: 'Even geduld', jammed: 'Geblokkeerd' }, rest: 'Houd ingedrukt om te openen', tap: 'Tik om op slot te doen', ask: '{x} ontgrendelen?', hold: 'Blijf vasthouden…', off: 'Losgelaten, nog op slot', busy: 'Even geduld' },
       say: { silent: 'geen reactie. De schakelaar staat terug.', again: 'Opnieuw' },
       missing: 'Dit dashboard heeft nog iets nodig',
       missing_text: 'Installeer deze dashboardkaarten via Instellingen > Marketplace (HACS op oudere versies) en ververs de pagina:',
@@ -110,7 +110,7 @@
 .unit{font-size:17px;font-weight:600;color:var(--secondary-text-color)}
 .lbl{font-size:13px;color:var(--secondary-text-color);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .cap{font-size:13px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--secondary-text-color)}
-.three{display:flex;gap:12px;margin:10px 0 0 46px}@container (max-width:320px){.three{margin-left:6px}}
+.three{display:flex;gap:4px;margin:10px 0 0 clamp(0px,calc(100% - 282px),46px)}
 .maint{font-size:13px;line-height:18px;color:var(--secondary-text-color);margin:10px 0 0 46px;white-space:normal}
 #container>div{min-width:0}
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){ha-card[style*="blur("]{background:${CARD}!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
@@ -245,6 +245,7 @@
   function readHome(hass, cfg) {
     const hide = new Set([].concat(cfg.hide || []));
     const hideAreas = new Set([].concat(cfg.hide_areas || []));
+    const outside = new Set([].concat(cfg.outdoor_areas || []));
     const reg = hass.entities || {};
     const areaOf = (id) => reg[id]?.area_id || hass.devices?.[reg[id]?.device_id]?.area_id;
     const dc = (id) => hass.states[id]?.attributes.device_class;
@@ -286,7 +287,8 @@
     }
     const placed = (list) => Object.fromEntries(list.filter((id) => where[id]).map((id) => [id, where[id]]));
     return {
-      placed, areas, weather, lights: areas.flatMap((x) => x.lights), climate: areas.flatMap((x) => x.climate),
+      placed, areas, weather, lights: areas.filter((x) => !outside.has(x.id)).flatMap((x) => x.lights), // "lights on" and "all off" are about the house itself
+      climate: areas.flatMap((x) => x.climate),
       people: cfg.people || (tracked.length ? tracked : persons),
       danger: dom(visible, 'binary_sensor').filter((id) => DANGER.includes(dc(id))),
       openings: dom(visible, 'binary_sensor').filter((id) => OPENING.includes(dc(id))),
@@ -373,7 +375,7 @@
       const cur = parseFloat(h.a(e, 'current_temperature')), set = parseFloat(h.a(e, 'temperature'));
       return `<div style="flex:1;min-width:0"><div class="sb">${h.esc(nm)}</div><div style="font-size:15px;line-height:20px;font-weight:600;color:var(--primary-text-color)">${isNaN(cur) ? '–' : h.deg(cur)} <span style="white-space:nowrap;font-size:13px;font-weight:400;color:var(--secondary-text-color)">/ ${h.s(e) === 'off' || isNaN(set) ? d.t.off : h.deg(set)}</span></div></div>`;
     });
-    return `${head}<div style="container-type:inline-size"><div class="three">${cells.join('')}</div></div>`;
+    return `${head}<div class="three">${cells.join('')}</div>`;
   }, { c: home.areas.flatMap((x) => x.climate.map((e) => [e, x.name])), t: { climate: t.climate, heating: t.heating, cooling: t.cooling, idle: t.idle, off: t.off } },
   { tap_action: go('climate') });
 
@@ -408,19 +410,34 @@
   const DAY_COLORS = ['#AF52DE', '#0A84FF', '#FF375F', '#FF9F0A', '#30B0C7', '#34C759', '#5856D6', '#A2845E'];
   const agenda = (home, t) => ({
     type: `custom:${ID}-agenda`, grid_options: { columns: 'full' }, calendars: home.calendars,
-    texts: { calendar: t.calendar, nothing_planned: t.nothing_planned, unreachable: t.unreachable, today: t.today, tomorrow: t.tomorrow, now: t.now, all_day: t.all_day },
+    texts: { calendar: t.calendar, nothing_planned: t.nothing_planned, unreachable: t.unreachable, unreachable_all: t.unreachable_all, until: t.until, till: t.till, event: t.event, more_n: t.more_n, today: t.today, tomorrow: t.tomorrow, now: t.now, all_day: t.all_day },
   });
-  const agendaCard = (events, down, t) => btn('th', (h, d) => {
-    const now = new Date();
-    const E = (d.events || []).map((x) => ({ ...x, st: new Date(x.st), en: new Date(x.en) })).filter((x) => x.en > now).map((x) => ({ ...x, dd: Math.max(0, h.days(x.st)) }));
+  // Today and tomorrow. Only when both are empty, the first day that has something.
+  const agendaCard = (events, down, t, count) => btn('th', (h, d) => {
+    const now = new Date(), soft = (c) => `color-mix(in srgb, ${c} 55%, var(--primary-text-color))`;
     const names = d.down.map((e) => h.name(e)).join(', '), lost = names ? d.t.unreachable.replace('{x}', names) : '';
-    if (!E.length) return h.row('mdi:calendar-blank', lost ? h.C.grey : h.C.purple, d.t.calendar, d.events ? lost || d.t.nothing_planned : '', '', true);
-    const first = Math.min(...E.map((x) => x.dd)), L = E.filter((x) => x.dd === first).sort((p, q) => (q.all - p.all) || (p.st - q.st));
-    const on = new Date(); on.setDate(on.getDate() + first);
-    const lab = first === 0 ? d.t.today : first === 1 ? d.t.tomorrow : h.day(on), more = first < 2 ? ` · ${h.day(on)}` : '';
-    const rows = L.map((x) => `<div style="display:flex;align-items:center;gap:10px;margin-top:6px"><span class="dot" style="background:${x.c}"></span><span class="sb" style="flex:0 0 64px">${x.all ? d.t.all_day : x.st <= now ? d.t.now : h.hm(x.st)}</span><span class="nm" style="flex:1 1 auto">${h.esc(x.m)}</span></div>`).join('');
-    return `<div class="row" style="align-items:flex-start">${h.ic('mdi:calendar', h.C.purple)}<div class="tx"><div class="nm" style="font-weight:600;margin-top:7px">${h.esc(lab)}<span style="font-weight:400;color:var(--secondary-text-color)">${h.esc(more)}</span></div>${rows}${lost ? `<div class="sb" style="margin-top:6px">${h.esc(lost)}</div>` : ''}</div><ha-icon class="chev" style="margin-top:8px" icon="mdi:chevron-right"></ha-icon></div>`;
-  }, { events, down, t }, { tap_action: go('calendar') });
+    const E = (d.events || []).map((x) => ({ ...x, st: new Date(x.st), en: new Date(x.en) })).filter((x) => x.en > now)
+      .map((x) => ({ ...x, dd: Math.max(0, h.days(x.st)), ed: h.days(new Date(Math.max(+x.st, x.en - 1))) }))
+      .sort((p, q) => p.dd - q.dd || q.all - p.all || p.st - q.st);
+    if (!E.length) return h.row(lost ? 'mdi:calendar-alert' : 'mdi:calendar-blank', lost ? h.C.orange : h.C.purple, d.t.calendar, !d.events ? '' : d.down.length === d.count ? d.t.unreachable_all : lost || d.t.nothing_planned, '', true);
+    const short = (x) => `${h.day(x, { weekday: 'short' }).toLowerCase()} ${x.getDate()}`, date = (x) => (d.t.until.startsWith('t/m') ? short(x) : h.cap(short(x)));
+    const time = (x) => {
+      if (x.all) return x.ed > x.dd ? d.t.until.replace('{x}', date(new Date(x.en - 1))) : d.t.all_day;
+      if (x.st > now) return h.hm(x.st);
+      return x.ed > 0 ? d.t.until.replace('{x}', date(x.en)) : h.days(x.st) < 0 ? d.t.till.replace('{x}', h.hm(x.en)) : d.t.now;
+    };
+    const line = (x) => `<div style="display:flex;align-items:center;gap:10px;margin-top:6px"><span class="dot" style="background:${x.c}"></span><span class="sb" style="flex:0 0 64px">${h.esc(time(x))}</span><span class="nm" style="flex:1 1 auto">${h.esc(x.m || d.t.event)}</span></div>`;
+    const head = (n, i) => {
+      const on = new Date(); on.setDate(on.getDate() + n);
+      return `<div class="nm" style="font-weight:600;margin-top:${i ? 12 : 7}px">${h.esc(n === 0 ? d.t.today : n === 1 ? d.t.tomorrow : h.day(on))}${n < 2 ? `<span style="font-weight:400;color:var(--secondary-text-color)"> · ${h.esc(h.day(on))}</span>` : ''}</div>`;
+    };
+    const days = E[0].dd < 2 ? [0, 1].filter((n) => E.some((x) => x.dd === n)) : [E[0].dd];
+    const blocks = days.map((n, i) => {
+      const all = E.filter((x) => x.dd === n), max = i ? 3 : 5, some = all.length > max + 1 ? all.slice(0, max) : all; // never "+1 more", that line could hold the event itself
+      return head(n, i) + some.map(line).join('') + (all.length > some.length ? `<div class="sb" style="margin:4px 0 0 18px">+${all.length - some.length} ${d.t.more_n}</div>` : '');
+    }).join('');
+    return `<div class="row" style="align-items:flex-start">${h.ic('mdi:calendar', h.C.purple)}<div class="tx">${blocks}${lost ? `<div class="sb" style="margin-top:8px;white-space:normal;color:${soft(h.C.orange)}">${h.esc(lost)}</div>` : ''}</div><ha-icon class="chev" style="margin-top:8px" icon="mdi:chevron-right"></ha-icon></div>`;
+  }, { events, down, t, count }, { tap_action: go('calendar') });
 
   // ---------------------------------------------------------------- graphs
   // Drawn by Plotly Graph Card when it is installed, otherwise by Home Assistant's own cards.
@@ -487,12 +504,13 @@
   };
   const roomData = (x, t, tile) => ({ name: x.name, icon: x.icon, temp: x.temp, lights: x.lights, on: t.light_on, off: t.light_off, tile });
 
-  const roomTile = (x, t) => {
+  const roomTile = (x, t, desktop) => {
+    const pane = (c) => (desktop ? `color-mix(in srgb, ${c} var(--th-glass, 80%), transparent)` : mix(c, 74));
     const lit = (yes, no) => `[[[ return ${JSON.stringify(x.lights)}.some((e) => states[e] && states[e].state === 'on') ? '${yes}' : '${no}'; ]]]`;
     return {
       type: 'custom:button-card', template: 'th', tap_action: pop(x.hash), grid_options: { columns: 6 },
       styles: {
-        card: css({ height: '126px', padding: '14px', background: lit(`color-mix(in srgb, ${v('amber')} var(--th-lit, 10%), ${CARD})`, CARD) }),
+        card: css({ height: '126px', padding: '14px', background: lit(pane(`color-mix(in srgb, ${v('amber')} var(--th-lit, 10%), ${CARD})`), pane(CARD)) }),
         grid: css({ 'grid-template-areas': '"btn bdg" "txt txt"', 'grid-template-columns': '44px 1fr', 'grid-template-rows': '1fr auto' }),
         custom_fields: { btn: css({ 'align-self': 'start' }), bdg: css({ 'justify-self': 'end', 'align-self': 'start' }), txt: css({ 'justify-self': 'stretch', 'text-align': 'left' }) },
       },
@@ -519,14 +537,14 @@
     };
   };
 
-  const rooms = (home, cfg, t, wall) => {
+  const rooms = (home, cfg, t, desktop) => {
     const n = Number.isInteger(cfg.room_tiles) ? cfg.room_tiles : 4;
     const withLight = home.areas.filter((x) => x.lights.length);
     let tiles = withLight.slice(0, n);
     if (tiles.length % 2 && home.areas.length > tiles.length && tiles.length > 1) tiles = tiles.slice(0, -1);
     const rest = home.areas.filter((x) => !tiles.includes(x));
     if (!home.areas.length) return [btn('thp', (h, d) => h.row('mdi:floor-plan', h.C.blue, d.a, '', '', false) + `<div class="sb" style="white-space:normal;margin:4px 0 0 46px">${h.esc(d.b)}</div>`, { a: t.empty, b: t.empty_text })];
-    return [caption(t.rooms, wall), ...tiles.map((x) => roomTile(x, t)),
+    return [caption(t.rooms, true), ...tiles.map((x) => roomTile(x, t, desktop)),
       ...(rest.length ? [group(rest.map((x) => rowOf(ROOM_SUB, roomData(x, t, false), pop(x.hash))))] : [])];
   };
 
@@ -781,11 +799,11 @@
           ...(c.power.devices.length ? { individual: c.power.devices.slice(0, 2).map((x, i) => ({ entity: x.e, name: x.n, icon: c.hass.states[x.e]?.attributes.icon || 'mdi:power-plug', color: ['#FF9F0A', '#0A84FF'][i], display_zero: false })) } : {}),
         },
       }, { css: '.label{max-width:108px!important;margin:0 -14px!important}' })] : [];
-      const W = (e, icon, color, name, plus, minus) => rowOf((h, d) => { const w = h.pw(d.e); return h.row(d.i, w ? h.C[d.c] : h.C.grey, d.n, w > 0 ? d.p : w < 0 ? d.m : '', w === undefined ? '–' : h.watt(Math.abs(w)).join(' '), false); }, { e, i: icon, c: color, n: name, p: plus, m: minus }, { action: 'more-info', entity: e });
+      const W = (e, icon, color, name, plus, minus, none = '') => rowOf((h, d) => { const w = h.pw(d.e); return h.row(d.i, w ? h.C[d.c] : h.C.grey, d.n, w > 0 ? d.p : w < 0 ? d.m : w === 0 ? d.z : '', w === undefined ? '–' : h.watt(Math.abs(w)).join(' '), false); }, { e, i: icon, c: color, n: name, p: plus, m: minus, z: none }, { action: 'more-info', entity: e });
       const rows = [
         ...(P ? [rowOf((h, d) => h.row('mdi:cash-multiple', h.C.blue, d.n, '', h.ok(d.e) ? `${h.num(h.n(d.e), 2)} ${h.a(d.e, 'unit_of_measurement') || ''}` : '–', false), { e: P, n: t.price_now }, { action: 'more-info', entity: P })] : []),
         ...(grid ? [W(grid, 'mdi:transmission-tower', 'blue', t.grid, t.from_grid, t.to_grid)] : []),
-        ...(solar ? [W(solar, 'mdi:solar-power-variant', 'amber', t.solar, '', '')] : []),
+        ...(solar ? [W(solar, 'mdi:solar-power-variant', 'amber', t.solar, '', '', t.no_sun)] : []),
         ...(battery ? [W(battery, 'mdi:home-battery-outline', 'green', t.battery, t.discharging, t.charging)] : []),
       ];
       const using = c.power.devices.length ? [cap(t.using), btn('th', (h, d) => {
@@ -856,7 +874,7 @@
   // Every view has its own three spots of colour, and a dark ground under them on large screens.
   const WALL = {
     home: ['#5E8BFF', '#B76BE0', '#FF8E6E', '#1E2A6E', '#4A2470'],
-    energy: ['#1DA277', '#B07C1D', '#1E86BC', '#0E3B4A', '#2C4A1E'],
+    energy: ['#1DA277', '#A8751A', '#1E86BC', '#0E3B4A', '#2C4A1E'],
     climate: ['#FF9F5A', '#E0546B', '#5E7BFF', '#3A1C3F', '#1C2A5E'],
     calendar: ['#C86DD7', '#FF6F91', '#6E8BFF', '#3B1D5A', '#5A1D3E'],
     more: ['#7D8BA6', '#5E6BFF', '#4FC3B8', '#1C2230', '#2A2F4A'],
@@ -1399,34 +1417,37 @@ border:.5px solid var(--${ID}-line,rgba(255,255,255,.26));box-shadow:var(--${ID}
       if (key !== this._key) { this._key = key; this._load(); }
     }
     get hass() { return this._hass; }
-    connectedCallback() { let n = 0; this._timer = setInterval(() => (++n % 5 ? this._draw() : this._load()), 6e4); this._load(); }
+    connectedCallback() { let n = 0; this._timer = setInterval(() => (++n % 15 && !this._late ? this._draw() : this._load()), 6e4); this._load(); }
     disconnectedCallback() { clearInterval(this._timer); }
     getCardSize() { return 2; }
-    // Two weeks from today, for every calendar at once. One that fails is named on the card; the others still show.
+    // Two weeks from today, for every calendar at once, again every 15 minutes and whenever a calendar changes.
+    // A calendar that fails keeps the events it had. After a second try, a minute later, the card names it.
     async _load() {
       if (!this._hass || !this.isConnected || this._busy) return;
       this._busy = true;
       const from = new Date(); from.setHours(0, 0, 0, 0);
       const to = new Date(from); to.setDate(to.getDate() + 14);
-      const { calendars } = this._config, down = [], events = [];
+      const { calendars } = this._config, at = (x) => (x.dateTime ? new Date(x.dateTime) : new Date(`${x.date}T00:00:00`)).getTime();
       await Promise.all(calendars.map(async (e, i) => {
+        const had = Agenda.per[e] || (Agenda.per[e] = { fails: 0 });
         try {
           if (this._hass.states[e]?.state === 'unavailable') throw new Error('unavailable');
-          const at = (x) => (x.dateTime ? new Date(x.dateTime) : new Date(`${x.date}T00:00:00`)).getTime();
-          for (const x of await this._hass.callApi('GET', `calendars/${e}?start=${from.toISOString()}&end=${to.toISOString()}`)) {
-            events.push({ st: at(x.start), en: at(x.end), all: !x.start.dateTime, m: x.summary || '', c: DAY_COLORS[i % DAY_COLORS.length] });
-          }
-        } catch (_) { down.push(e); }
+          const list = await this._hass.callApi('GET', `calendars/${e}?start=${from.toISOString()}&end=${to.toISOString()}`);
+          had.events = list.map((x) => ({ st: at(x.start), en: at(x.end), all: !x.start.dateTime, m: x.summary || '', c: DAY_COLORS[i % DAY_COLORS.length] }));
+          had.fails = 0;
+        } catch (_) { had.fails += 1; }
       }));
       this._busy = false;
-      const next = { events: events.sort((p, q) => p.st - q.st || (p.m < q.m ? -1 : 1)), down: down.sort() };
+      const seen = calendars.map((e) => [e, Agenda.per[e]]);
+      this._late = seen.some(([, x]) => x.fails);
+      const next = { events: seen.flatMap(([, x]) => x.events || []).sort((p, q) => p.st - q.st || (p.m < q.m ? -1 : 1)), down: seen.filter(([, x]) => x.fails > 1 || !x.events).map(([e]) => e).sort() };
       if (JSON.stringify(next) === JSON.stringify(this._events)) { this._draw(); return; }
       this._events = Agenda.last[calendars.join()] = next;
       this._draw();
     }
     async _draw() {
-      const { texts } = this._config, { events, down = [] } = this._events || {};
-      const config = agendaCard(events, down, texts);
+      const { texts, calendars } = this._config, { events, down = [] } = this._events || {};
+      const config = agendaCard(events, down, texts, calendars.length);
       if (!this._card) {
         const make = (await window.loadCardHelpers()).createCardElement;
         if (this._card) return;
@@ -1440,7 +1461,7 @@ border:.5px solid var(--${ID}-line,rgba(255,255,255,.26));box-shadow:var(--${ID}
       if (this._hass) this._card.hass = this._hass;
     }
   }
-  Agenda.last = {};
+  Agenda.last = {}; Agenda.per = {};
 
   // ---------------------------------------------------------------- strategies
   const market = (repo) => `https://my.home-assistant.io/redirect/hacs_repository/?owner=${repo.split('/')[0]}&repository=${repo.split('/')[1]}&category=plugin`;
@@ -1508,14 +1529,15 @@ border:.5px solid var(--${ID}-line,rgba(255,255,255,.26));box-shadow:var(--${ID}
     { name: 'room_tiles', selector: { number: { min: 0, max: 12, mode: 'box' } } },
     { name: 'area_order', selector: { area: { multiple: true } } },
     { name: 'hide_areas', selector: { area: { multiple: true } } },
+    { name: 'outdoor_areas', selector: { area: { multiple: true } } },
     { name: 'hide', selector: { entity: { multiple: true } } },
     { name: 'hide_header', selector: { boolean: {} } },
     { name: 'kiosk_entity', selector: { entity: { filter: { domain: 'input_boolean' } } } },
     { name: 'animations', default: true, selector: { boolean: {} } },
   ];
   const LABEL = {
-    en: { name: 'Name', weather_entity: 'Weather', indoor_entity: 'Indoor temperature', power_entity: 'Power from the grid now', solar_entity: 'Solar power now', battery_entity: 'Battery power now', price_entity: 'Electricity price', calendars: 'Calendars', todo: 'To-do lists', modes: 'Switches to show as modes under More', people: 'People', room_tiles: 'Number of room tiles', area_order: 'Rooms to show first, in this order', hide_areas: 'Rooms to hide', hide: 'Entities to hide', hide_header: 'Start in kiosk mode: menu and sidebar hidden (needs Kiosk Mode)', kiosk_entity: 'Share the kiosk switch between devices through this helper', animations: 'Animations' },
-    nl: { name: 'Naam', weather_entity: 'Weer', indoor_entity: 'Binnentemperatuur', power_entity: 'Vermogen van het net nu', solar_entity: 'Vermogen van de zonnepanelen nu', battery_entity: 'Vermogen van de batterij nu', price_entity: 'Stroomprijs', calendars: 'Agenda\'s', todo: 'Takenlijsten', modes: 'Schakelaars die als modus onder Meer staan', people: 'Mensen', room_tiles: 'Aantal kamertegels', area_order: 'Ruimtes die vooraan staan, in deze volgorde', hide_areas: 'Ruimtes verbergen', hide: 'Entiteiten verbergen', hide_header: 'Starten in kioskmodus: menu en zijbalk verborgen (vraagt Kiosk Mode)', kiosk_entity: 'Kioskschakelaar delen tussen apparaten via deze helper', animations: 'Animaties' },
+    en: { name: 'Name', weather_entity: 'Weather', indoor_entity: 'Indoor temperature', power_entity: 'Power from the grid now', solar_entity: 'Solar power now', battery_entity: 'Battery power now', price_entity: 'Electricity price', calendars: 'Calendars', todo: 'To-do lists', modes: 'Switches to show as modes under More', people: 'People', room_tiles: 'Number of room tiles', area_order: 'Rooms to show first, in this order', hide_areas: 'Rooms to hide', outdoor_areas: 'Outdoor areas: their lights don\'t count for "Lights on" and "All lights off"', hide: 'Entities to hide', hide_header: 'Start in kiosk mode: menu and sidebar hidden (needs Kiosk Mode)', kiosk_entity: 'Share the kiosk switch between devices through this helper', animations: 'Animations' },
+    nl: { name: 'Naam', weather_entity: 'Weer', indoor_entity: 'Binnentemperatuur', power_entity: 'Vermogen van het net nu', solar_entity: 'Vermogen van de zonnepanelen nu', battery_entity: 'Vermogen van de batterij nu', price_entity: 'Stroomprijs', calendars: 'Agenda\'s', todo: 'Takenlijsten', modes: 'Schakelaars die als modus onder Meer staan', people: 'Mensen', room_tiles: 'Aantal kamertegels', area_order: 'Ruimtes die vooraan staan, in deze volgorde', hide_areas: 'Ruimtes verbergen', outdoor_areas: 'Buiten: deze lampen tellen niet mee bij "Lampen aan" en "Alle lampen uit"', hide: 'Entiteiten verbergen', hide_header: 'Starten in kioskmodus: menu en zijbalk verborgen (vraagt Kiosk Mode)', kiosk_entity: 'Kioskschakelaar delen tussen apparaten via deze helper', animations: 'Animaties' },
   };
   class Editor extends HTMLElement {
     setConfig(config) { this._config = config; this._draw(); }
