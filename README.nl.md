@@ -4,6 +4,10 @@
 
 Een rustig dashboard in glasstijl voor Home Assistant, dat zichzelf vult met jouw eigen kamers. Een voor je telefoon en een voor je grote scherm, met het gevoel van een app die op het apparaat thuishoort.
 
+[![Elstar installeren](images/installeren.svg)](#installeren)
+
+Vier links openen, en daarna voeg je het dashboard toe. Geen code.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/hero-dark.webp">
   <img src="images/hero-light.webp" alt="Elstar Desktop op een groot scherm met Elstar Mobile ernaast">
@@ -16,7 +20,70 @@ Een rustig dashboard in glasstijl voor Home Assistant, dat zichzelf vult met jou
 
 Alle afbeeldingen tonen een verzonnen huis, met de Engelse versie. Het dashboard zelf volgt de taal van je Home Assistant.
 
-**Op deze pagina:** [Wat het anders maakt](#wat-het-anders-maakt) · [Wat je ziet](#wat-je-ziet) · [Hoe het voelt](#hoe-het-voelt) · [Wat je nodig hebt](#wat-je-nodig-hebt) · [Installeren](#installeren) · [Je startpagina](#maak-het-je-startpagina) · [Naar je hand zetten](#zet-het-naar-je-hand) · [Stijlboek (Engels)](docs/style-guide.md) · [Updates](#updates) · [Vragen](#vragen)
+**Op deze pagina:** [Installeren](#installeren) · [Voeg het dashboard toe](#voeg-het-dashboard-toe) · [Je startpagina](#maak-het-je-startpagina) · [Wat je nodig hebt](#wat-je-nodig-hebt) · [Wat het anders maakt](#wat-het-anders-maakt) · [Wat je ziet](#wat-je-ziet) · [Hoe het voelt](#hoe-het-voelt) · [Naar je hand zetten](#zet-het-naar-je-hand) · [Stijlboek (Engels)](docs/style-guide.md) · [Updates](#updates) · [Vragen](#vragen)
+
+## Installeren
+
+Je hebt Home Assistant 2026.11 of nieuwer nodig. Elke link opent je eigen Home Assistant, in de Marketplace (in oudere versies heet die HACS). Kies daar **Installeren**. De eerste keer laat de Marketplace zien waar je op moet letten.
+
+1. [button-card](https://my.home-assistant.io/redirect/hacs_repository/?owner=custom-cards&repository=button-card&category=plugin) (verplicht)
+2. [Bubble Card](https://my.home-assistant.io/redirect/hacs_repository/?owner=Clooos&repository=Bubble-Card&category=plugin) (verplicht)
+3. [Elstar theme](https://my.home-assistant.io/redirect/hacs_repository/?owner=Mrtnvw&repository=elstar-theme&category=theme)
+4. [Elstar dashboard](https://my.home-assistant.io/redirect/hacs_repository/?owner=Mrtnvw&repository=elstar-dashboard&category=plugin)
+5. Als je wilt, voor [precies wat je op de afbeeldingen ziet](#wat-je-nodig-hebt): [Plotly Graph Card](https://my.home-assistant.io/redirect/hacs_repository/?owner=dbuezas&repository=lovelace-plotly-graph-card&category=plugin), [Calendar Card Pro](https://my.home-assistant.io/redirect/hacs_repository/?owner=alexpfau&repository=calendar-card-pro&category=plugin), [Power Flow Card Plus](https://my.home-assistant.io/redirect/hacs_repository/?owner=flixlix&repository=power-flow-card-plus&category=plugin) en [Kiosk Mode](https://my.home-assistant.io/redirect/hacs_repository/?owner=NemesisRE&repository=kiosk-mode&category=plugin)
+
+**Link 3 en 4 hebben één stap meer:** Home Assistant vraagt eerst of je dit project wilt toevoegen als aangepaste repository. Kies **Toevoegen** en daarna **Installeren**. Vraagt het om een GitHub-account te koppelen, doe dat dan één keer en open de link opnieuw.
+
+Daarna [voeg je het dashboard toe](#voeg-het-dashboard-toe).
+
+## Voeg het dashboard toe
+
+1. **Herlaad de pagina** na het installeren. Sluit op een telefoon de app en open hem opnieuw.
+2. Ga naar **Instellingen > Dashboards** en kies **Dashboard toevoegen**.
+3. Scrol naar **Community-dashboards**, kies **Elstar** en dan **Aanmaken**. Je vindt het in de zijbalk.
+
+![Het venster Dashboard toevoegen in het Engels, met Elstar onder Community dashboards](images/add-dashboard.webp)
+
+**Zie je dat kopje niet?** Het bestaat alleen als er een communitydashboard is geïnstalleerd. Controleer dus of Elstar dashboard is geïnstalleerd, en herlaad de pagina nog een keer.
+
+Het dashboard gebruikt het Elstar-thema vanzelf zodra dat is geïnstalleerd. Je hoeft geen thema te kiezen in je profiel.
+
+| Dashboard | Wat het toont |
+|---|---|
+| **Elstar** | de telefoonversie op een klein scherm, de grote versie vanaf 1000 px breed. Het wisselt als je een tablet draait |
+| **Elstar Mobile** | altijd de telefoonversie |
+| **Elstar Desktop** | altijd de grote versie |
+
+## Maak het je startpagina
+
+Zo opent Home Assistant met Elstar, op elk apparaat:
+
+1. Open [je profiel](https://my.home-assistant.io/redirect/profile/), of klik op je naam onderaan de zijbalk.
+2. Kies **Uiterlijk**.
+3. Kies bij **Dashboard** voor **Elstar**.
+
+Dit doe je één keer. Home Assistant bewaart deze keuze bij je account en niet bij het apparaat, dus ze geldt op je telefoon en op je computer. Daar is het dashboard **Elstar** voor: het kiest op elk apparaat de juiste versie.
+
+- **Voor iedereen thuis:** ga naar **Instellingen > Dashboards**, open het menu naast Elstar en kies **Stel in als standaard**. Dat geldt voor iedereen die zelf geen dashboard heeft gekozen.
+- **Een apparaat dat altijd dezelfde versie moet tonen**, zoals een tablet aan de muur: geef het een eigen gebruiker en kies in dat profiel **Elstar Mobile** of **Elstar Desktop**.
+
+## Wat je nodig hebt
+
+Home Assistant 2026.11 of nieuwer, en deze onderdelen uit de Marketplace ervan (in oudere versies heet die HACS):
+
+| Naam | | Wat het hier doet |
+|---|---|---|
+| [button-card](https://github.com/custom-cards/button-card) | **nodig**, versie 7 of nieuwer | tekent de kaarten |
+| [Bubble Card](https://github.com/Clooos/Bubble-Card) | **nodig** | opent de pop-ups |
+| [Elstar theme](https://github.com/Mrtnvw/elstar-theme) | aanbevolen | de juiste kleuren in licht en donker |
+| [Plotly Graph Card](https://github.com/dbuezas/lovelace-plotly-graph-card) | mooier met | de grafieken van temperatuur en stroom |
+| [Calendar Card Pro](https://github.com/alexpfau/calendar-card-pro) | mooier met | het scherm Agenda |
+| [Power Flow Card Plus](https://github.com/flixlix/power-flow-card-plus) | mooier met | waar stroom vandaan komt en heen gaat |
+| [Kiosk Mode](https://github.com/NemesisRE/kiosk-mode) | mooier met | verbergt het menu van Home Assistant |
+
+Installeer ze allemaal om precies te krijgen wat je op de afbeeldingen ziet. Zonder de onderdelen met "mooier met" werkt Elstar ook: het gebruikt dan de grafiek en agenda van Home Assistant zelf, of laat dat deel weg. Voeg je er later een toe, dan wordt die vanzelf gebruikt.
+
+De Marketplace installeert deze niet voor je. Ontbreekt er een die nodig is, dan zegt het dashboard welke, met een link.
 
 ## Wat het anders maakt
 
@@ -67,67 +134,6 @@ Een scherm dat niets te tonen heeft, wordt weggelaten. Geen agenda betekent geen
 Vraagt je apparaat om minder beweging, minder doorzichtigheid of meer contrast? Elstar volgt dat. Je kunt de animaties ook uitzetten in de instellingen.
 
 De gedachte erachter, met elke kleur, maat en beweging, staat in het [stijlboek](docs/style-guide.md) (in het Engels).
-
-## Wat je nodig hebt
-
-Home Assistant 2026.11 of nieuwer, en deze onderdelen uit de Marketplace ervan (in oudere versies heet die HACS):
-
-| Naam | | Wat het hier doet |
-|---|---|---|
-| [button-card](https://github.com/custom-cards/button-card) | **nodig**, versie 7 of nieuwer | tekent de kaarten |
-| [Bubble Card](https://github.com/Clooos/Bubble-Card) | **nodig** | opent de pop-ups |
-| [Elstar theme](https://github.com/Mrtnvw/elstar-theme) | aanbevolen | de juiste kleuren in licht en donker |
-| [Plotly Graph Card](https://github.com/dbuezas/lovelace-plotly-graph-card) | mooier met | de grafieken van temperatuur en stroom |
-| [Calendar Card Pro](https://github.com/alexpfau/calendar-card-pro) | mooier met | het scherm Agenda |
-| [Power Flow Card Plus](https://github.com/flixlix/power-flow-card-plus) | mooier met | waar stroom vandaan komt en heen gaat |
-| [Kiosk Mode](https://github.com/NemesisRE/kiosk-mode) | mooier met | verbergt het menu van Home Assistant |
-
-Installeer ze allemaal om precies te krijgen wat je op de afbeeldingen ziet. Zonder de onderdelen met "mooier met" werkt Elstar ook: het gebruikt dan de grafiek en agenda van Home Assistant zelf, of laat dat deel weg. Voeg je er later een toe, dan wordt die vanzelf gebruikt.
-
-De Marketplace installeert deze niet voor je. Ontbreekt er een die nodig is, dan zegt het dashboard welke, met een link.
-
-## Installeren
-
-Elke link opent je eigen Home Assistant. Kies daar **Installeren**. De eerste keer laat de Marketplace zien waar je op moet letten.
-
-1. [button-card](https://my.home-assistant.io/redirect/hacs_repository/?owner=custom-cards&repository=button-card&category=plugin)
-2. [Bubble Card](https://my.home-assistant.io/redirect/hacs_repository/?owner=Clooos&repository=Bubble-Card&category=plugin)
-3. [Elstar theme](https://my.home-assistant.io/redirect/hacs_repository/?owner=Mrtnvw&repository=elstar-theme&category=theme)
-4. [Elstar dashboard](https://my.home-assistant.io/redirect/hacs_repository/?owner=Mrtnvw&repository=elstar-dashboard&category=plugin)
-5. Als je wilt: [Plotly Graph Card](https://my.home-assistant.io/redirect/hacs_repository/?owner=dbuezas&repository=lovelace-plotly-graph-card&category=plugin), [Calendar Card Pro](https://my.home-assistant.io/redirect/hacs_repository/?owner=alexpfau&repository=calendar-card-pro&category=plugin), [Power Flow Card Plus](https://my.home-assistant.io/redirect/hacs_repository/?owner=flixlix&repository=power-flow-card-plus&category=plugin) en [Kiosk Mode](https://my.home-assistant.io/redirect/hacs_repository/?owner=NemesisRE&repository=kiosk-mode&category=plugin)
-
-**Link 3 en 4 hebben één stap meer:** Home Assistant vraagt eerst of je dit project wilt toevoegen als aangepaste repository. Kies **Toevoegen** en daarna **Installeren**. Vraagt het om een GitHub-account te koppelen, doe dat dan één keer en open de link opnieuw.
-
-## Voeg het dashboard toe
-
-1. **Herlaad de pagina** na het installeren. Sluit op een telefoon de app en open hem opnieuw.
-2. Ga naar **Instellingen > Dashboards** en kies **Dashboard toevoegen**.
-3. Scrol naar **Community-dashboards**, kies **Elstar** en dan **Aanmaken**. Je vindt het in de zijbalk.
-
-![Het venster Dashboard toevoegen in het Engels, met Elstar onder Community dashboards](images/add-dashboard.webp)
-
-**Zie je dat kopje niet?** Het bestaat alleen als er een communitydashboard is geïnstalleerd. Controleer dus of Elstar dashboard is geïnstalleerd, en herlaad de pagina nog een keer.
-
-Het dashboard gebruikt het Elstar-thema vanzelf zodra dat is geïnstalleerd. Je hoeft geen thema te kiezen in je profiel.
-
-| Dashboard | Wat het toont |
-|---|---|
-| **Elstar** | de telefoonversie op een klein scherm, de grote versie vanaf 1000 px breed. Het wisselt als je een tablet draait |
-| **Elstar Mobile** | altijd de telefoonversie |
-| **Elstar Desktop** | altijd de grote versie |
-
-## Maak het je startpagina
-
-Zo opent Home Assistant met Elstar, op elk apparaat:
-
-1. Open [je profiel](https://my.home-assistant.io/redirect/profile/), of klik op je naam onderaan de zijbalk.
-2. Kies **Uiterlijk**.
-3. Kies bij **Dashboard** voor **Elstar**.
-
-Dit doe je één keer. Home Assistant bewaart deze keuze bij je account en niet bij het apparaat, dus ze geldt op je telefoon en op je computer. Daar is het dashboard **Elstar** voor: het kiest op elk apparaat de juiste versie.
-
-- **Voor iedereen thuis:** ga naar **Instellingen > Dashboards**, open het menu naast Elstar en kies **Stel in als standaard**. Dat geldt voor iedereen die zelf geen dashboard heeft gekozen.
-- **Een apparaat dat altijd dezelfde versie moet tonen**, zoals een tablet aan de muur: geef het een eigen gebruiker en kies in dat profiel **Elstar Mobile** of **Elstar Desktop**.
 
 ## Het toont wat er in je ruimtes staat
 

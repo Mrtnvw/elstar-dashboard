@@ -6,6 +6,12 @@
 
 A calm, glass-style dashboard for Home Assistant that fills itself from your own rooms. One for your phone, one for your large screen, with the feel of an app that belongs on the device.
 
+<!-- ha-marketplace:exclude-start -->
+[![Install Elstar](images/install.svg)](#install)
+
+Four links to open, and then you add the dashboard. No code.
+<!-- ha-marketplace:exclude-end -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/hero-dark.webp">
   <img src="images/hero-light.webp" alt="Elstar Desktop on a large screen with Elstar Mobile next to it">
@@ -18,7 +24,72 @@ A calm, glass-style dashboard for Home Assistant that fills itself from your own
 
 All pictures show an invented home.
 
-**On this page:** [What makes it different](#what-makes-it-different) · [What you see](#what-you-see) · [How it feels](#how-it-feels) · [What you need](#what-you-need) · [Install](#install) · [Your start page](#make-it-your-start-page) · [Make it yours](#make-it-yours) · [Style guide](docs/style-guide.md) · [Updates](#updates) · [Questions](#questions)
+**On this page:** [Install](#install) · [Add the dashboard](#add-the-dashboard) · [Your start page](#make-it-your-start-page) · [What you need](#what-you-need) · [What makes it different](#what-makes-it-different) · [What you see](#what-you-see) · [How it feels](#how-it-feels) · [Make it yours](#make-it-yours) · [Style guide](docs/style-guide.md) · [Updates](#updates) · [Questions](#questions)
+
+<!-- ha-marketplace:exclude-start -->
+## Install
+
+You need Home Assistant 2026.11 or newer. Each link opens your own Home Assistant, in the Marketplace (called HACS in older versions). Choose **Install** there. The first time, the Marketplace shows what to be careful with.
+
+1. [button-card](https://my.home-assistant.io/redirect/hacs_repository/?owner=custom-cards&repository=button-card&category=plugin) (required)
+2. [Bubble Card](https://my.home-assistant.io/redirect/hacs_repository/?owner=Clooos&repository=Bubble-Card&category=plugin) (required)
+3. [Elstar theme](https://my.home-assistant.io/redirect/hacs_repository/?owner=Mrtnvw&repository=elstar-theme&category=theme)
+4. [Elstar dashboard](https://my.home-assistant.io/redirect/hacs_repository/?owner=Mrtnvw&repository=elstar-dashboard&category=plugin)
+5. If you like, for [exactly what you see in the pictures](#what-you-need): [Plotly Graph Card](https://my.home-assistant.io/redirect/hacs_repository/?owner=dbuezas&repository=lovelace-plotly-graph-card&category=plugin), [Calendar Card Pro](https://my.home-assistant.io/redirect/hacs_repository/?owner=alexpfau&repository=calendar-card-pro&category=plugin), [Power Flow Card Plus](https://my.home-assistant.io/redirect/hacs_repository/?owner=flixlix&repository=power-flow-card-plus&category=plugin) and [Kiosk Mode](https://my.home-assistant.io/redirect/hacs_repository/?owner=NemesisRE&repository=kiosk-mode&category=plugin)
+
+**Links 3 and 4 have one step more:** Home Assistant first asks whether to add this project as a custom repository. Choose **Add**, and then **Install**. If it asks you to connect a GitHub account, do that once and open the link again.
+
+Then [add the dashboard](#add-the-dashboard).
+<!-- ha-marketplace:exclude-end -->
+
+## Add the dashboard
+
+1. **Reload the page** after installing. On a phone, close the app and open it again.
+2. Go to **Settings > Dashboards** and choose **Add dashboard**.
+3. Scroll down to **Community dashboards**, pick **Elstar** and choose **Create**. You find it in the sidebar.
+
+![The window Add dashboard, with Elstar under Community dashboards](images/add-dashboard.webp)
+
+**Don't see that heading?** It exists only when a community dashboard is installed. So check that Elstar dashboard is installed, and reload the page once more. In another language it has another name: in Dutch it is "Community-dashboards".
+
+The dashboard uses the Elstar theme by itself once that is installed. You don't have to choose a theme in your profile.
+
+| Dashboard | What it shows |
+|---|---|
+| **Elstar** | the phone version on a small screen, the large version from 1000 px wide. It switches when you turn a tablet |
+| **Elstar Mobile** | always the phone version |
+| **Elstar Desktop** | always the large version |
+
+## Make it your start page
+
+So that Home Assistant opens with Elstar, on every device:
+
+1. Open [your profile](https://my.home-assistant.io/redirect/profile/), or click your name at the bottom of the sidebar.
+2. Choose **Appearance**.
+3. At **Dashboard**, pick **Elstar**.
+
+You do this once. Home Assistant keeps this choice with your account, not with the device, so it counts on your phone and on your computer. That is what the dashboard **Elstar** is for: it picks the right version on each of them.
+
+- **For everyone at home:** go to **Settings > Dashboards**, open the menu next to Elstar and choose **Set as default**. It counts for everyone who has not chosen a dashboard of their own.
+- **One device that must always show the same version**, such as a tablet on the wall: give it its own user, and pick **Elstar Mobile** or **Elstar Desktop** in that user's profile.
+
+## What you need
+
+Home Assistant 2026.11 or newer, and these from its Marketplace (called HACS in older versions):
+
+| Name | | What it does here |
+|---|---|---|
+| [button-card](https://github.com/custom-cards/button-card) | **required**, version 7 or newer | draws the cards |
+| [Bubble Card](https://github.com/Clooos/Bubble-Card) | **required** | opens the pop-ups |
+| [Elstar theme](https://github.com/Mrtnvw/elstar-theme) | recommended | the right colours in light and dark |
+| [Plotly Graph Card](https://github.com/dbuezas/lovelace-plotly-graph-card) | nicer with it | the graphs of temperature and power |
+| [Calendar Card Pro](https://github.com/alexpfau/calendar-card-pro) | nicer with it | the calendar view |
+| [Power Flow Card Plus](https://github.com/flixlix/power-flow-card-plus) | nicer with it | where power comes from and goes to |
+| [Kiosk Mode](https://github.com/NemesisRE/kiosk-mode) | nicer with it | hides the menu of Home Assistant |
+
+Install all of them to get exactly what you see in the pictures. Without the "nicer with it" ones Elstar still works: it uses Home Assistant's own graph and calendar cards, or leaves that part out. Add one later and it is picked up by itself.
+
+The Marketplace does not install these for you. If a required one is missing, the dashboard says which and links to it.
 
 ## What makes it different
 
@@ -69,69 +140,6 @@ A view that has nothing to show is left out. No calendar means no calendar tab.
 Does your device ask for reduced motion, less transparency or more contrast? Elstar follows. You can also switch the animations off in the settings.
 
 The thinking behind it, with every colour, size and movement, is in the [style guide](docs/style-guide.md).
-
-## What you need
-
-Home Assistant 2026.11 or newer, and these from its Marketplace (called HACS in older versions):
-
-| Name | | What it does here |
-|---|---|---|
-| [button-card](https://github.com/custom-cards/button-card) | **required**, version 7 or newer | draws the cards |
-| [Bubble Card](https://github.com/Clooos/Bubble-Card) | **required** | opens the pop-ups |
-| [Elstar theme](https://github.com/Mrtnvw/elstar-theme) | recommended | the right colours in light and dark |
-| [Plotly Graph Card](https://github.com/dbuezas/lovelace-plotly-graph-card) | nicer with it | the graphs of temperature and power |
-| [Calendar Card Pro](https://github.com/alexpfau/calendar-card-pro) | nicer with it | the calendar view |
-| [Power Flow Card Plus](https://github.com/flixlix/power-flow-card-plus) | nicer with it | where power comes from and goes to |
-| [Kiosk Mode](https://github.com/NemesisRE/kiosk-mode) | nicer with it | hides the menu of Home Assistant |
-
-Install all of them to get exactly what you see in the pictures. Without the "nicer with it" ones Elstar still works: it uses Home Assistant's own graph and calendar cards, or leaves that part out. Add one later and it is picked up by itself.
-
-The Marketplace does not install these for you. If a required one is missing, the dashboard says which and links to it.
-
-<!-- ha-marketplace:exclude-start -->
-## Install
-
-Each link opens your own Home Assistant. Choose **Install** there. The first time, the Marketplace shows what to be careful with.
-
-1. [button-card](https://my.home-assistant.io/redirect/hacs_repository/?owner=custom-cards&repository=button-card&category=plugin)
-2. [Bubble Card](https://my.home-assistant.io/redirect/hacs_repository/?owner=Clooos&repository=Bubble-Card&category=plugin)
-3. [Elstar theme](https://my.home-assistant.io/redirect/hacs_repository/?owner=Mrtnvw&repository=elstar-theme&category=theme)
-4. [Elstar dashboard](https://my.home-assistant.io/redirect/hacs_repository/?owner=Mrtnvw&repository=elstar-dashboard&category=plugin)
-5. If you like: [Plotly Graph Card](https://my.home-assistant.io/redirect/hacs_repository/?owner=dbuezas&repository=lovelace-plotly-graph-card&category=plugin), [Calendar Card Pro](https://my.home-assistant.io/redirect/hacs_repository/?owner=alexpfau&repository=calendar-card-pro&category=plugin), [Power Flow Card Plus](https://my.home-assistant.io/redirect/hacs_repository/?owner=flixlix&repository=power-flow-card-plus&category=plugin) and [Kiosk Mode](https://my.home-assistant.io/redirect/hacs_repository/?owner=NemesisRE&repository=kiosk-mode&category=plugin)
-
-**Links 3 and 4 have one step more:** Home Assistant first asks whether to add this project as a custom repository. Choose **Add**, and then **Install**. If it asks you to connect a GitHub account, do that once and open the link again.
-<!-- ha-marketplace:exclude-end -->
-
-## Add the dashboard
-
-1. **Reload the page** after installing. On a phone, close the app and open it again.
-2. Go to **Settings > Dashboards** and choose **Add dashboard**.
-3. Scroll down to **Community dashboards**, pick **Elstar** and choose **Create**. You find it in the sidebar.
-
-![The window Add dashboard, with Elstar under Community dashboards](images/add-dashboard.webp)
-
-**Don't see that heading?** It exists only when a community dashboard is installed. So check that Elstar dashboard is installed, and reload the page once more. In another language it has another name: in Dutch it is "Community-dashboards".
-
-The dashboard uses the Elstar theme by itself once that is installed. You don't have to choose a theme in your profile.
-
-| Dashboard | What it shows |
-|---|---|
-| **Elstar** | the phone version on a small screen, the large version from 1000 px wide. It switches when you turn a tablet |
-| **Elstar Mobile** | always the phone version |
-| **Elstar Desktop** | always the large version |
-
-## Make it your start page
-
-So that Home Assistant opens with Elstar, on every device:
-
-1. Open [your profile](https://my.home-assistant.io/redirect/profile/), or click your name at the bottom of the sidebar.
-2. Choose **Appearance**.
-3. At **Dashboard**, pick **Elstar**.
-
-You do this once. Home Assistant keeps this choice with your account, not with the device, so it counts on your phone and on your computer. That is what the dashboard **Elstar** is for: it picks the right version on each of them.
-
-- **For everyone at home:** go to **Settings > Dashboards**, open the menu next to Elstar and choose **Set as default**. It counts for everyone who has not chosen a dashboard of their own.
-- **One device that must always show the same version**, such as a tablet on the wall: give it its own user, and pick **Elstar Mobile** or **Elstar Desktop** in that user's profile.
 
 ## It shows what your areas contain
 
