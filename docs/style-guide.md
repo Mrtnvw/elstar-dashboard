@@ -1,0 +1,318 @@
+# Elstar style guide
+
+How Elstar looks, moves and speaks, on phones and on large screens. Use it to add a card that fits in, to build something of your own in the same style, or to propose a change.
+
+Every picture on this page is taken from the dashboard itself, with made-up data: light on the left, dark on the right.
+
+**On this page:** [Principles](#principles) · [Layout](#layout) · [Material](#material) · [Colour](#colour) · [Type](#type) · [Space, size and corners](#space-size-and-corners) · [Motion](#motion) · [Components](#components) · [Touch and confirmation](#touch-and-confirmation) · [Words](#words) · [Icons](#icons) · [Build your own card](#build-your-own-card)
+
+## Principles
+
+1. **Status on the screen, controls in the pop-up.** A card tells you how things are. A tap opens the buttons and the details. Only the lamp button on a room tile acts directly.
+2. **Calm.** Chips, badges and messages appear only when something is active or needs you. "All good" is a single line.
+3. **Say what is happening and why.** Never a fixed explanation that is always the same.
+4. **Only claim what is known.** A sensor that is offline is shown as offline, never as "safe" or "closed".
+5. **Light and dark are both finished.** Every colour comes from a theme variable, so a card follows by itself.
+6. **The more often you use something, the less it moves.** Switching tabs is the quietest movement. A rare action may be celebrated.
+7. **Two screens, one set of parts.** Phone and large screen share rows, groups, colours and words. Navigation, background, glass and columns differ.
+
+## Layout
+
+| | Elstar Mobile | Elstar Desktop |
+|---|---|---|
+| Navigation | floating tab bar, five tabs at most | glass sidebar with clock, weather, views and people |
+| Content | one column | one, two or three columns next to the sidebar |
+| Background | three spots of colour under a veil of 64% background colour | the same spots at full strength on a dark ground |
+| Pop-up | rises from the bottom, 130 px free at the end for the tab bar | centred, 620 px wide, 28 px free at the end |
+
+**Order of the home view:** greeting, people, three key figures, what is on now, status, climate, calendar, rooms. On a large screen the people move to the sidebar, and a weather card takes their place.
+
+**Order in a room:** title with the key figures, scenes, climate and openings, lights, covers, media, devices, automations. What you use most is at the top.
+
+**Columns.** Home Assistant adds a column for every 320 px. Elstar follows those same widths, so no empty column is left over:
+
+| Columns next to the sidebar | With the Home Assistant menu | In kiosk mode |
+|---|---|---|
+| 3 | from 1616 px | from 1360 px |
+| 2 | from 1280 px | from 1024 px |
+| 1 | below that | below that |
+
+## Material
+
+Elstar has a few layers, from back to front.
+
+| Layer | Phone | Large screen |
+|---|---|---|
+| Background | spots of colour, softened | spots of colour, strong |
+| Card | 74% card colour, `blur(20px) saturate(180%)`, 0.5 px white edge at 28% | 80% card colour, `blur(28px) saturate(170%)`, 0.5 px white edge at 22% |
+| Tab bar | 58% card colour, `blur(16px) saturate(190%)`, 0.5 px white edge at 35% | none |
+| Pop-up | 74%, blur 22 px | 55%, blur 18 px |
+| Card in a pop-up | 78% cell colour, no blur, edge or shadow | the same |
+
+- **Never put glass on glass.** A row in a group and a card in a pop-up have no blur of their own.
+- **Titles sit on the background, content sits in glass.** On a large screen a title on the background is white with a soft shadow, in both modes. Anything with its own card keeps the normal text colour.
+- **Respect the device.** When it asks for less transparency or more contrast, cards become solid.
+- Mix with a variable, never with a fixed colour: `color-mix(in srgb, var(--ha-card-background) 74%, transparent)`.
+
+## Colour
+
+### Surfaces and text
+
+| Variable | Light | Dark | Used for |
+|---|---|---|---|
+| `primary-background-color` | `#EAEAEF` | `#000000` | behind everything |
+| `ha-card-background` | `#FFFFFF` | `#1C1C1E` | cards |
+| `th-cell` | `#FFFFFF` | `#2C2C2E` | cards in a pop-up |
+| `secondary-background-color` | `#E4E4E9` | `#2C2C2E` | tracks, quiet buttons |
+| `primary-text-color` | `#111113` | `#FFFFFF` | names, numbers |
+| `secondary-text-color` | `#5F5F64` | `#8E8E93` | second line, neutral values |
+| `divider-color` | `rgba(60,60,67,.20)` | `rgba(84,84,88,.6)` | lines between rows |
+
+### Colours with a meaning
+
+| Variable | Light | Dark | Means |
+|---|---|---|---|
+| `th-orange` | `#E07800` | `#FF9F0A` | heat is being made; something needs attention |
+| `th-amber` | `#FF9F0A` | `#FF9F0A` | light, scenes, sun |
+| `th-blue` | `#007AFF` | `#0A84FF` | cold, power, appliances; the current view |
+| `th-green` | `#28A745` | `#30D158` | fine, on, at home |
+| `th-red` | `#FF3B30` | `#FF453A` | danger, failure, a heavy action |
+| `th-teal` | `#0E8FA8` | `#40C8E0` | indoor temperature, modes |
+| `th-purple` | `#9A3CC9` | `#BF5AF2` | calendar |
+| `th-indigo` | `#5856D6` | `#5E5CE6` | people without a photo, kiosk mode |
+| `th-pink` | `#E8336B` | `#FF375F` | media, personal |
+| `th-grey` | `#7A7A7F` | `#8D8D93` | off, neutral, unknown |
+
+- **A setting is neutral, a status has colour.** Colour only what is active or out of the ordinary.
+- **Colour is never alone.** There is always a word or an icon with it.
+- **Small text reaches a contrast of 4.5.** Coloured text is mixed with the text colour: `color-mix(in srgb, var(--th-blue) 60%, var(--primary-text-color))`. That turns darker in light mode and lighter in dark mode. The icon keeps the full colour.
+- **Icon circle:** the icon in full colour, the circle in the same colour at 18%.
+- Never use `th-amber` for text on white.
+
+### Every view has its own light
+
+| View | Spots of colour | Ground on large screens |
+|---|---|---|
+| Home | `#5E8BFF` `#B76BE0` `#FF8E6E` | `#1E2A6E` to `#4A2470` |
+| Energy | `#2BD9A0` `#F7C04A` `#1E9BD7` | `#0E3B4A` to `#2C4A1E` |
+| Climate | `#FF9F5A` `#E0546B` `#5E7BFF` | `#3A1C3F` to `#1C2A5E` |
+| Calendar | `#C86DD7` `#FF6F91` `#6E8BFF` | `#3B1D5A` to `#5A1D3E` |
+| More | `#7D8BA6` `#5E6BFF` `#4FC3B8` | `#1C2230` to `#2A2F4A` |
+
+You notice where you are before you have read the title.
+
+## Type
+
+One typeface: the font your device already uses. Three weights do the work: 700 for titles and large numbers, 600 for what is active or important, 500 for names.
+
+| Style | Size / line | Weight | Used for |
+|---|---|---|---|
+| Clock | 54 / 58 | 700 | sidebar only, with even-width digits |
+| Page title | 34 / 40 | 700 | top of a view |
+| Pop-up title | 28 / 34 | 700 | top of a pop-up |
+| Key figure | 22 / 26 | 600 | number in a tile, the unit is 17 px and grey |
+| Tile name | 16 / 21 | 600 | room tile |
+| Row name | 15 / 21 | 500 | every row |
+| Value | 15 / 21 | 400 | right side of a row |
+| Subtitle | 15 / 20 | 400 | under a title |
+| Second line | 13 / 19 | 400 | under a name |
+| Section title | 13 / 18 | 600 | above a group, in capitals |
+| Chip | 13 / 28 | 600 | what is on now |
+| Tab label | 11 / 12 | 600 | under the tab icon |
+
+Nothing is smaller than 11 px.
+
+## Space, size and corners
+
+| | Value |
+|---|---|
+| Between cards | 12 px |
+| Between columns | 16 px |
+| Padding of a card | 14 px top and bottom, 16 px right, 10 px left |
+| Icon circle, icon | 36 px, 20 px |
+| Text starts at | 46 px, right under the name |
+| Divider starts at | 56 px, under the text and not under the icon |
+| Key figure, room tile | 106 px, 126 px high |
+| Lamp button | 44 px |
+| Close button | 32 px to see, 44 px to touch |
+
+**A corner inside a corner shares its centre: inner radius = outer radius − the gap between them.**
+
+| Outside | Gap | Inside |
+|---|---|---|
+| Pop-up 38 | 18 | card 20 |
+| Pop-up 38 | 22 | close button 16 |
+| Card 20 | 10 | button or slider 10 |
+
+Keep the gap the same on all sides, and never go below half of the outer radius. Circles, pills and switches keep their own shape.
+
+## Motion
+
+![Tabs, a room that opens, a switch and hold to restart](../images/motion.gif)
+
+Motion is scarce and tells you something.
+
+| What | How |
+|---|---|
+| Tab bar and sidebar | the highlight leaves at the tap and glides in one movement while the view changes, 0.46 s |
+| Pop-up | grows out of the card you tapped, 0.48 s |
+| Switch | the knob stretches while you press and springs into place, 0.52 s |
+| Card that opens something | gives way a little while you touch it |
+| Lamp button | the old look melts into the new one, once the light has really changed, 0.34 s |
+| Done | a tick draws itself and two rings spread, only after a rare action that has really worked |
+| Hold to restart | red fills from left to right in 1.2 s; let go and nothing happens |
+| Graph | rises into view once per visit, 0.62 s |
+
+- **Answer at once.** A switch moves right away. If Home Assistant stays silent for five seconds it springs back, and a message says what happened, with a button to try again.
+- **Never jump back.** A movement starts at the tap, from where the thing is, and carries on when the card refreshes.
+- Curve: `cubic-bezier(.32,.72,0,1)`. It leaves quickly and arrives softly.
+- Animate only position, scale and opacity. Blur is heavy to redraw.
+- **"Reduce motion" on the device switches all of it off.** Every new animation must follow that too.
+
+## Components
+
+### Row
+
+![Group of rows](images/group.webp)
+
+The basic shape of almost every card: icon circle, name, second line, value, arrow. The icon is grey when nothing is active. A neutral value is grey and regular, a value that says something has colour and weight 600. An arrow means that a tap opens something.
+
+A **group** puts related rows in one card, with a thin line between them and a section title above.
+
+### Switch row
+
+![Switch rows](images/switches.webp)
+
+For something that stays on. The switch is 51 × 31 px and green when on. The second line says what the current state means, not what the switch does. An action without a state, such as a restart, gets no switch.
+
+### Key figure
+
+![Key figures](images/figures.webp)
+
+One number you want to see every day. Three next to each other, never more. Only the icon has a fixed colour. No measurement? Then "Unknown", never 0.
+
+### People
+
+![People](images/people.webp)
+
+Who is home, without times. A photo or an initial, with a green dot for home and a grey one for away.
+
+### Now
+
+![Chips](images/chips.webp)
+
+Only what is on or running at this moment. When nothing is, the whole row disappears.
+
+### Status card
+
+![Status card](images/status.webp)
+
+Nothing wrong is one green line. Otherwise there is a line per point, the most serious one first: red for danger and failure, orange for attention. A sensor called "Smoke" does not tell you where to look, so the room is added when the name does not contain it. Maintenance, such as low batteries, stays on one grey line that shows what fits and ends with "+2 more".
+
+### System card
+
+![Climate card](images/system.webp)
+
+For a system with several parts: the status on the card, the controls in the pop-up. Rooms sit in a grid of three, each with the current value and its target.
+
+### Calendar card
+
+![Calendar card](images/agenda.webp)
+
+The next day that has something on it, with every event of that day. All-day events come first. A calendar that can't be reached is named, instead of showing "Nothing planned".
+
+### Room tile
+
+![Room tiles](images/rooms.webp)
+
+A room and its light. The lamp button acts, the rest of the tile opens the room. With the light on, the whole tile takes on a touch of amber: 10% in light mode, 7% in dark. A small badge appears only for an exception: a door or window is open, or the room is heating. Two next to each other, four in total by default; other rooms are rows below.
+
+### Scene pills
+
+![Scene pills](images/pills.webp)
+
+One tap sets the light of a room. The scene you started last is lit for as long as the light has not changed since. "Off" is always last.
+
+### Controls
+
+![Sliders](images/tiles.webp)
+
+![Thermostat](images/thermostat.webp)
+
+Lights, thermostats, covers, fans and locks use Home Assistant's own tile card, so they work the way you know. Amber is for light, orange for heating, blue for covers and fans. The control sits next to the name.
+
+### Graph
+
+![Graph](images/chart.webp)
+
+One subject, the last 24 hours. The main line is smooth and 2.5 px with a soft gradient below it, the target is a dotted grey line, and a pale orange band shows when it was heating. No zooming or dragging, so the page scrolls normally. Hold to read a value. A gap in the data stays a gap.
+
+### Tab bar
+
+![Tab bar](images/tabbar.webp)
+
+Floats 12 px from the edges and is at most 516 px wide. The current tab has a pill of 9% text colour and a blue icon. Five tabs at most: something new goes under More.
+
+### Sidebar and weather card
+
+![Sidebar](images/sidebar.webp)
+
+The sidebar shows the time, the weather and who is home on every view. The clock is the largest thing on the screen. On the right of a view stands a value only when it says something: how many lights are on, the price of electricity, the temperature inside with a flame when it is heating. A small slanted arrow marks a link that leaves the dashboard.
+
+![Weather card](images/now.webp)
+
+The weather card is the only card with a background of its own: it follows the position of the sun, with a grey layer when it is cloudy. Rain and stars may move, because they tell you what is happening outside. Below the headline are glass chips for the temperature inside, the heating, the price and the power.
+
+### Pop-up
+
+![A room on a large screen](../images/desktop-room.webp)
+
+Everything about one room or system. It starts with its own title and key figures, and a close button on the right. The top corners are 38 px.
+
+## Touch and confirmation
+
+- A **tap** on a card with an arrow opens a pop-up or a view. A tap on a row with a value opens the details. A lamp button, tile or switch acts.
+- **Holding does nothing**, except where it is the confirmation: restarting Home Assistant takes 1.2 seconds of holding.
+- **Ask for confirmation only for something you rarely do or that has large effects**, such as all lights off or a restart. Never for lights, scenes and other things you use every day.
+- **At least 44 px to hit.** A smaller button has invisible room around it.
+- With a keyboard or a screen reader, holding is replaced by a normal question.
+
+## Words
+
+- Everyday words and short parts, separated by " · ".
+- On a card: short lines without a full stop. In a pop-up or a message: whole sentences.
+- Numbers follow the language of the user: `20.4°` in English, `20,4°` in Dutch. Power is in W below 1000 and in kW above.
+- Say "Today", "Tomorrow" or the date.
+- A missing value is "Unknown" or a dash. Never "NaN", "undefined" or an empty space.
+- English and Dutch are both complete. A new text always comes in both.
+
+## Icons
+
+[Material Design Icons](https://pictogrammers.com/library/mdi/), by name (`mdi:…`), because Home Assistant already includes them. No emoji, no brand logos and no drawings of our own. 20 px in an icon circle, 22 px in a lamp button, 26 px in the tab bar, 16 px in a chip.
+
+## Build your own card
+
+The templates of the dashboard also work in your own cards, under `extra_cards` and `extra_views`:
+
+| Template | For |
+|---|---|
+| `th` | a glass card on the page |
+| `thp` | a card in a pop-up |
+| `th_plain` | text without a card |
+| `th_wall` | text on the background of a large screen |
+| `th_pill` | a pill, such as a scene |
+
+`variables.h` holds the building blocks: `h.row(icon, colour, name, secondLine, value, arrow)`, `h.swrow(icon, colour, name, secondLine, isOn)`, `h.ic(icon, colour)` for an icon circle, `h.C.amber` and the other colours, `h.deg(20.4)`, `h.watt(640)` and `h.esc(text)` for text that comes from elsewhere.
+
+```yaml
+type: custom:button-card
+template: th
+entity: sensor.washing_machine
+custom_fields:
+  c: |
+    [[[ const h = variables.h;
+        const on = entity.state === 'running';
+        return h.row('mdi:washing-machine', on ? h.C.blue : h.C.grey, 'Washing machine', on ? 'Running' : 'Ready', '', false); ]]]
+```
+
+Check a new card in light and dark, on a phone and on a large screen, with a sensor that is unavailable, and with "reduce motion" switched on.
