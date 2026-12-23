@@ -38,7 +38,7 @@ Alle afbeeldingen tonen een verzonnen huis, met de Engelse versie. Het dashboard
 |---|---|
 | **Thuis** | Begroeting en weer, wie er thuis is, stroom, temperatuur en lampen, wat nu aanstaat, status, klimaat, de eerstvolgende dag in je agenda en je kamers |
 | **Energie** | Waar je stroom op dit moment vandaan komt en heen gaat, de totalen van vandaag, wat het meeste gebruikt en een grafiek van de laatste 24 uur |
-| **Klimaat** | Elke thermostaat, de temperatuur en luchtvochtigheid per kamer en een grafiek |
+| **Klimaat** | Elke thermostaat, de temperatuur en luchtvochtigheid in de andere kamers en een grafiek |
 | **Agenda** | De komende twee weken uit al je agenda's, en je takenlijsten |
 | **Meer** | Alle lampen, status, automatiseringen, je eigen modi zoals Vakantie, en onderhoud |
 
@@ -59,7 +59,7 @@ Een scherm dat niets te tonen heeft, wordt weggelaten. Geen agenda betekent geen
 - **Tabs glijden.** Het vlak vertrekt zodra je tikt en komt aan terwijl het scherm wisselt. De beweging die je het vaakst ziet, is de rustigste.
 - **Pop-ups groeien** uit de kaart waarop je tikte, dus je weet waar ze vandaan komen.
 - **Schakelaars reageren meteen** en veren zacht op hun plek. Je wacht nooit tot de lamp zich meldt.
-- **Vasthouden om te herstarten.** Home Assistant herstarten kost 1,2 seconde vasthouden. Laat je los, dan gebeurt er niets. Daarna toont een balk de voortgang tot het echt terug is.
+- **Vasthouden bij wat ertoe doet.** Een deur ontgrendelen en Home Assistant herstarten kosten 1,2 seconde vasthouden. Laat je los, dan gebeurt er niets. De deur weer op slot doen is één tik, en na een herstart toont een balk de voortgang tot Home Assistant echt terug is.
 - **Klaar is klaar.** Een vinkje verschijnt pas als alle lampen echt uit zijn.
 - **Knoppen zijn makkelijk te raken.** Om kleine knoppen zit onzichtbare ruimte.
 - **Elk scherm heeft zijn eigen licht**, dus je weet waar je bent voordat je de titel hebt gelezen. Op een groot scherm volgt de weerkaart de zon, en het regent er als het regent.
@@ -74,7 +74,7 @@ Home Assistant 2026.11 of nieuwer, en deze onderdelen uit de Marketplace ervan (
 
 | Naam | | Wat het hier doet |
 |---|---|---|
-| [button-card](https://github.com/custom-cards/button-card) | **nodig** | tekent de kaarten |
+| [button-card](https://github.com/custom-cards/button-card) | **nodig**, versie 7 of nieuwer | tekent de kaarten |
 | [Bubble Card](https://github.com/Clooos/Bubble-Card) | **nodig** | opent de pop-ups |
 | [Elstar theme](https://github.com/Mrtnvw/elstar-theme) | aanbevolen | de juiste kleuren in licht en donker |
 | [Plotly Graph Card](https://github.com/dbuezas/lovelace-plotly-graph-card) | mooier met | de grafieken van temperatuur en stroom |

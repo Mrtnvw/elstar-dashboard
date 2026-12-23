@@ -88,6 +88,7 @@ Elstar has a few layers, from back to front.
 - **A setting is neutral, a status has colour.** Colour only what is active or out of the ordinary.
 - **Colour is never alone.** There is always a word or an icon with it.
 - **Small text reaches a contrast of 4.5.** Coloured text is mixed with the text colour: `color-mix(in srgb, var(--th-blue) 60%, var(--primary-text-color))`. That turns darker in light mode and lighter in dark mode. The icon keeps the full colour.
+- **Secondary text on glass or on the background** is 76% of the text colour instead of the theme's grey. A graph can't read a mixed colour, so its numbers get a plain grey: `th-axis`.
 - **Icon circle:** the icon in full colour, the circle in the same colour at 18%.
 - Never use `th-amber` for text on white.
 
@@ -96,12 +97,12 @@ Elstar has a few layers, from back to front.
 | View | Spots of colour | Ground on large screens |
 |---|---|---|
 | Home | `#5E8BFF` `#B76BE0` `#FF8E6E` | `#1E2A6E` to `#4A2470` |
-| Energy | `#2BD9A0` `#F7C04A` `#1E9BD7` | `#0E3B4A` to `#2C4A1E` |
+| Energy | `#1DA277` `#B07C1D` `#1E86BC` | `#0E3B4A` to `#2C4A1E` |
 | Climate | `#FF9F5A` `#E0546B` `#5E7BFF` | `#3A1C3F` to `#1C2A5E` |
 | Calendar | `#C86DD7` `#FF6F91` `#6E8BFF` | `#3B1D5A` to `#5A1D3E` |
 | More | `#7D8BA6` `#5E6BFF` `#4FC3B8` | `#1C2230` to `#2A2F4A` |
 
-You notice where you are before you have read the title.
+You notice where you are before you have read the title. The spots stay dark enough for white headings on a large screen, also where a heading lands on the brightest part.
 
 ## Type
 
@@ -162,7 +163,7 @@ Motion is scarce and tells you something.
 | Card that opens something | gives way a little while you touch it |
 | Lamp button | the old look melts into the new one, once the light has really changed, 0.34 s |
 | Done | a tick draws itself and two rings spread, only after a rare action that has really worked |
-| Hold to restart | red fills from left to right in 1.2 s; let go and nothing happens |
+| Hold to unlock or restart | red fills from left to right in 1.2 s; let go and nothing happens |
 | Graph | rises into view once per visit, 0.62 s |
 
 - **Answer at once.** A switch moves right away. If Home Assistant stays silent for five seconds it springs back, and a message says what happened, with a button to try again.
@@ -241,13 +242,17 @@ One tap sets the light of a room. The scene you started last is lit for as long 
 
 ![Thermostat](images/thermostat.webp)
 
-Lights, thermostats, covers, fans and locks use Home Assistant's own tile card, so they work the way you know. Amber is for light, orange for heating, blue for covers and fans. The control sits next to the name.
+Lights, thermostats, covers and fans use Home Assistant's own tile card, so they work the way you know. Amber is for light, orange for heating, blue for covers and fans. The control sits next to the name. On the climate view, a thermostat opens its own room, and the list of other rooms leaves out the ones that already have a thermostat above it.
+
+![Lock](images/lock.webp)
+
+A lock is a row of its own: green when it is locked, orange when it is not. One tap locks it, unlocking takes 1.2 seconds of holding. A lock that needs a code keeps Home Assistant's tile, which asks for the code.
 
 ### Graph
 
 ![Graph](images/chart.webp)
 
-One subject, the last 24 hours. The main line is smooth and 2.5 px with a soft gradient below it, the target is a dotted grey line, and a pale orange band shows when it was heating. No zooming or dragging, so the page scrolls normally. Hold to read a value. A gap in the data stays a gap.
+One subject, the last 24 hours. The main line is smooth and 2.5 px with a soft gradient below it, the target is a dotted grey line, and a pale orange band shows when it was heating. The current value stands at the end of the line in the normal text colour. No zooming or dragging, so the page scrolls normally. Hold to read a value. A gap in the data stays a gap.
 
 ### Tab bar
 
@@ -263,7 +268,7 @@ The sidebar shows the time, the weather and who is home on every view. The clock
 
 ![Weather card](images/now.webp)
 
-The weather card is the only card with a background of its own: it follows the position of the sun, with a grey layer when it is cloudy. Rain and stars may move, because they tell you what is happening outside. Below the headline are glass chips for the temperature inside, the heating, the price and the power.
+The weather card is the only card with a background of its own: it follows the position of the sun, with a grey layer when it is cloudy. Rain and stars may move, because they tell you what is happening outside. It shows only the weather. The temperature inside, the price and the power have their own places in the sidebar and the key figures, and a figure is not repeated in one more spot.
 
 ### Pop-up
 
@@ -274,10 +279,10 @@ Everything about one room or system. It starts with its own title and key figure
 ## Touch and confirmation
 
 - A **tap** on a card with an arrow opens a pop-up or a view. A tap on a row with a value opens the details. A lamp button, tile or switch acts.
-- **Holding does nothing**, except where it is the confirmation: restarting Home Assistant takes 1.2 seconds of holding.
-- **Ask for confirmation only for something you rarely do or that has large effects**, such as all lights off or a restart. Never for lights, scenes and other things you use every day.
+- **Holding does nothing**, except where it is the confirmation: unlocking a door and restarting Home Assistant take 1.2 seconds of holding.
+- **Ask for confirmation only for something you rarely do or that has large effects**, such as unlocking a door, all lights off or a restart. Never for lights, scenes and other things you use every day.
 - **At least 44 px to hit.** A smaller button has invisible room around it.
-- With a keyboard or a screen reader, holding is replaced by a normal question.
+- With a screen reader or voice control, holding is replaced by a normal question.
 
 ## Words
 

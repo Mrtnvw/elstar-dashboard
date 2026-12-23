@@ -40,7 +40,7 @@ All pictures show an invented home.
 |---|---|
 | **Home** | Greeting and weather, who is home, power, temperature and lights, what is on now, status, climate, the next day in your calendar and your rooms |
 | **Energy** | Where your power comes from and goes to at this moment, today's totals, what uses the most, and a graph of the last 24 hours |
-| **Climate** | Every thermostat, the temperature and humidity in each room, and a graph |
+| **Climate** | Every thermostat, the temperature and humidity in the other rooms, and a graph |
 | **Calendar** | The next two weeks from all your calendars, and your to-do lists |
 | **More** | All lights, status, automations, your own modes such as Holiday, and maintenance |
 
@@ -61,7 +61,7 @@ A view that has nothing to show is left out. No calendar means no calendar tab.
 - **Tabs glide.** The highlight leaves the moment you touch and arrives while the view changes. The most used movement is the calmest.
 - **Pop-ups grow** out of the card you tapped, so you know where they came from.
 - **Switches answer at once** and spring softly into place. You never wait for the lamp to report back.
-- **Hold to restart.** Restarting Home Assistant takes 1.2 seconds of holding. Let go, and nothing happens. After that a bar shows the progress until it is really back.
+- **Hold for what matters.** Unlocking a door and restarting Home Assistant take 1.2 seconds of holding. Let go, and nothing happens. Locking the door again is one tap, and after a restart a bar shows the progress until it is really back.
 - **Done means done.** A tick appears only when all lights are truly off.
 - **Buttons are easy to hit.** Small ones have invisible room around them.
 - **Every view has its own light**, so you know where you are before you have read the title. On a large screen the weather card follows the sun, and it rains when it rains.
@@ -76,7 +76,7 @@ Home Assistant 2026.11 or newer, and these from its Marketplace (called HACS in 
 
 | Name | | What it does here |
 |---|---|---|
-| [button-card](https://github.com/custom-cards/button-card) | **required** | draws the cards |
+| [button-card](https://github.com/custom-cards/button-card) | **required**, version 7 or newer | draws the cards |
 | [Bubble Card](https://github.com/Clooos/Bubble-Card) | **required** | opens the pop-ups |
 | [Elstar theme](https://github.com/Mrtnvw/elstar-theme) | recommended | the right colours in light and dark |
 | [Plotly Graph Card](https://github.com/dbuezas/lovelace-plotly-graph-card) | nicer with it | the graphs of temperature and power |
