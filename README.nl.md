@@ -2,25 +2,25 @@
 
 [English](README.md) · **Nederlands**
 
-Een rustig dashboard in glasstijl voor Home Assistant, dat zichzelf vult met jouw eigen kamers. Een voor je telefoon en een voor je grote scherm, met het gevoel van een app die op het apparaat thuishoort.
+Een dashboard voor Home Assistant in glasstijl. Het bouwt zichzelf op uit de ruimtes en apparaten die je al hebt, met een versie voor je telefoon en een voor een groot scherm.
 
 [![Elstar installeren](images/installeren.svg)](#installeren)
 
-Vier links openen, en daarna voeg je het dashboard toe. Geen code.
+Je opent vier links en voegt daarna het dashboard toe. Je hoeft geen code te schrijven.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/hero-dark.webp">
   <img src="images/hero-light.webp" alt="Elstar Desktop op een groot scherm met Elstar Mobile ernaast">
 </picture>
 
-- **Niets om in te vullen.** Elstar leest je ruimtes en apparaten en bouwt zelf de kamers, de lampen, het klimaat, de energie en de agenda. Geen YAML om te kopiëren, geen entiteiten om op te zoeken.
-- **Je ziet hoe het ervoor staat, geen muur van knoppen.** De bediening zit achter een tik.
-- **Het beweegt als een app.** Pop-ups groeien uit de kaart die je aanraakt, het vlak in de tabbalk glijdt mee en schakelaars reageren meteen.
-- **Licht, donker, Engels en Nederlands**, allemaal helemaal af.
+- Elstar maakt de pagina's voor kamers, lampen, klimaat, energie en agenda op basis van je ruimtes. Je hoeft geen YAML te kopiëren en geen entiteiten op te zoeken.
+- De kaarten tonen hoe het ervoor staat. Je tikt op een kaart voor de bediening.
+- Tabs, pop-ups en schakelaars zijn geanimeerd, zoals in een app op je telefoon.
+- Er is een lichte en een donkere versie, in het Engels en het Nederlands.
 
 Alle afbeeldingen tonen een verzonnen huis, met de Engelse versie. Het dashboard zelf volgt de taal van je Home Assistant.
 
-**Op deze pagina:** [Installeren](#installeren) · [Voeg het dashboard toe](#voeg-het-dashboard-toe) · [Je startpagina](#maak-het-je-startpagina) · [Wat je nodig hebt](#wat-je-nodig-hebt) · [Wat het anders maakt](#wat-het-anders-maakt) · [Wat je ziet](#wat-je-ziet) · [Hoe het voelt](#hoe-het-voelt) · [Naar je hand zetten](#zet-het-naar-je-hand) · [Stijlboek (Engels)](docs/style-guide.md) · [Updates](#updates) · [Vragen](#vragen)
+**Op deze pagina:** [Installeren](#installeren) · [Voeg het dashboard toe](#voeg-het-dashboard-toe) · [Je startpagina](#maak-het-je-startpagina) · [Wat je nodig hebt](#wat-je-nodig-hebt) · [Wat het doet](#wat-het-doet) · [Wat je ziet](#wat-je-ziet) · [Beweging en aanraken](#beweging-en-aanraken) · [Naar je hand zetten](#zet-het-naar-je-hand) · [Stijlboek (Engels)](docs/style-guide.md) · [Updates](#updates) · [Vragen](#vragen)
 
 ## Installeren
 
@@ -62,7 +62,7 @@ Zo opent Home Assistant met Elstar, op elk apparaat:
 2. Kies **Uiterlijk**.
 3. Kies bij **Dashboard** voor **Elstar**.
 
-Dit doe je één keer. Home Assistant bewaart deze keuze bij je account en niet bij het apparaat, dus ze geldt op je telefoon en op je computer. Daar is het dashboard **Elstar** voor: het kiest op elk apparaat de juiste versie.
+Dit doe je één keer. Home Assistant bewaart deze keuze bij je account en niet bij het apparaat, dus ze geldt op je telefoon en op je computer. Het dashboard **Elstar** kiest op elk apparaat de juiste versie.
 
 - **Voor iedereen thuis:** ga naar **Instellingen > Dashboards**, open het menu naast Elstar en kies **Stel in als standaard**. Dat geldt voor iedereen die zelf geen dashboard heeft gekozen.
 - **Een apparaat dat altijd dezelfde versie moet tonen**, zoals een tablet aan de muur: geef het een eigen gebruiker en kies in dat profiel **Elstar Mobile** of **Elstar Desktop**.
@@ -85,17 +85,17 @@ Installeer ze allemaal om precies te krijgen wat je op de afbeeldingen ziet. Zon
 
 De Marketplace installeert deze niet voor je. Ontbreekt er een die nodig is, dan zegt het dashboard welke, met een link.
 
-## Wat het anders maakt
+## Wat het doet
 
-**Het meldt zich alleen als er iets te melden is.** Is alles goed, dan zie je één groene regel: "Alles in orde". Staat er een raam open, is een rookmelder offline of is een lekkagesensor nat, dan maakt die regel plaats voor wat je aandacht vraagt. Het ernstigste staat bovenaan, met de ruimte erbij. Lege batterijen wachten op een stille grijze regel. Wat nu aanstaat, zoals een timer, muziek of de zonnepanelen, zie je als kleine chips die verdwijnen zodra het stopt.
+Op de startpagina staat een statuskaart. Is er niets aan de hand, dan staat er één groene regel: "Alles in orde". Staat er een raam open, is een rookmelder offline of is een lekkagesensor nat, dan toont de kaart dat, met de ruimte erbij en het ernstigste bovenaan. Batterijen die bijna leeg zijn staan eronder op een grijze regel. Een timer, muziek of de zonnepanelen zie je als kleine chip zolang ze aanstaan.
 
-**Het doet nooit alsof.** Een sensor die offline is, staat er als offline en niet als "dicht" of "veilig". Een agenda die niet bereikbaar is, wordt genoemd in plaats van een lege dag te tonen. Een schakelaar die geen antwoord krijgt, veert terug en vertelt waarom, met een knop om het opnieuw te proberen.
+Een sensor die offline is, staat er als offline en niet als "dicht" of "veilig". Is een agenda niet bereikbaar, dan zegt Elstar welke en toont het geen lege dag. Krijgt een schakelaar geen antwoord, dan gaat hij terug en lees je waarom, met een knop om het opnieuw te proberen.
 
-**Kleur betekent iets.** Oranje is warmte of aandacht, amber is licht, blauw is kou of stroom, groen is goed en rood is gevaar. Een instelling die gewoon een instelling is, blijft grijs. Zo is één blik genoeg.
+De kleuren hebben een vaste betekenis: oranje is warmte of aandacht, amber is licht, blauw is kou of stroom, groen is goed en rood is gevaar. Gewone instellingen zijn grijs.
 
-**Twee dashboards, elk gemaakt voor zijn scherm.** De telefoonversie is één kolom die je met je duim bedient. De grote versie heeft een glazen zijbalk met de klok, het weer en wie er thuis is, en daarnaast tot drie kolommen. Ze delen dezelfde onderdelen, dus je hoeft niets twee keer te leren. Je voegt één dashboard toe, en dat toont de versie die bij het scherm past.
+De telefoonversie is één kolom die je met je duim bedient. De grote versie heeft een zijbalk met de klok, het weer en wie er thuis is, en daarnaast maximaal drie kolommen. Beide bestaan uit dezelfde onderdelen. Je voegt één dashboard toe, en dat toont de versie die bij het scherm past.
 
-**Het blijft van jou, en het blijft bij.** Het dashboard bouwt zichzelf elke keer dat je het opent. Je keuzes staan in je eigen Home Assistant, dus een update overschrijft ze nooit, en een nieuwe lamp verschijnt vanzelf.
+Het dashboard wordt opnieuw opgebouwd elke keer dat je het opent, dus een nieuwe lamp verschijnt vanzelf. Je instellingen staan in je eigen Home Assistant en een update overschrijft ze niet.
 
 ## Wat je ziet
 
@@ -109,9 +109,9 @@ De Marketplace installeert deze niet voor je. Ontbreekt er een die nodig is, dan
 | **Agenda** | De komende twee weken uit al je agenda's, en je takenlijsten |
 | **Meer** | Alle lampen, status, automatiseringen, je eigen modi zoals Vakantie, en onderhoud |
 
-Een scherm dat niets te tonen heeft, wordt weggelaten. Geen agenda betekent geen tab Agenda.
+Een scherm dat niets te tonen heeft, wordt weggelaten. Zonder agenda is er dus geen tab Agenda.
 
-**Tik op een kamer** en hij opent met alles erin: scènes, klimaat, ramen, lampen, gordijnen, media, apparaten en automatiseringen, in de volgorde waarin je ze gebruikt. De scène die je het laatst koos, blijft opgelicht.
+Tik op een kamer om hem te openen. Je ziet de scènes, het klimaat, de ramen, lampen, gordijnen, media, apparaten en automatiseringen. De scène die je het laatst koos, blijft opgelicht.
 
 ![Een kamer op een groot scherm](images/desktop-room.webp)
 
@@ -119,21 +119,21 @@ Een scherm dat niets te tonen heeft, wordt weggelaten. Geen agenda betekent geen
 
 ![Elstar Mobile in donker: thuis, een kamer, agenda en meer](images/phone-dark.webp)
 
-## Hoe het voelt
+## Beweging en aanraken
 
 ![Van tab wisselen, een kamer openen, een schakelaar en vasthouden om te herstarten](images/motion.gif)
 
-- **Tabs glijden.** Het vlak vertrekt zodra je tikt en komt aan terwijl het scherm wisselt. De beweging die je het vaakst ziet, is de rustigste.
-- **Pop-ups groeien** uit de kaart waarop je tikte, dus je weet waar ze vandaan komen.
-- **Schakelaars reageren meteen** en veren zacht op hun plek. Je wacht nooit tot de lamp zich meldt.
-- **Vasthouden bij wat ertoe doet.** Een deur openen en Home Assistant herstarten kosten 1,2 seconde vasthouden. Laat je los, dan gebeurt er niets. De deur weer op slot doen is één tik, en na een herstart toont een balk de voortgang tot Home Assistant echt terug is.
-- **Klaar is klaar.** Een vinkje verschijnt pas als alle lampen echt uit zijn.
-- **Knoppen zijn makkelijk te raken.** Om kleine knoppen zit onzichtbare ruimte.
-- **Elk scherm heeft zijn eigen licht**, dus je weet waar je bent voordat je de titel hebt gelezen. Op een groot scherm volgt de weerkaart de zon, en het regent er als het regent.
+- Wissel je van tab, dan schuift het vlak naar de nieuwe tab terwijl het scherm wisselt.
+- Een pop-up opent vanuit de kaart waarop je tikte.
+- Een schakelaar beweegt zodra je tikt. Hij wacht niet tot de lamp antwoord geeft.
+- Om een deur van het slot te halen of Home Assistant te herstarten houd je de knop 1,2 seconde vast. Laat je eerder los, dan gebeurt er niets. De deur weer op slot doen is één tik. Na een herstart toont een balk de voortgang tot Home Assistant terug is.
+- Na "Alle lampen uit" zie je een vinkje als alle lampen uit zijn, en niet eerder.
+- Kleine knoppen hebben een groter aanraakvlak dan je ziet.
+- Elk scherm heeft eigen achtergrondkleuren. Op een groot scherm volgt de weerkaart de zon, en als het regent zie je regen.
 
-Vraagt je apparaat om minder beweging, minder doorzichtigheid of meer contrast? Elstar volgt dat. Je kunt de animaties ook uitzetten in de instellingen.
+Heb je je apparaat ingesteld op minder beweging, minder doorzichtigheid of meer contrast, dan volgt Elstar dat. Je kunt de animaties ook uitzetten in de instellingen.
 
-De gedachte erachter, met elke kleur, maat en beweging, staat in het [stijlboek](docs/style-guide.md) (in het Engels).
+Het [stijlboek](docs/style-guide.md) beschrijft elke kleur, maat en beweging (in het Engels).
 
 ## Het toont wat er in je ruimtes staat
 
@@ -200,11 +200,11 @@ strategy:
       cards: []
 ```
 
-Het [stijlboek](docs/style-guide.md#build-your-own-card) laat zien welke bouwstenen je kunt gebruiken, zodat jouw kaart eruitziet alsof hij er altijd al was.
+Het [stijlboek](docs/style-guide.md#build-your-own-card) laat zien welke bouwstenen je kunt gebruiken, zodat jouw kaart bij de rest past.
 
 ## Updates
 
-Updates verschijnen onder **Instellingen > Updates**, net als alle andere. Je instellingen staan in je eigen dashboard, dus een update overschrijft ze nooit. Herlaad de pagina na het bijwerken.
+Updates verschijnen onder **Instellingen > Updates**, net als alle andere. Je instellingen staan in je eigen dashboard, dus een update overschrijft ze niet. Herlaad de pagina na het bijwerken.
 
 Kies niet voor **Controle overnemen** als je updates wilt blijven krijgen: daarmee wordt het dashboard een vaste kopie.
 

@@ -4,12 +4,12 @@
 **English** · [Nederlands](README.nl.md)
 <!-- ha-marketplace:exclude-end -->
 
-A calm, glass-style dashboard for Home Assistant that fills itself from your own rooms. One for your phone, one for your large screen, with the feel of an app that belongs on the device.
+A dashboard for Home Assistant in a glass style. It builds itself from the areas and devices you already have, with one version for your phone and one for a large screen.
 
 <!-- ha-marketplace:exclude-start -->
 [![Install Elstar](images/install.svg)](#install)
 
-Four links to open, and then you add the dashboard. No code.
+You open four links and then add the dashboard. There is no code to write.
 <!-- ha-marketplace:exclude-end -->
 
 <picture>
@@ -17,14 +17,14 @@ Four links to open, and then you add the dashboard. No code.
   <img src="images/hero-light.webp" alt="Elstar Desktop on a large screen with Elstar Mobile next to it">
 </picture>
 
-- **Nothing to fill in.** Elstar reads your areas and devices and builds the rooms, the lights, the climate, the energy and the calendar by itself. No YAML to copy, no entity names to look up.
-- **You see how things are, not a wall of buttons.** The controls wait behind a tap.
-- **It moves like an app.** Pop-ups grow out of the card you touch, the tab highlight glides, switches answer at once.
-- **Light, dark, English and Dutch**, all finished.
+- Elstar makes the pages for rooms, lights, climate, energy and calendar from your areas. You don't copy YAML or look up entity names.
+- The cards show how things are. You tap a card to get the controls.
+- Tabs, pop-ups and switches are animated, as in a phone app.
+- There is a light and a dark version, in English and Dutch.
 
 All pictures show an invented home.
 
-**On this page:** [Install](#install) · [Add the dashboard](#add-the-dashboard) · [Your start page](#make-it-your-start-page) · [What you need](#what-you-need) · [What makes it different](#what-makes-it-different) · [What you see](#what-you-see) · [How it feels](#how-it-feels) · [Make it yours](#make-it-yours) · [Style guide](docs/style-guide.md) · [Updates](#updates) · [Questions](#questions)
+**On this page:** [Install](#install) · [Add the dashboard](#add-the-dashboard) · [Your start page](#make-it-your-start-page) · [What you need](#what-you-need) · [What it does](#what-it-does) · [What you see](#what-you-see) · [Movement and touch](#movement-and-touch) · [Make it yours](#make-it-yours) · [Style guide](docs/style-guide.md) · [Updates](#updates) · [Questions](#questions)
 
 <!-- ha-marketplace:exclude-start -->
 ## Install
@@ -68,7 +68,7 @@ So that Home Assistant opens with Elstar, on every device:
 2. Choose **Appearance**.
 3. At **Dashboard**, pick **Elstar**.
 
-You do this once. Home Assistant keeps this choice with your account, not with the device, so it counts on your phone and on your computer. That is what the dashboard **Elstar** is for: it picks the right version on each of them.
+You do this once. Home Assistant keeps this choice with your account, not with the device, so it counts on your phone and on your computer. The dashboard **Elstar** picks the right version on each of them.
 
 - **For everyone at home:** go to **Settings > Dashboards**, open the menu next to Elstar and choose **Set as default**. It counts for everyone who has not chosen a dashboard of their own.
 - **One device that must always show the same version**, such as a tablet on the wall: give it its own user, and pick **Elstar Mobile** or **Elstar Desktop** in that user's profile.
@@ -91,17 +91,17 @@ Install all of them to get exactly what you see in the pictures. Without the "ni
 
 The Marketplace does not install these for you. If a required one is missing, the dashboard says which and links to it.
 
-## What makes it different
+## What it does
 
-**It speaks up only when there is something to say.** When all is well you see one green line: "All good". If a window is open, a smoke detector is offline or a leak sensor is wet, that line makes room for what needs you, the most serious first, with the room it is in. Low batteries wait on a quiet grey line. What is on right now, such as a timer, music or the solar panels, shows as small chips that disappear when it stops.
+The home page has a status card. When nothing is wrong it shows one green line, "All good". If a window is open, a smoke detector is offline or a leak sensor is wet, the card shows that instead, with the room it is in and the most serious first. Low batteries are on a grey line below it. A timer, music or the solar panels show as a small chip while they are on.
 
-**It never pretends.** A sensor that is offline is shown as offline, not as "closed" or "safe". A calendar that can't be reached is named, instead of showing an empty day. A switch that gets no answer springs back and tells you why, with a button to try again.
+A sensor that is offline is shown as offline, not as "closed" or "safe". If a calendar can't be reached, Elstar says which one and doesn't show an empty day. If a switch gets no answer, it goes back and tells you why, with a button to try again.
 
-**Colour means something.** Orange is heat or attention, amber is light, blue is cold or power, green is fine, red is danger. A setting that is simply a setting stays grey. So one glance is enough.
+The colours have a fixed meaning: orange is heat or attention, amber is light, blue is cold or power, green is fine and red is danger. Ordinary settings are grey.
 
-**Two dashboards, each made for its screen.** The phone version is one column you can use with one thumb. The large version has a glass sidebar with the clock, the weather and who is home, and up to three columns of content next to it. They share the same parts, so you never have to learn anything twice. Add one dashboard, and it shows the version that fits the screen.
+The phone version is one column that you can use with one thumb. The large version has a sidebar with the clock, the weather and who is home, and up to three columns next to it. Both are made of the same parts. You add one dashboard, and it shows the version that fits the screen.
 
-**It stays yours, and up to date.** The dashboard builds itself every time it opens. Your choices are kept in your own Home Assistant, so an update never overwrites them, and a new lamp appears by itself.
+The dashboard is built again every time you open it, so a new lamp appears by itself. Your settings are kept in your own Home Assistant, and an update doesn't overwrite them.
 
 ## What you see
 
@@ -115,9 +115,9 @@ The Marketplace does not install these for you. If a required one is missing, th
 | **Calendar** | The next two weeks from all your calendars, and your to-do lists |
 | **More** | All lights, status, automations, your own modes such as Holiday, and maintenance |
 
-A view that has nothing to show is left out. No calendar means no calendar tab.
+A view that has nothing to show is left out, so without a calendar there is no calendar tab.
 
-**Tap a room** and it opens with everything in it: scenes, climate, windows, lights, blinds, media, devices and automations, in the order you use them. The scene you chose last stays lit.
+Tap a room to open it. You see its scenes, climate, windows, lights, blinds, media, devices and automations. The scene you chose last stays lit.
 
 ![A room on a large screen](images/desktop-room.webp)
 
@@ -125,21 +125,21 @@ A view that has nothing to show is left out. No calendar means no calendar tab.
 
 ![Elstar Mobile in dark: home, a room, calendar and more](images/phone-dark.webp)
 
-## How it feels
+## Movement and touch
 
 ![Switching tabs, opening a room, a switch and hold to restart](images/motion.gif)
 
-- **Tabs glide.** The highlight leaves the moment you touch and arrives while the view changes. The most used movement is the calmest.
-- **Pop-ups grow** out of the card you tapped, so you know where they came from.
-- **Switches answer at once** and spring softly into place. You never wait for the lamp to report back.
-- **Hold for what matters.** Unlocking a door and restarting Home Assistant take 1.2 seconds of holding. Let go, and nothing happens. Locking the door again is one tap, and after a restart a bar shows the progress until it is really back.
-- **Done means done.** A tick appears only when all lights are truly off.
-- **Buttons are easy to hit.** Small ones have invisible room around them.
-- **Every view has its own light**, so you know where you are before you have read the title. On a large screen the weather card follows the sun, and it rains when it rains.
+- When you switch tabs, the highlight slides to the new tab while the view changes.
+- A pop-up opens from the card you tapped.
+- A switch moves as soon as you tap it. It doesn't wait for the lamp to answer.
+- To unlock a door or restart Home Assistant you hold the button for 1.2 seconds. If you let go earlier, nothing happens. Locking the door again is one tap. After a restart a bar shows the progress until Home Assistant is back.
+- After "All lights off" you see a tick when all lights are off, and not before.
+- Small buttons have a larger touch area than you see.
+- Every view has its own background colours. On a large screen the weather card follows the sun, and shows rain when it rains.
 
-Does your device ask for reduced motion, less transparency or more contrast? Elstar follows. You can also switch the animations off in the settings.
+Elstar follows your device if you have asked it for reduced motion, less transparency or more contrast. You can also switch the animations off in the settings.
 
-The thinking behind it, with every colour, size and movement, is in the [style guide](docs/style-guide.md).
+The [style guide](docs/style-guide.md) describes every colour, size and movement.
 
 ## It shows what your areas contain
 
@@ -206,11 +206,11 @@ strategy:
       cards: []
 ```
 
-The [style guide](docs/style-guide.md#build-your-own-card) shows which building blocks you can use, so that your card looks as if it has always been there.
+The [style guide](docs/style-guide.md#build-your-own-card) shows which building blocks you can use, so that your card matches the rest.
 
 ## Updates
 
-Updates appear under **Settings > Updates**, like any other. Your settings live in your own dashboard, so an update never overwrites them. Reload the page after updating.
+Updates appear under **Settings > Updates**, like any other. Your settings live in your own dashboard, so an update does not overwrite them. Reload the page after updating.
 
 Don't use **Take control** if you want to keep getting updates: that turns the dashboard into a fixed copy.
 
