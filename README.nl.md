@@ -16,7 +16,7 @@ Je opent vier links en voegt daarna het dashboard toe. Je hoeft geen code te sch
 - Elstar maakt de pagina's voor kamers, lampen, klimaat, energie en agenda op basis van je ruimtes. Je hoeft geen YAML te kopiëren en geen entiteiten op te zoeken.
 - De kaarten tonen hoe het ervoor staat. Je tikt op een kaart voor de bediening.
 - Tabs, pop-ups en schakelaars zijn geanimeerd, zoals in een app op je telefoon.
-- Er is een lichte en een donkere versie, in het Engels en het Nederlands.
+- Er is een lichte en een donkere versie, in het Engels, het Nederlands en het Duits.
 
 Alle afbeeldingen tonen een verzonnen huis, met de Engelse versie. Het dashboard zelf volgt de taal van je Home Assistant.
 
@@ -181,7 +181,7 @@ Heb je jezelf buitengesloten? Zet `?disable_km` achter het adres, en het menu is
 
 ### Je eigen kaarten
 
-In de ruwe configuratie-editor kun je eigen inhoud toevoegen. `links` zet extra links in de zijbalk van de grote versie. Ook `language` (`en` of `nl`), `background` en `energy: false` staan daar.
+In de ruwe configuratie-editor kun je eigen inhoud toevoegen. `links` zet extra links in de zijbalk van de grote versie. Ook `language` (`en`, `nl` of `de`), `background` en `energy: false` staan daar.
 
 ```yaml
 strategy:

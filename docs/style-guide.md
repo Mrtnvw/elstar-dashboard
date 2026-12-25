@@ -291,10 +291,10 @@ Everything about one room or system. It starts with its own title and key figure
 
 - Everyday words and short parts, separated by " · ".
 - On a card: short lines without a full stop. In a pop-up or a message: whole sentences.
-- Numbers follow the language of the user: `20.4°` in English, `20,4°` in Dutch. Power is in W below 1000 and in kW above.
+- Numbers follow the language of the user: `20.4°` in English, `20,4°` in Dutch and German. Power is in W below 1000 and in kW above.
 - Say "Today", "Tomorrow" or the date.
 - A missing value is "Unknown" or a dash. Never "NaN", "undefined" or an empty space.
-- English and Dutch are both complete. A new text always comes in both.
+- English, Dutch and German are all complete. A new text always comes in all three.
 
 ## Icons
 

@@ -31,7 +31,7 @@
       devices: 'Devices', media: 'Media', views: 'Views', people: 'People', settings: 'Settings',
       automations: 'Automations', updates: 'Updates', updates_none: 'Everything is up to date', updates_n: 'updates available',
       update_1: 'update available', about: 'About', now: 'Now', sunrise: 'sunrise', sunset: 'sunset', closed: 'closed',
-      temperature: 'Temperature', humidity: 'Humidity', on: 'on', room_temps: 'Temperature per room', other_rooms: 'Other rooms', turn_off_all: 'All lights off',
+      temperature: 'Temperature', humidity: 'Humidity', humidity_in: 'humidity', on: 'on', room_temps: 'Temperature per room', other_rooms: 'Other rooms', turn_off_all: 'All lights off',
       turn_off_confirm: 'Turn off every light in the house?',
       calendar: 'Calendar', today: 'Today', tomorrow: 'Tomorrow', all_day: 'All day', nothing_planned: 'Nothing planned', unreachable: '{x} can’t be reached', unreachable_all: 'Can’t be reached', until: 'to {x}', till: 'till {x}', event: 'Event', todo: 'To do',
       all_lights: 'All lights', lamps_on: 'lights on', lamp_on: 'light on', modes: 'Modes', upkeep: 'Maintenance and setup', last24: 'Last 24 hours', period: 'Period',
@@ -61,7 +61,7 @@
       devices: 'Apparaten', media: 'Media', views: 'Weergaven', people: 'Mensen', settings: 'Instellingen',
       automations: 'Automatiseringen', updates: 'Updates', updates_none: 'Alles is bijgewerkt', updates_n: 'updates beschikbaar',
       update_1: 'update beschikbaar', about: 'Over', now: 'Nu', sunrise: 'zon op', sunset: 'zon onder', closed: 'dicht',
-      temperature: 'Temperatuur', humidity: 'Luchtvochtigheid', on: 'aan', room_temps: 'Temperatuur per ruimte', other_rooms: 'Andere ruimtes', turn_off_all: 'Alle lampen uit',
+      temperature: 'Temperatuur', humidity: 'Luchtvochtigheid', humidity_in: 'luchtvochtigheid', on: 'aan', room_temps: 'Temperatuur per ruimte', other_rooms: 'Andere ruimtes', turn_off_all: 'Alle lampen uit',
       turn_off_confirm: 'Alle lampen in huis uitzetten?',
       calendar: 'Agenda', today: 'Vandaag', tomorrow: 'Morgen', all_day: 'Hele dag', nothing_planned: 'Niets gepland', unreachable: '{x} niet bereikbaar', unreachable_all: 'Niet bereikbaar', until: 't/m {x}', till: 'tot {x}', event: 'Afspraak', todo: 'Te doen',
       all_lights: 'Alle lampen', lamps_on: 'lampen aan', lamp_on: 'lamp aan', modes: 'Modi', upkeep: 'Onderhoud en instellingen', last24: 'Afgelopen 24 uur', period: 'Periode',
@@ -77,6 +77,36 @@
       missing_text: 'Installeer deze dashboardkaarten via Instellingen > Marketplace (HACS op oudere versies) en ververs de pagina:',
       empty: 'Geen ruimtes met apparaten gevonden', empty_text: 'Maak ruimtes aan onder Instellingen > Ruimtes en wijs je apparaten toe. Dit dashboard vult zich dan vanzelf.',
       weather: { 'clear-night': 'helder', cloudy: 'bewolkt', fog: 'mist', hail: 'hagel', lightning: 'onweer', 'lightning-rainy': 'onweer', partlycloudy: 'half bewolkt', pouring: 'zware regen', rainy: 'regen', snowy: 'sneeuw', 'snowy-rainy': 'natte sneeuw', sunny: 'zonnig', windy: 'winderig', 'windy-variant': 'winderig', exceptional: 'bijzonder weer' },
+    },
+    de: {
+      hello: ['Gute Nacht', 'Guten Morgen', 'Guten Tag', 'Guten Abend'], part: ['in der Nacht', 'am Morgen', 'am Nachmittag', 'am Abend'], feels: 'gefühlt', light_1: 'Lampe', light_n: 'Lampen',
+      sky: { 'clear-night': 'Klar', cloudy: 'Bewölkt', fog: 'Neblig', hail: 'Hagel', lightning: 'Gewitter', 'lightning-rainy': 'Gewitter', partlycloudy: 'Teils bewölkt', pouring: 'Starkregen', rainy: 'Regnerisch', snowy: 'Schnee', 'snowy-rainy': 'Schneeregen', sunny: 'Sonnig', windy: 'Windig', 'windy-variant': 'Windig' },
+      home: 'Zuhause', lights: 'Licht', climate: 'Klima', energy: 'Energie', more: 'Mehr', overview: 'Übersicht',
+      outside: 'draußen', at_home: 'Zuhause', away: 'Unterwegs', inside: 'Innen', lights_on: 'Lampen an', open: 'Offen',
+      power: 'Strom', returning: 'Einspeisung', unknown: 'Unbekannt', rooms: 'Räume', light_on: 'Licht an', light_off: 'Licht aus',
+      ok: 'Alles in Ordnung', ok_sub: 'Nichts braucht deine Aufmerksamkeit', offline: 'offline', detectors: 'Melder', detected: 'erkannt', maintenance: 'Wartung',
+      open_one: 'ist offen', open_many: 'Türen oder Fenster offen',
+      status: 'Status', safety: 'Sicherheit', openings: 'Türen und Fenster', batteries: 'Schwache Batterien', none: 'Nichts zu melden',
+      heating: 'heizt', cooling: 'kühlt', idle: 'in Ruhe', off: 'aus', target: 'Soll', scenes: 'Szenen', covers: 'Vorhänge und Rollläden',
+      devices: 'Geräte', media: 'Medien', views: 'Ansichten', people: 'Personen', settings: 'Einstellungen',
+      automations: 'Automationen', updates: 'Updates', updates_none: 'Alles ist aktuell', updates_n: 'Updates verfügbar',
+      update_1: 'Update verfügbar', about: 'Über', now: 'Jetzt', sunrise: 'Sonnenaufgang', sunset: 'Sonnenuntergang', closed: 'geschlossen',
+      temperature: 'Temperatur', humidity: 'Luftfeuchtigkeit', humidity_in: 'Luftfeuchtigkeit', on: 'an', room_temps: 'Temperatur je Raum', other_rooms: 'Andere Räume', turn_off_all: 'Alle Lampen aus',
+      turn_off_confirm: 'Alle Lampen im Haus ausschalten?',
+      calendar: 'Kalender', today: 'Heute', tomorrow: 'Morgen', all_day: 'Ganztägig', nothing_planned: 'Nichts geplant', unreachable: '{x} nicht erreichbar', unreachable_all: 'Nicht erreichbar', until: 'bis {x}', till: 'bis {x}', event: 'Termin', todo: 'Aufgaben',
+      all_lights: 'Alle Lampen', lamps_on: 'Lampen an', lamp_on: 'Lampe an', modes: 'Modi', upkeep: 'Wartung und Einrichtung', last24: 'Letzte 24 Stunden', period: 'Zeitraum',
+      price_now: 'Strompreis jetzt', grid: 'Netz', solar: 'Solar', no_sun: 'Keine Sonne', battery: 'Batterie', from_grid: 'Aus dem Netz', to_grid: 'Eingespeist', using: 'Verbraucher jetzt', using_none: 'Kein Gerät verbraucht Strom',
+      charging: 'Lädt', discharging: 'Entlädt', heats: 'Heizt', room: 'Raum', playing: 'spielt', cleaning: 'saugt', unlocked: 'aufgeschlossen', armed: 'scharf', timer: 'Timer', backup: 'Backup', no_backup: 'Kein automatisches Backup gefunden', more_n: 'weitere',
+      kiosk: 'Kioskmodus', kiosk_on: 'Menü und Seitenleiste sind ausgeblendet', kiosk_off: 'Ganzes Menü sichtbar', kiosk_need: 'Braucht Kiosk Mode aus dem Marketplace',
+      edit: 'Dashboard einrichten', edit_sub: 'Räume, Sensoren und Animationen',
+      restart: 'Home Assistant neu starten', restart_ask: 'Home Assistant neu starten? Das Dashboard und die Automationen sind dann etwa eine Minute nicht verfügbar.', restart_rest: 'Fragt vorher nach',
+      hold: { rest: 'Zum Neustarten gedrückt halten', hold: 'Weiter gedrückt halten…', off: 'Losgelassen, nichts passiert', busy: 'Startet neu…', done: 'Wieder verbunden', fail: 'Neustart hat nicht geklappt' },
+      lock: { is: { locked: 'Abgeschlossen', unlocked: 'Aufgeschlossen', locking: 'Moment', unlocking: 'Moment', open: 'Geöffnet', opening: 'Moment', jammed: 'Klemmt' }, rest: 'Zum Aufschließen gedrückt halten', tap: 'Zum Abschließen tippen', ask: '{x} aufschließen?', hold: 'Weiter gedrückt halten…', off: 'Losgelassen, noch abgeschlossen', busy: 'Moment' },
+      say: { silent: 'keine Antwort. Der Schalter steht wieder wie vorher.', again: 'Nochmal' },
+      missing: 'Diesem Dashboard fehlt noch etwas',
+      missing_text: 'Installiere diese Dashboard-Karten unter Einstellungen > Marketplace (HACS in älteren Versionen) und lade die Seite neu:',
+      empty: 'Keine Bereiche mit Geräten gefunden', empty_text: 'Lege unter Einstellungen > Bereiche deine Räume an und ordne ihnen Geräte zu. Dieses Dashboard füllt sich dann von selbst.',
+      weather: { 'clear-night': 'klar', cloudy: 'bewölkt', fog: 'Nebel', hail: 'Hagel', lightning: 'Gewitter', 'lightning-rainy': 'Gewitter', partlycloudy: 'teils bewölkt', pouring: 'Starkregen', rainy: 'Regen', snowy: 'Schnee', 'snowy-rainy': 'Schneeregen', sunny: 'sonnig', windy: 'windig', 'windy-variant': 'windig', exceptional: 'ungewöhnliches Wetter' },
     },
   };
 
@@ -358,7 +388,7 @@
     if (off.length) top.push(h.row('mdi:shield-alert-outline', h.C.orange, off.length === 1 ? name(off[0]) : `${off.length} ${d.t.detectors}`, off.length === 1 ? d.t.offline : `${d.t.offline}: ${off.map(name).join(', ')}`, '', !top.length));
     if (!top.length) top.push(h.row('mdi:check-circle', h.C.green, d.t.ok, d.t.ok_sub, '', true));
     // One still line: what fits in 32 characters, then "+2 more".
-    const low = d.batteries.filter((e) => h.n(e, 100) < d.low).map((e) => `${name(e).replace(/[\s:·-]*(battery( level)?|batterij(niveau)?)\s*$/i, '')} ${h.num(h.n(e), 0)}%`);
+    const low = d.batteries.filter((e) => h.n(e, 100) < d.low).map((e) => `${name(e).replace(/[\s:·-]*(battery( level)?|batterij(niveau)?|batterie(stand|ladung)?|akku(stand)?)\s*$/i, '')} ${h.num(h.n(e), 0)}%`);
     const fit = [];
     for (const x of low) { if (fit.length && [...fit, x].join(', ').length > 32) break; fit.push(x); }
     const rest = low.length - fit.length;
@@ -825,7 +855,7 @@
       const b = w.length ? [caption(a.length > 1 ? t.other_rooms : t.room_temps, true), group(w.map((x) => rowOf((h, d) => {
         const T = d.e.startsWith('climate.') ? parseFloat(h.a(d.e, 'current_temperature')) : h.n(d.e, NaN);
         return h.row(d.i, h.C.teal, d.n, d.h && h.ok(d.h) ? `${h.num(h.n(d.h), 0)}% ${d.w}` : '', isNaN(T) ? '–' : h.deg(T), true);
-      }, { e: x.temp, h: x.hum, n: x.name, i: x.icon, w: t.humidity.toLowerCase() }, pop(x.hash))))] : [];
+      }, { e: x.temp, h: x.hum, n: x.name, i: x.icon, w: t.humidity_in }, pop(x.hash))))] : [];
       const main = home.areas.find((x) => x.climate.length) || w[0], day = main ? tempChart(c, main.temp, main.climate[0]) : [];
       return [a, b, day.length ? [caption(`${main.name} · ${t.last24}`, true), ...day] : []].filter((x) => x.length);
     },
@@ -1538,6 +1568,7 @@ border:.5px solid var(--${ID}-line,rgba(255,255,255,.26));box-shadow:var(--${ID}
   const LABEL = {
     en: { name: 'Name', weather_entity: 'Weather', indoor_entity: 'Indoor temperature', power_entity: 'Power from the grid now', solar_entity: 'Solar power now', battery_entity: 'Battery power now', price_entity: 'Electricity price', calendars: 'Calendars', todo: 'To-do lists', modes: 'Switches to show as modes under More', people: 'People', room_tiles: 'Number of room tiles', area_order: 'Rooms to show first, in this order', hide_areas: 'Rooms to hide', outdoor_areas: 'Outdoor areas: their lights don\'t count for "Lights on" and "All lights off"', hide: 'Entities to hide', hide_header: 'Start in kiosk mode: menu and sidebar hidden (needs Kiosk Mode)', kiosk_entity: 'Share the kiosk switch between devices through this helper', animations: 'Animations' },
     nl: { name: 'Naam', weather_entity: 'Weer', indoor_entity: 'Binnentemperatuur', power_entity: 'Vermogen van het net nu', solar_entity: 'Vermogen van de zonnepanelen nu', battery_entity: 'Vermogen van de batterij nu', price_entity: 'Stroomprijs', calendars: 'Agenda\'s', todo: 'Takenlijsten', modes: 'Schakelaars die als modus onder Meer staan', people: 'Mensen', room_tiles: 'Aantal kamertegels', area_order: 'Ruimtes die vooraan staan, in deze volgorde', hide_areas: 'Ruimtes verbergen', outdoor_areas: 'Buiten: deze lampen tellen niet mee bij "Lampen aan" en "Alle lampen uit"', hide: 'Entiteiten verbergen', hide_header: 'Starten in kioskmodus: menu en zijbalk verborgen (vraagt Kiosk Mode)', kiosk_entity: 'Kioskschakelaar delen tussen apparaten via deze helper', animations: 'Animaties' },
+    de: { name: 'Name', weather_entity: 'Wetter', indoor_entity: 'Innentemperatur', power_entity: 'Leistung aus dem Netz jetzt', solar_entity: 'Solarleistung jetzt', battery_entity: 'Batterieleistung jetzt', price_entity: 'Strompreis', calendars: 'Kalender', todo: 'Aufgabenlisten', modes: 'Schalter, die unter Mehr als Modus erscheinen', people: 'Personen', room_tiles: 'Anzahl der Raumkacheln', area_order: 'Räume, die zuerst kommen, in dieser Reihenfolge', hide_areas: 'Räume ausblenden', outdoor_areas: 'Außenbereiche: Ihre Lampen zählen nicht bei "Lampen an" und "Alle Lampen aus"', hide: 'Entitäten ausblenden', hide_header: 'Im Kioskmodus starten: Menü und Seitenleiste ausgeblendet (braucht Kiosk Mode)', kiosk_entity: 'Kioskschalter über diesen Helfer zwischen Geräten teilen', animations: 'Animationen' },
   };
   class Editor extends HTMLElement {
     setConfig(config) { this._config = config; this._draw(); }

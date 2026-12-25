@@ -20,7 +20,7 @@ You open four links and then add the dashboard. There is no code to write.
 - Elstar makes the pages for rooms, lights, climate, energy and calendar from your areas. You don't copy YAML or look up entity names.
 - The cards show how things are. You tap a card to get the controls.
 - Tabs, pop-ups and switches are animated, as in a phone app.
-- There is a light and a dark version, in English and Dutch.
+- There is a light and a dark version, in English, Dutch and German.
 
 All pictures show an invented home.
 
@@ -187,7 +187,7 @@ Did you lock yourself out? Add `?disable_km` to the address, and the menu is bac
 
 ### Your own cards
 
-In the raw configuration editor you can add your own content. `links` puts extra links in the sidebar of the large version. `language` (`en` or `nl`), `background` and `energy: false` are there too.
+In the raw configuration editor you can add your own content. `links` puts extra links in the sidebar of the large version. `language` (`en`, `nl` or `de`), `background` and `energy: false` are there too.
 
 ```yaml
 strategy:
