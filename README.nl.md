@@ -175,7 +175,7 @@ Onder **Meer > Dashboard instellen** pas je het dashboard aan zonder code. Alles
 
 ### Kioskmodus
 
-Met [Kiosk Mode](https://github.com/NemesisRE/kiosk-mode) geïnstalleerd verbergt een schakelaar onder **Meer** het menu en de zijbalk van Home Assistant, alleen op dat apparaat. Wil je hem liever delen? Maak een schakelaarhelper en kies die in de instellingen.
+Met [Kiosk Mode](https://github.com/NemesisRE/kiosk-mode) geïnstalleerd verbergt een schakelaar onder **Meer** het menu en de zijbalk van Home Assistant, alleen op dat apparaat. Wil je hem liever delen? Maak een schakelaarhelper en kies die in de instellingen. Op pagina's buiten het dashboard, zoals Instellingen, komt de zijbalk terug, zodat je altijd terug kunt.
 
 Heb je jezelf buitengesloten? Zet `?disable_km` achter het adres, en het menu is terug.
 

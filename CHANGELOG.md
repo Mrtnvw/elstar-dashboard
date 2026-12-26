@@ -3,6 +3,7 @@
 ## Unreleased
 
 - German texts.
+- In kiosk mode, the sidebar of Home Assistant comes back on pages outside the dashboard, such as Settings. Before, there was no way back to the dashboard there.
 
 ## 0.1.0
 

@@ -181,7 +181,7 @@ Under **More > Dashboard settings** you change the dashboard without any code. E
 
 ### Kiosk mode
 
-With [Kiosk Mode](https://github.com/NemesisRE/kiosk-mode) installed, a switch under **More** hides the menu and sidebar of Home Assistant, on that device only. Would you rather share it? Create a toggle helper and choose it in the settings.
+With [Kiosk Mode](https://github.com/NemesisRE/kiosk-mode) installed, a switch under **More** hides the menu and sidebar of Home Assistant, on that device only. Would you rather share it? Create a toggle helper and choose it in the settings. On pages outside the dashboard, such as Settings, the sidebar comes back, so you can always return.
 
 Did you lock yourself out? Add `?disable_km` to the address, and the menu is back.
 

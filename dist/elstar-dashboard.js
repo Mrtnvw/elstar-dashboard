@@ -1354,6 +1354,29 @@
     const main = document.querySelector('home-assistant')?.shadowRoot?.querySelector('home-assistant-main')?.shadowRoot;
     return main?.querySelector('ha-panel-lovelace')?.shadowRoot?.querySelector('hui-root');
   };
+  // Kiosk Mode hides the sidebar of Home Assistant, but leaves it hidden on pages that are not a dashboard,
+  // so there was no way back from Settings. Show it there again; back on the dashboard Kiosk Mode hides it itself.
+  const ours = new Set(); // dashboards (panel urls) that Elstar made
+  function startSidebar() {
+    const shell = () => document.querySelector('home-assistant')?.shadowRoot?.querySelector('home-assistant-main');
+    let from = ''; // the last dashboard that was open
+    const check = () => {
+      const h = document.querySelector('home-assistant')?.hass, main = shell(), drawer = main?.shadowRoot?.querySelector('ha-drawer');
+      if (!h || !drawer) return;
+      if (h.panels?.[h.panelUrl]?.component_name === 'lovelace') { from = h.panelUrl; return; }
+      if (!ours.has(from) || main.shadowRoot.querySelector('ha-panel-lovelace')) return;
+      for (const root of [drawer, drawer.shadowRoot]) root?.querySelectorAll('style[id^="kiosk_mode"]').forEach((s) => s.remove());
+      const block = window.KioskMode?.blockEventHandler; // would keep the menu button from working on a narrow screen
+      if (block) main.removeEventListener('hass-toggle-menu', block, true);
+    };
+    const follow = (left = 100) => {
+      const pages = shell()?.shadowRoot?.querySelector('partial-panel-resolver');
+      if (!pages) { if (left) setTimeout(follow, 200, left - 1); return; }
+      new MutationObserver(check).observe(pages, { childList: true });
+      check();
+    };
+    follow();
+  }
   // Opens the settings of this dashboard, also when kiosk mode hides the menu.
   function editSettings() {
     const root = dashboardRoot();
@@ -1520,6 +1543,7 @@ border:.5px solid var(--${ID}-line,rgba(255,255,255,.26));box-shadow:var(--${ID}
   }
 
   async function generate(config, hass, desktop) {
+    if (hass.panelUrl) ours.add(hass.panelUrl);
     const cfg = config || {};
     const t = TEXT[(cfg.language || hass.locale?.language || hass.language || 'en').split('-')[0]] || TEXT.en;
     const lack = await missing();
@@ -1592,7 +1616,7 @@ border:.5px solid var(--${ID}-line,rgba(255,255,255,.26));box-shadow:var(--${ID}
     }
   }
   const define = (tag, cls) => { if (!customElements.get(tag)) customElements.define(tag, cls); };
-  if (!customElements.get(`${ID}-strategy-editor`)) { startHold(); startMotion(); startActions(); }
+  if (!customElements.get(`${ID}-strategy-editor`)) { startHold(); startMotion(); startActions(); startSidebar(); }
   define(`${ID}-glass`, Glass);
   define(`${ID}-agenda`, Agenda);
   define(`${ID}-time`, Time);

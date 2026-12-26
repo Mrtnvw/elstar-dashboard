@@ -39,6 +39,8 @@ The dashboard **Elstar** shows the phone version on a small screen and the large
 | 2 | from 1280 px | from 1024 px |
 | 1 | below that | below that |
 
+**Kiosk mode** hides the menu and sidebar of Home Assistant on the dashboard only. On every other page, such as Settings, the sidebar is there, so there is always a way back.
+
 ## Material
 
 Elstar has a few layers, from back to front.
