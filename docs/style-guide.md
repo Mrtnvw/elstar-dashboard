@@ -121,7 +121,8 @@ One typeface: the font your device already uses. Three weights do the work: 700 
 | Value | 15 / 21 | 400 | right side of a row |
 | Subtitle | 15 / 20 | 400 | under a title |
 | Second line | 13 / 19 | 400 | under a name |
-| Section title | 13 / 18 | 600 | above a group, in capitals |
+| Section title | 15 / 20 | 600 | above a group, written as a normal word, not in capitals |
+| Sidebar section title | 13 / 17 | 600 | above a group in the sidebar, also without capitals |
 | Chip | 13 / 28 | 600 | what is on now |
 | Tab label | 11 / 12 | 600 | under the tab icon |
 
@@ -212,7 +213,7 @@ Only what is on or running at this moment. When nothing is, the whole row disapp
 
 ![Status card](images/status.webp)
 
-Nothing wrong is one green line. Otherwise there is a line per point, the most serious one first: red for danger and failure, orange for attention. A sensor called "Smoke" does not tell you where to look, so the room is added when the name does not contain it. Maintenance, such as low batteries, stays in one grey line that names the first and ends with "+2 more".
+Nothing wrong is one green line. Otherwise there is a line per point, the most serious one first: red for danger and failure, orange for attention. A sensor called "Smoke" does not tell you where to look, so the room is added when the name does not contain it. Something that is often open for a moment, such as a garage door, only counts after ten minutes. Maintenance, such as low batteries, stays in one grey line that names the first and ends with "+2 more".
 
 ### System card
 

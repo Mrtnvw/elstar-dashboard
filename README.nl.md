@@ -87,7 +87,7 @@ De Marketplace installeert deze niet voor je. Ontbreekt er een die nodig is, dan
 
 ## Wat het doet
 
-Op de startpagina staat een statuskaart. Is er niets aan de hand, dan staat er één groene regel: "Alles in orde". Staat er een raam open, is een rookmelder offline of is een lekkagesensor nat, dan toont de kaart dat, met de ruimte erbij en het ernstigste bovenaan. Batterijen die bijna leeg zijn staan eronder op een grijze regel. Een timer, muziek of de zonnepanelen zie je als kleine chip zolang ze aanstaan.
+Op de startpagina staat een statuskaart. Is er niets aan de hand, dan staat er één groene regel: "Alles in orde". Staat er een raam open, is een rookmelder offline of is een lekkagesensor nat, dan toont de kaart dat, met de ruimte erbij en het ernstigste bovenaan. Een garagedeur of poort telt pas mee als hij tien minuten openstaat. Batterijen die bijna leeg zijn staan eronder op een grijze regel. Een timer, muziek of de zonnepanelen zie je als kleine chip zolang ze aanstaan.
 
 Een sensor die offline is, staat er als offline en niet als "dicht" of "veilig". Is een agenda niet bereikbaar, dan zegt Elstar welke en toont het geen lege dag. Krijgt een schakelaar geen antwoord, dan gaat hij terug en lees je waarom, met een knop om het opnieuw te proberen.
 
@@ -145,7 +145,7 @@ Deel je apparaten in bij **Instellingen > Ruimtes, labels en zones**. Elke ruimt
 - Energie komt uit het energiedashboard van Home Assistant, als je dat hebt ingesteld.
 - Scènes, automatiseringen, thermostaten en sensoren staan in de ruimte waaraan ze zijn toegewezen.
 
-De statuskaart let op rook-, gas-, koolmonoxide- en lekkagemelders, op deuren en ramen, en op batterijen onder 20%. **Het is een weergave, geen alarm.** Blijf voor je veiligheid een echt alarm en meldingen gebruiken.
+De statuskaart let op rook-, gas-, koolmonoxide- en lekkagemelders, op deuren en ramen, op garagedeuren die open blijven staan, en op batterijen die onder 20% zijn of melden dat ze bijna leeg zijn. **Het is een weergave, geen alarm.** Blijf voor je veiligheid een echt alarm en meldingen gebruiken.
 
 ## Zet het naar je hand
 
@@ -157,7 +157,7 @@ Onder **Meer > Dashboard instellen** pas je het dashboard aan zonder code. Alles
 | Weer | `weather_entity` | je eerste weerentiteit |
 | Binnentemperatuur | `indoor_entity` | de eerste kamer met een thermostaat |
 | Vermogen van het net nu | `power_entity` | uit het energiedashboard |
-| Vermogen van de zonnepanelen nu | `solar_entity` | uit het energiedashboard |
+| Vermogen van de zonnepanelen nu | `solar_entity` | uit het energiedashboard, meerdere omvormers worden opgeteld |
 | Vermogen van de batterij nu | `battery_entity` | uit het energiedashboard |
 | Stroomprijs | `price_entity` | niet getoond |
 | Agenda's | `calendars` | allemaal |
@@ -181,7 +181,7 @@ Heb je jezelf buitengesloten? Zet `?disable_km` achter het adres, en het menu is
 
 ### Je eigen kaarten
 
-In de ruwe configuratie-editor kun je eigen inhoud toevoegen. `links` zet extra links in de zijbalk van de grote versie. Ook `language` (`en`, `nl` of `de`), `background` en `energy: false` staan daar.
+In de ruwe configuratie-editor kun je eigen inhoud toevoegen. `links` zet extra links in de zijbalk van de grote versie: een pagina in Home Assistant, zoals `/history`, of een webadres, dat in een nieuw tabblad opent. Ook `language` (`en`, `nl` of `de`), `background` en `energy: false` staan daar.
 
 ```yaml
 strategy:

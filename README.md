@@ -93,7 +93,7 @@ The Marketplace does not install these for you. If a required one is missing, th
 
 ## What it does
 
-The home page has a status card. When nothing is wrong it shows one green line, "All good". If a window is open, a smoke detector is offline or a leak sensor is wet, the card shows that instead, with the room it is in and the most serious first. Low batteries are on a grey line below it. A timer, music or the solar panels show as a small chip while they are on.
+The home page has a status card. When nothing is wrong it shows one green line, "All good". If a window is open, a smoke detector is offline or a leak sensor is wet, the card shows that instead, with the room it is in and the most serious first. A garage door or gate only counts after it has been open for ten minutes. Low batteries are on a grey line below it. A timer, music or the solar panels show as a small chip while they are on.
 
 A sensor that is offline is shown as offline, not as "closed" or "safe". If a calendar can't be reached, Elstar says which one and doesn't show an empty day. If a switch gets no answer, it goes back and tells you why, with a button to try again.
 
@@ -151,7 +151,7 @@ Assign your devices to areas under **Settings > Areas, labels & zones**. Every a
 - Energy comes from Home Assistant's own energy dashboard, if you have set that up.
 - Scenes, automations, thermostats and sensors show in the area they are assigned to.
 
-The status card watches smoke, gas, carbon monoxide and leak sensors, doors and windows, and batteries under 20%. **It is a display, not an alarm.** Keep using a real alarm and notifications for your safety.
+The status card watches smoke, gas, carbon monoxide and leak sensors, doors and windows, garage doors that stay open, and batteries that are under 20% or report that they are low. **It is a display, not an alarm.** Keep using a real alarm and notifications for your safety.
 
 ## Make it yours
 
@@ -163,7 +163,7 @@ Under **More > Dashboard settings** you change the dashboard without any code. E
 | Weather | `weather_entity` | your first weather entity |
 | Indoor temperature | `indoor_entity` | the first room with a thermostat |
 | Power from the grid now | `power_entity` | taken from the energy dashboard |
-| Solar power now | `solar_entity` | taken from the energy dashboard |
+| Solar power now | `solar_entity` | taken from the energy dashboard, several inverters are added up |
 | Battery power now | `battery_entity` | taken from the energy dashboard |
 | Electricity price | `price_entity` | not shown |
 | Calendars | `calendars` | all of them |
@@ -187,7 +187,7 @@ Did you lock yourself out? Add `?disable_km` to the address, and the menu is bac
 
 ### Your own cards
 
-In the raw configuration editor you can add your own content. `links` puts extra links in the sidebar of the large version. `language` (`en`, `nl` or `de`), `background` and `energy: false` are there too.
+In the raw configuration editor you can add your own content. `links` puts extra links in the sidebar of the large version: a page in Home Assistant such as `/history`, or a web address, which opens in a new tab. `language` (`en`, `nl` or `de`), `background` and `energy: false` are there too.
 
 ```yaml
 strategy:

@@ -26,7 +26,7 @@
       power: 'Power', returning: 'Returning', unknown: 'Unknown', rooms: 'Rooms', light_on: 'light on', light_off: 'light off',
       ok: 'All good', ok_sub: 'Nothing needs your attention', offline: 'offline', detectors: 'detectors', detected: 'detected', maintenance: 'Maintenance',
       open_one: 'is open', open_many: 'doors or windows open',
-      status: 'Status', safety: 'Safety', openings: 'Doors and windows', batteries: 'Low batteries', none: 'Nothing here',
+      status: 'Status', safety: 'Safety', openings: 'Doors and windows', batteries: 'Low batteries', low: 'low', none: 'Nothing here',
       heating: 'heating', cooling: 'cooling', idle: 'idle', off: 'off', target: 'target', scenes: 'Scenes', covers: 'Covers',
       devices: 'Devices', media: 'Media', views: 'Views', people: 'People', settings: 'Settings',
       automations: 'Automations', updates: 'Updates', updates_none: 'Everything is up to date', updates_n: 'updates available',
@@ -56,7 +56,7 @@
       power: 'Stroom', returning: 'Terug', unknown: 'Onbekend', rooms: 'Ruimtes', light_on: 'licht aan', light_off: 'licht uit',
       ok: 'Alles in orde', ok_sub: 'Niets vraagt je aandacht', offline: 'offline', detectors: 'melders', detected: 'gemeld', maintenance: 'Onderhoud',
       open_one: 'staat open', open_many: 'deuren of ramen open',
-      status: 'Status', safety: 'Veiligheid', openings: 'Deuren en ramen', batteries: 'Lege batterijen', none: 'Niets te melden',
+      status: 'Status', safety: 'Veiligheid', openings: 'Deuren en ramen', batteries: 'Lege batterijen', low: 'leeg', none: 'Niets te melden',
       heating: 'verwarmt', cooling: 'koelt', idle: 'in rust', off: 'uit', target: 'doel', scenes: 'Scènes', covers: 'Raambekleding',
       devices: 'Apparaten', media: 'Media', views: 'Weergaven', people: 'Mensen', settings: 'Instellingen',
       automations: 'Automatiseringen', updates: 'Updates', updates_none: 'Alles is bijgewerkt', updates_n: 'updates beschikbaar',
@@ -86,7 +86,7 @@
       power: 'Strom', returning: 'Einspeisung', unknown: 'Unbekannt', rooms: 'Räume', light_on: 'Licht an', light_off: 'Licht aus',
       ok: 'Alles in Ordnung', ok_sub: 'Nichts braucht deine Aufmerksamkeit', offline: 'offline', detectors: 'Melder', detected: 'erkannt', maintenance: 'Wartung',
       open_one: 'ist offen', open_many: 'Türen oder Fenster offen',
-      status: 'Status', safety: 'Sicherheit', openings: 'Türen und Fenster', batteries: 'Schwache Batterien', none: 'Nichts zu melden',
+      status: 'Status', safety: 'Sicherheit', openings: 'Türen und Fenster', batteries: 'Schwache Batterien', low: 'schwach', none: 'Nichts zu melden',
       heating: 'heizt', cooling: 'kühlt', idle: 'in Ruhe', off: 'aus', target: 'Soll', scenes: 'Szenen', covers: 'Vorhänge und Rollläden',
       devices: 'Geräte', media: 'Medien', views: 'Ansichten', people: 'Personen', settings: 'Einstellungen',
       automations: 'Automationen', updates: 'Updates', updates_none: 'Alles ist aktuell', updates_n: 'Updates verfügbar',
@@ -139,7 +139,7 @@
 .dot{width:8px;height:8px;border-radius:50%;flex:0 0 8px}
 .unit{font-size:17px;font-weight:600;color:var(--secondary-text-color)}
 .lbl{font-size:13px;color:var(--secondary-text-color);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.cap{font-size:13px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--secondary-text-color)}
+.cap{font-size:15px;line-height:20px;font-weight:600;color:var(--secondary-text-color)}
 .three{display:flex;gap:4px;margin:10px 0 0 clamp(0px,calc(100% - 282px),46px)}
 .maint{font-size:13px;line-height:18px;color:var(--secondary-text-color);margin:10px 0 0 46px;white-space:normal}
 #container>div{min-width:0}
@@ -155,10 +155,16 @@
     const n = (e, d) => { const x = parseFloat(s(e)); return isNaN(x) ? d : x; };
     const on = (e) => s(e) === 'on';
     const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-    const num = (x, d) => new Intl.NumberFormat(loc, { minimumFractionDigits: d, maximumFractionDigits: d }).format(x);
+    const num = (x, d) => new Intl.NumberFormat(loc, { minimumFractionDigits: d, maximumFractionDigits: d }).format(Math.abs(x) < 0.5 / 10 ** d ? 0 : x); // never "-0.0"
     const deg = (x) => num(x, 1) + '°';
     const watt = (x) => (Math.abs(x) < 1000 ? [num(x, 0), 'W'] : [num(x / 1000, 1), 'kW']);
-    const pw = (e) => { const x = n(e); return x === undefined ? undefined : a(e, 'unit_of_measurement') === 'kW' ? x * 1000 : x; };
+    // Power in watt. Several solar inverters, grid connections or batteries come as a list and are added up.
+    const pw = (e) => { const W = [].concat(e || []).map((id) => n(id) * (a(id, 'unit_of_measurement') === 'kW' ? 1000 : 1)).filter((x) => !isNaN(x)); return W.length ? W.reduce((p, q) => p + q) : undefined; };
+    // A door or window reports on and off, a garage door that is a cover reports open and closed.
+    const open = (e) => (e.startsWith('cover.') ? ['open', 'opening', 'closing'].includes(s(e)) : on(e));
+    // Some batteries give a percentage, others only say that they are low.
+    const low = (e, below) => (e.startsWith('binary_sensor.') ? on(e) : n(e, 100) < below);
+    const charge = (e, word) => (e.startsWith('binary_sensor.') ? word : `${num(n(e), 0)}%`);
     const cap = (t) => (t ? t.charAt(0).toUpperCase() + t.slice(1) : t);
     const day = (d, o) => cap(new Intl.DateTimeFormat(loc, o || { weekday: 'short', day: 'numeric', month: 'short' }).format(d));
     const tf = hass && hass.locale && hass.locale.time_format;
@@ -168,6 +174,8 @@
     const clock = () => live(hm(new Date()), { o: { hour: 'numeric', minute: '2-digit', ...(tf === '12' ? { hour12: true } : tf === '24' ? { hourCycle: 'h23' } : {}) } });
     const today = (o) => { const f = o || { weekday: 'short', day: 'numeric', month: 'short' }; return live(day(new Date(), f), { o: f, cap: 1 }); };
     const part = (list) => live(list[Math.floor(new Date().getHours() / 6)], { part: list });
+    // Markup that changes at set times without the card being drawn again: [[time, html], ...], the first one is for now.
+    const steps = (list) => `<elstar-time style="display:block" data-x="${esc(JSON.stringify({ steps: list }))}">${list[0][1]}</elstar-time>`;
     const C = {};
     for (const k of ['amber', 'orange', 'red', 'green', 'blue', 'teal', 'purple', 'indigo', 'pink', 'grey']) C[k] = `var(--th-${k}, ${COLORS[k]})`;
     const ic = (i, c) => `<div class="ic" style="background:color-mix(in srgb, ${c} 18%, transparent)"><ha-icon icon="${esc(i)}" style="color:${c}"></ha-icon></div>`;
@@ -181,7 +189,7 @@
     const ago = (d) => { const m = Math.round((d - Date.now()) / 6e4), f = new Intl.RelativeTimeFormat(loc, { numeric: 'auto' }); return Math.abs(m) < 60 ? f.format(m, 'minute') : Math.abs(m) < 2880 ? f.format(Math.round(m / 60), 'hour') : f.format(Math.round(m / 1440), 'day'); };
     const name = (e) => a(e, 'friendly_name') || e;
     const pic = (e, size) => { const p = a(e, 'entity_picture'); return p ? `<img src="${esc(p)}" alt="" style="width:${size}px;height:${size}px;border-radius:50%;object-fit:cover;display:block">` : `<div style="width:${size}px;height:${size}px;border-radius:50%;background:${C.indigo};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600">${esc(name(e)[0])}</div>`; };
-    return { s, a, ok, n, on, esc, num, deg, watt, pw, cap, day, hm, clock, today, part, C, ic, chev, row, sw, swrow, date, days, ago, name, pic };
+    return { s, a, ok, n, on, open, low, charge, esc, num, deg, watt, pw, cap, day, hm, clock, today, part, steps, C, ic, chev, row, sw, swrow, date, days, ago, name, pic };
   };
 
   // Turns a function into a button-card JS template. The function only sees its arguments.
@@ -270,6 +278,7 @@
 
   // ---------------------------------------------------------------- reading the home
   const OPENING = ['door', 'window', 'garage_door', 'opening'];
+  const GARAGE = ['garage', 'gate', 'garage_door']; // these only count as open when they stay open
   const DANGER = ['smoke', 'gas', 'carbon_monoxide', 'moisture', 'safety'];
 
   function readHome(hass, cfg) {
@@ -292,7 +301,7 @@
       const climate = dom(e, 'climate');
       const sensor = (k) => e.find((id) => id.startsWith('sensor.') && dc(id) === k);
       return {
-        id: x.area_id, name: x.name, icon: x.icon || 'mdi:sofa-outline', floor: x.floor_id, hash: `${ID}-${x.area_id}`,
+        id: x.area_id, name: x.name, icon: x.icon || 'mdi:sofa-outline', floor: x.floor_id, hash: `${ID}-${['lights', 'status'].includes(x.area_id) ? 'room-' : ''}${x.area_id}`, // a room can be called like one of our own pop-ups
         lights, members: all.filter((id) => members.has(id)), climate,
         temp: x.temperature_entity_id || sensor('temperature') || climate[0],
         hum: x.humidity_entity_id || sensor('humidity'), co2: sensor('carbon_dioxide'),
@@ -315,14 +324,21 @@
       const area = hass.areas?.[areaOf(id)]?.name;
       if (area && !(hass.states[id].attributes.friendly_name || id).toLowerCase().includes(area.toLowerCase())) where[id] = area;
     }
+    const openings = [...dom(visible, 'binary_sensor').filter((id) => OPENING.includes(dc(id))), ...dom(visible, 'cover').filter((id) => GARAGE.includes(dc(id)))];
+    const percent = dom(ids, 'sensor').filter((id) => dc(id) === 'battery');
     const placed = (list) => Object.fromEntries(list.filter((id) => where[id]).map((id) => [id, where[id]]));
+    // For the house as a whole every light counts once. A group whose lights are in other rooms too makes way for them.
+    const known = new Set(areas.flatMap((x) => [...x.lights, ...x.members])), of = (id) => [].concat(hass.states[id].attributes.entity_id || []);
+    const split = (x) => (id) => {
+      return of(id).some((e) => known.has(e) && !x.members.includes(e)) ? of(id).filter((e) => !known.has(e) && hass.states[e]) : [id];
+    };
     return {
-      placed, areas, weather, lights: areas.filter((x) => !outside.has(x.id)).flatMap((x) => x.lights), // "lights on" and "all off" are about the house itself
+      placed, areas, weather, lights: [...new Set(areas.filter((x) => !outside.has(x.id)).flatMap((x) => x.lights.flatMap(split(x))))], // "lights on" and "all off" are about the house itself
       climate: areas.flatMap((x) => x.climate),
       people: cfg.people || (tracked.length ? tracked : persons),
       danger: dom(visible, 'binary_sensor').filter((id) => DANGER.includes(dc(id))),
-      openings: dom(visible, 'binary_sensor').filter((id) => OPENING.includes(dc(id))),
-      batteries: ids.filter((id) => id.startsWith('sensor.') && dc(id) === 'battery'),
+      openings, garage: openings.filter((id) => GARAGE.includes(dc(id))),
+      batteries: [...percent, ...dom(ids, 'binary_sensor').filter((id) => dc(id) === 'battery' && !(reg[id]?.device_id && percent.some((e) => reg[e]?.device_id === reg[id].device_id)))],
       updates: dom(ids, 'update'), automations: dom(ids, 'automation'),
       calendars: cfg.calendars || dom(visible, 'calendar'), todo: cfg.todo || dom(visible, 'todo'), modes: cfg.modes || [],
       active: ['timer', 'media_player', 'vacuum', 'lawn_mower', 'lock', 'alarm_control_panel'].flatMap((d) => dom(visible, d)),
@@ -363,7 +379,7 @@
       const x = d.e.startsWith('climate.') ? parseFloat(h.a(d.e, 'current_temperature')) : h.n(d.e);
       value = x === undefined || isNaN(x) ? '–' : h.num(x, 1); unit = '°';
     } else {
-      const k = d.list.filter((e) => states[e] && states[e].state === 'on').length;
+      const k = d.list.filter(h.open).length;
       value = String(k);
       if (d.kind === 'lights') { icon = 'mdi:lightbulb'; color = k ? h.C.amber : h.C.grey; } else { icon = k ? 'mdi:door-open' : 'mdi:door-closed'; color = k ? h.C.orange : h.C.grey; }
     }
@@ -379,21 +395,27 @@
     return out.map((c) => ({ ...c, grid_options: { columns: w } }));
   };
 
-  const status = (home, t) => btn('th', (h, d) => {
-    const top = [], name = (e) => (d.w[e] ? `${d.w[e]} · ` : '') + h.name(e);
-    for (const e of d.danger) if (h.on(e)) top.push(h.row(h.a(e, 'device_class') === 'moisture' ? 'mdi:water-alert' : 'mdi:alert', h.C.red, name(e), '', '', !top.length));
-    const open = d.openings.filter((e) => h.on(e));
-    if (open.length) top.push(h.row('mdi:door-open', h.C.orange, open.length === 1 ? `${name(open[0])} ${d.t.open_one}` : `${open.length} ${d.t.open_many}`, open.length > 1 ? open.map(name).join(', ') : '', '', !top.length));
-    const off = d.danger.filter((e) => ['unavailable', 'unknown'].includes(h.s(e)));
-    if (off.length) top.push(h.row('mdi:shield-alert-outline', h.C.orange, off.length === 1 ? name(off[0]) : `${off.length} ${d.t.detectors}`, off.length === 1 ? d.t.offline : `${d.t.offline}: ${off.map(name).join(', ')}`, '', !top.length));
-    if (!top.length) top.push(h.row('mdi:check-circle', h.C.green, d.t.ok, d.t.ok_sub, '', true));
-    // One still line: what fits in 32 characters, then "+2 more".
-    const low = d.batteries.filter((e) => h.n(e, 100) < d.low).map((e) => `${name(e).replace(/[\s:·-]*(battery( level)?|batterij(niveau)?|batterie(stand|ladung)?|akku(stand)?)\s*$/i, '')} ${h.num(h.n(e), 0)}%`);
-    const fit = [];
-    for (const x of low) { if (fit.length && [...fit, x].join(', ').length > 32) break; fit.push(x); }
-    const rest = low.length - fit.length;
-    return top.join('<div style="height:10px"></div>') + (low.length ? `<div class="maint"><b>${d.t.maintenance}</b> · ${h.esc(fit.join(', '))}${rest ? ` <span style="white-space:nowrap">+${rest} ${d.t.more_n}</span>` : ''}</div>` : '');
-  }, { w: home.placed([...home.danger, ...home.openings, ...home.batteries]), danger: home.danger, openings: home.openings, batteries: home.batteries, low: 20, t: { ok: t.ok, ok_sub: t.ok_sub, open_one: t.open_one, open_many: t.open_many, offline: t.offline, detectors: t.detectors, maintenance: t.maintenance, more_n: t.more_n } },
+  const status = (home, t) => btn('th', (h, d, states) => {
+    // A garage door counts once it has been open for ten minutes: driving in or out is no news.
+    const due = (e) => Date.parse(states[e].last_changed) + 6e5, name = (e) => (d.w[e] ? `${d.w[e]} · ` : '') + h.name(e);
+    const make = (now) => {
+      const top = [];
+      for (const e of d.danger) if (h.on(e)) top.push(h.row(h.a(e, 'device_class') === 'moisture' ? 'mdi:water-alert' : 'mdi:alert', h.C.red, name(e), '', '', !top.length));
+      const open = d.openings.filter((e) => h.open(e) && !(d.garage.includes(e) && due(e) > now));
+      if (open.length) top.push(h.row('mdi:door-open', h.C.orange, open.length === 1 ? `${name(open[0])} ${d.t.open_one}` : `${open.length} ${d.t.open_many}`, open.length > 1 ? open.map(name).join(', ') : '', '', !top.length));
+      const off = d.danger.filter((e) => ['unavailable', 'unknown'].includes(h.s(e)));
+      if (off.length) top.push(h.row('mdi:shield-alert-outline', h.C.orange, off.length === 1 ? name(off[0]) : `${off.length} ${d.t.detectors}`, off.length === 1 ? d.t.offline : `${d.t.offline}: ${off.map(name).join(', ')}`, '', !top.length));
+      if (!top.length) top.push(h.row('mdi:check-circle', h.C.green, d.t.ok, d.t.ok_sub, '', true));
+      // One still line: what fits in 32 characters, then "+2 more".
+      const low = d.batteries.filter((e) => h.low(e, d.low)).map((e) => `${name(e).replace(/[\s:·-]*(battery( level| low)?|batterij(niveau)?|batterie(stand|ladung)?|akku(stand)?)\s*$/i, '')} ${h.charge(e, d.t.low)}`);
+      const fit = [];
+      for (const x of low) { if (fit.length && [...fit, x].join(', ').length > 32) break; fit.push(x); }
+      const rest = low.length - fit.length;
+      return top.join('<div style="height:10px"></div>') + (low.length ? `<div class="maint"><b>${d.t.maintenance}</b> · ${h.esc(fit.join(', '))}${rest ? ` <span style="white-space:nowrap">+${rest} ${d.t.more_n}</span>` : ''}</div>` : '');
+    };
+    const now = Date.now(), later = d.garage.filter((e) => h.open(e) && due(e) > now).map(due).sort((p, q) => p - q);
+    return later.length ? h.steps([now, ...later].map((at) => [at, make(at)])) : make(now);
+  }, { w: home.placed([...home.danger, ...home.openings, ...home.batteries]), danger: home.danger, openings: home.openings, garage: home.garage, batteries: home.batteries, low: 20, t: { low: t.low, ok: t.ok, ok_sub: t.ok_sub, open_one: t.open_one, open_many: t.open_many, offline: t.offline, detectors: t.detectors, maintenance: t.maintenance, more_n: t.more_n } },
   { tap_action: pop(`${ID}-status`) });
 
   const heating = (home, t) => btn('th', (h, d) => {
@@ -402,8 +424,10 @@
     const text = [hot && `${hot} ${d.t.heating}`, cold && `${cold} ${d.t.cooling}`].filter(Boolean).join(' · ');
     const head = h.row(cold && !hot ? 'mdi:snowflake' : 'mdi:radiator', hot ? h.C.orange : cold ? h.C.blue : h.C.grey, d.t.climate, text || h.cap(d.t.idle), '', true);
     const cells = d.c.slice(0, 3).map(([e, nm]) => {
-      const cur = parseFloat(h.a(e, 'current_temperature')), set = parseFloat(h.a(e, 'temperature'));
-      return `<div style="flex:1;min-width:0"><div class="sb">${h.esc(nm)}</div><div style="font-size:15px;line-height:20px;font-weight:600;color:var(--primary-text-color)">${isNaN(cur) ? '–' : h.deg(cur)} <span style="white-space:nowrap;font-size:13px;font-weight:400;color:var(--secondary-text-color)">/ ${h.s(e) === 'off' || isNaN(set) ? d.t.off : h.deg(set)}</span></div></div>`;
+      const cur = parseFloat(h.a(e, 'current_temperature')), set = parseFloat(h.a(e, 'temperature')), lo = parseFloat(h.a(e, 'target_temp_low')), hi = parseFloat(h.a(e, 'target_temp_high'));
+      // A thermostat that heats and cools by itself has two targets instead of one.
+      const short = (x) => h.num(x, x % 1 ? 1 : 0), goal = h.s(e) === 'off' ? d.t.off : !isNaN(set) ? h.deg(set) : isNaN(lo) || isNaN(hi) ? '' : `${short(lo)}–${short(hi)}°`;
+      return `<div style="flex:1;min-width:0"><div class="sb">${h.esc(nm)}</div><div style="font-size:15px;line-height:20px;font-weight:600;color:var(--primary-text-color)">${isNaN(cur) ? '–' : h.deg(cur)} <span style="white-space:nowrap;font-size:13px;font-weight:400;color:var(--secondary-text-color)">${goal && `/ ${goal}`}</span></div></div>`;
     });
     return `${head}<div class="three">${cells.join('')}</div>`;
   }, { c: home.areas.flatMap((x) => x.climate.map((e) => [e, x.name])), t: { climate: t.climate, heating: t.heating, cooling: t.cooling, idle: t.idle, off: t.off } },
@@ -454,7 +478,7 @@
     const time = (x) => {
       if (x.all) return x.ed > x.dd ? d.t.until.replace('{x}', date(new Date(x.en - 1))) : d.t.all_day;
       if (x.st > now) return h.hm(x.st);
-      return x.ed > 0 ? d.t.until.replace('{x}', date(x.en)) : h.days(x.st) < 0 ? d.t.till.replace('{x}', h.hm(x.en)) : d.t.now;
+      return x.ed > 0 ? d.t.until.replace('{x}', date(new Date(x.en - 1))) : h.days(x.st) < 0 ? d.t.till.replace('{x}', h.hm(x.en)) : d.t.now;
     };
     const line = (x) => `<div style="display:flex;align-items:center;gap:10px;margin-top:6px"><span class="dot" style="background:${x.c}"></span><span class="sb" style="flex:0 0 64px">${h.esc(time(x))}</span><span class="nm" style="flex:1 1 auto">${h.esc(x.m || d.t.event)}</span></div>`;
     const head = (n, i) => {
@@ -504,23 +528,36 @@
     ], 150, { ticksuffix: '°', tickformat: '.0f', range: '$ex [vars.lo, vars.hi]', dtick: '$ex (vars.hi - vars.lo) > 4 ? 2 : 1' }, { yaxis9: { range: [0, 1], visible: false, overlaying: 'y', fixedrange: true } })];
   };
   const powerChart = (c, { grid, solar }) => {
-    const all = [grid, solar].filter(Boolean);
+    const all = [grid, solar].flat().filter(Boolean);
     if (!all.length) return [];
     if (!c.has.plotly) return [glass({ type: 'history-graph', entities: all, hours_to_show: 24 })];
     // Gaps of more than 15 minutes stay open instead of being bridged by a line.
     const gaps = { fn: '({xs, ys}) => { const X = [], Y = []; for (let i = 0; i < xs.length; i++) { if (i && xs[i] - xs[i - 1] > 9e5) { X.push(new Date(+xs[i - 1] + 6e4)); Y.push(null); } X.push(xs[i]); Y.push(ys[i]); } return { xs: X, ys: Y }; }' };
-    const kw = (e) => (c.hass.states[e]?.attributes.unit_of_measurement === 'kW' ? 1 : 1000);
-    const serie = (entity, name, rgb, map, abs) => {
+    const kw = (e) => ({ map_y_numbers: `y / ${c.hass.states[e]?.attributes.unit_of_measurement === 'kW' ? 1 : 1000}` });
+    // Several sources of one kind make one line: all but the last are fetched out of sight and added to the last one.
+    const feeds = (list, key) => list.slice(0, -1).map((entity, i) => ({
+      entity, statistic: 'mean', period: '5minute', internal: true, unit_of_measurement: 'kW', yaxis: 'y',
+      filters: [kw(entity), { fn: `({xs, ys, vars}) => { vars.${key}${i} = xs.map((x, k) => [+x, ys[k]]).filter((q) => q[1] != null && isFinite(q[1])); }` }],
+    }));
+    const total = (list, key) => (list.length < 2 ? [] : [{ fn: `({xs, ys, vars}) => {
+  const all = [xs.map((x, k) => [+x, ys[k]]).filter((q) => q[1] != null && isFinite(q[1])), ${list.slice(0, -1).map((_, i) => `vars.${key}${i} || []`).join(', ')}], at = all.map(() => 0);
+  const T = [...new Set(all.flatMap((l) => l.map((q) => q[0])))].sort((p, q) => p - q);
+  return { xs: T.map((t) => new Date(t)), ys: T.map((t) => all.reduce((sum, l, n) => { while (at[n] + 1 < l.length && l[at[n] + 1][0] <= t) at[n] += 1; const q = l[at[n]]; return q && q[0] <= t && t - q[0] < 6e5 ? sum + q[1] : sum; }, 0)) };
+}` }]);
+    const serie = (list, key, name, rgb, map, abs) => {
+      const entity = list[list.length - 1], sum = [kw(entity), ...total(list, key), ...(map ? [{ map_y_numbers: map }] : [])];
       const base = { entity, statistic: 'mean', period: '5minute', name, legendgroup: name, unit_of_measurement: 'kW', yaxis: 'y', connectgaps: false };
       const at = [`rgba(${rgb},0)`, `rgba(${rgb},0.32)`];
       return [
-        { ...base, showlegend: false, hoverinfo: 'skip', hovertemplate: null, filters: [{ map_y_numbers: map }, gaps], line: { width: 0, shape: 'spline', smoothing: 0.4, color: 'rgba(0,0,0,0)' }, fill: 'tozeroy', fillgradient: { type: 'vertical', colorscale: [[0, at[abs ? 1 : 0]], [1, at[abs ? 0 : 1]]] } },
-        { ...base, filters: [{ map_y_numbers: map }, gaps, ...(abs ? [{ map_y: 'y === 0 ? null : y' }] : [])], line: { width: 2, shape: 'spline', smoothing: 0.4, color: `rgb(${rgb})` }, ...(abs ? { customdata: '$ex ys.map((y) => (y == null ? null : Math.abs(y)))' } : {}), hovertemplate: `${name} %{${abs ? 'customdata' : 'y'}:.2f} kW<extra></extra>` },
+        { ...base, showlegend: false, hoverinfo: 'skip', hovertemplate: null, filters: [...sum, gaps], line: { width: 0, shape: 'spline', smoothing: 0.4, color: 'rgba(0,0,0,0)' }, fill: 'tozeroy', fillgradient: { type: 'vertical', colorscale: [[0, at[abs ? 1 : 0]], [1, at[abs ? 0 : 1]]] } },
+        { ...base, filters: [...sum, gaps, ...(abs ? [{ map_y: 'y === 0 ? null : y' }] : [])], line: { width: 2, shape: 'spline', smoothing: 0.4, color: `rgb(${rgb})` }, ...(abs ? { customdata: '$ex ys.map((y) => (y == null ? null : Math.abs(y)))' } : {}), hovertemplate: `${name} %{${abs ? 'customdata' : 'y'}:.2f} kW<extra></extra>` },
       ];
     };
+    const G = [].concat(grid || []), S = [].concat(solar || []);
     return [chart(c.lang, [
-      ...(grid ? [...serie(grid, c.t.from_grid, '10,132,255', `y > 0 ? y / ${kw(grid)} : 0`), ...serie(grid, c.t.to_grid, '48,209,88', `y < 0 ? y / ${kw(grid)} : 0`, true)] : []),
-      ...(solar ? [serie(solar, c.t.solar, '255,159,10', `y / ${kw(solar)}`)[1]] : []),
+      ...feeds(G, 'grid'), ...feeds(S, 'solar'),
+      ...(G.length ? [...serie(G, 'grid', c.t.from_grid, '10,132,255', 'y > 0 ? y : 0'), ...serie(G, 'grid', c.t.to_grid, '48,209,88', 'y < 0 ? y : 0', true)] : []),
+      ...(S.length ? [serie(S, 'solar', c.t.solar, '255,159,10')[1]] : []),
     ], 190, { ticksuffix: ' kW', tickformat: '.1~f', zeroline: true, zerolinecolor: 'rgba(142,142,147,0.35)', zerolinewidth: 1, rangemode: 'tozero' },
     { showlegend: true, margin: { l: 48, r: 12, t: 26, b: 24, pad: 0 }, legend: { orientation: 'h', x: 0, xanchor: 'left', y: 1, yanchor: 'bottom', font: { size: 12 }, bgcolor: 'rgba(0,0,0,0)', itemwidth: 30, itemclick: 'toggle', itemdoubleclick: false } })];
   };
@@ -678,11 +715,11 @@
 
   const LIST = (h, d, states) => {
     let L = d.list.filter((e) => states[e]);
-    if (d.k === 'battery') L = L.filter((e) => h.n(e, 100) < d.low).sort((p, q) => h.n(p) - h.n(q));
+    if (d.k === 'battery') L = L.filter((e) => h.low(e, d.low)).sort((p, q) => h.n(p, 0) - h.n(q, 0));
     if (!L.length) return h.row('mdi:check', h.C.green, d.none, '', '', false);
     return L.map((e) => {
-      const on = h.on(e), ok = h.ok(e);
-      const r = d.k === 'battery' ? h.row('mdi:battery-alert-variant-outline', h.C.orange, h.name(e), (d.w || {})[e] || '', `${h.num(h.n(e), 0)}%`, false)
+      const on = d.k === 'open' ? h.open(e) : h.on(e), ok = h.ok(e);
+      const r = d.k === 'battery' ? h.row('mdi:battery-alert-variant-outline', h.C.orange, h.name(e), (d.w || {})[e] || '', h.charge(e, d.b), false)
         : h.row(d.k === 'danger' ? (on ? 'mdi:alert' : 'mdi:shield-check-outline') : on ? 'mdi:door-open' : 'mdi:door-closed', !ok ? h.C.grey : on ? (d.k === 'danger' ? h.C.red : h.C.orange) : d.k === 'danger' ? h.C.green : h.C.grey, h.name(e), (d.w || {})[e] || '', !ok ? d.off : d.k === 'danger' ? (on ? d.x : 'OK') : on ? d.o : d.c, false);
       return `<div style="padding:6px 0">${r}</div>`;
     }).join('');
@@ -691,9 +728,9 @@
     ...(home.backup ? [rowOf((h, d) => { const x = h.date(h.s(d.e)), late = !x || Date.now() - x > 3 * 864e5; return h.row('mdi:backup-restore', late ? h.C.orange : h.C.green, d.t.backup, x ? '' : d.t.no_backup, x ? h.ago(x) : '', false); }, { e: home.backup, t: { backup: t.backup, no_backup: t.no_backup } }, { action: 'navigate', navigation_path: '/config/backup' })] : []),
     rowOf((h, d) => { const k = d.l.filter((e) => h.on(e)).length; return h.row('mdi:update', k ? h.C.orange : h.C.grey, d.t.updates, k ? `${k} ${k === 1 ? d.t.update_1 : d.t.updates_n}` : d.t.updates_none, '', true); }, { l: home.updates, t: { updates: t.updates, updates_none: t.updates_none, updates_n: t.updates_n, update_1: t.update_1 } }, { action: 'navigate', navigation_path: '/config/updates' }),
   ];
-  const statusPopup = (home, t, desktop) => {
-    const list = (k, ids, title) => (ids.length ? [caption(title), btn('thp', LIST, { k, w: home.placed(ids), list: ids, low: 20, x: t.detected, none: t.none, off: t.offline, o: t.open.toLowerCase(), c: t.closed })] : []);
-    return popup(`${ID}-status`, t.status, { data: {} }, [...list('danger', home.danger, t.safety), ...list('open', home.openings, t.openings), ...list('battery', home.batteries, t.batteries), caption('Home Assistant'), group(systemRows(home, t), 'thp')], desktop);
+  const statusPopup = (home, t, desktop, admin) => {
+    const list = (k, ids, title) => (ids.length ? [caption(title), btn('thp', LIST, { k, w: home.placed(ids), list: ids, low: 20, b: t.low, x: t.detected, none: t.none, off: t.offline, o: t.open.toLowerCase(), c: t.closed })] : []);
+    return popup(`${ID}-status`, t.status, { data: {} }, [...list('danger', home.danger, t.safety), ...list('open', home.openings, t.openings), ...list('battery', home.batteries, t.batteries), ...(admin ? [caption('Home Assistant'), group(systemRows(home, t), 'thp')] : [])], desktop);
   };
 
   // ---------------------------------------------------------------- navigation
@@ -726,8 +763,8 @@
     })),
   });
 
-  const SMALLCAP = 'font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--secondary-text-color);padding:16px 10px 4px';
-  const sidebar = ({ home, keys, t, cfg, name: title }, current) => {
+  const GROUPCAP = 'font-size:13px;line-height:17px;font-weight:600;color:var(--secondary-text-color);padding:16px 10px 4px';
+  const sidebar = ({ home, keys, t, cfg, admin, name: title }, current) => {
     // A value on the right, only when it says something: lights that are on, the price, the temperature inside.
     const VALUE = (h, x) => {
       if (!x) return '';
@@ -757,17 +794,17 @@
         const w = h.s(d.w), icon = { 'clear-night': 'night', partlycloudy: 'partly-cloudy', exceptional: 'cloudy' }[w] || (d.weather[w] ? w : 'cloudy');
         const wt = [isNaN(T) ? '' : `${h.deg(T)} ${d.outside}`, d.weather[w]].filter(Boolean).join(' · ');
         return `<div style="padding:2px 6px 0 10px"><div style="display:flex;align-items:center;gap:9px;margin-bottom:14px"><div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(160deg,#64D2FF,#0A84FF);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 6px rgba(10,132,255,.35);display:flex;align-items:center;justify-content:center"><ha-icon icon="mdi:home" style="--mdc-icon-size:17px;color:#fff;display:flex"></ha-icon></div><div class="nm" style="font-weight:600">${h.esc(d.title)}</div></div><div style="font-size:54px;font-weight:700;letter-spacing:-1.6px;line-height:58px;color:var(--primary-text-color);font-variant-numeric:tabular-nums">${h.clock()}</div><div class="sb" style="font-size:15px;margin-top:2px">${h.today({ weekday: 'long', day: 'numeric', month: 'long' })}</div>${wt || !isNaN(sun) ? `<div style="display:flex;align-items:flex-start;gap:9px;margin-top:12px">${d.w ? `<ha-icon icon="mdi:weather-${icon}" style="--mdc-icon-size:22px;color:${h.C.blue};display:flex;flex:0 0 22px"></ha-icon>` : ''}<div style="flex:1;min-width:0"><div class="sb">${h.esc(wt)}</div>${isNaN(sun) ? '' : `<div class="sb">${h.cap(up ? d.sunset : d.sunrise)} ${h.hm(sun)}</div>`}</div></div>` : ''}</div><div style="${d.cap}">${d.views}</div>`;
-      }, { w: home.weather, title, outside: t.outside, weather: t.weather, sunset: t.sunset, sunrise: t.sunrise, views: t.views, cap: SMALLCAP }),
+      }, { w: home.weather, title, outside: t.outside, weather: t.weather, sunset: t.sunset, sunrise: t.sunrise, views: t.views, cap: GROUPCAP }),
     };
     keys.forEach((k, i) => { fields[`n${i}`] = line(VIEW_ICON[k][0], v(VIEW_ICON[k][1]), k === 'home' ? t.overview : t[k], k === current, go(k), values[k]); });
     if (home.people.length) {
       fields.p = js((h, d) => `<div style="${d.cap}">${d.people}</div>${d.p.map((e) => {
         const st = h.s(e), at = st === 'home';
         return `<div class="row" style="padding:5px 10px;gap:11px;box-sizing:border-box"><div style="position:relative;flex:0 0 28px;font-size:13px">${h.pic(e, 28)}<div style="position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;border-radius:50%;background:${at ? h.C.green : h.C.grey};box-shadow:0 0 0 2px var(--ha-card-background,var(--card-background-color))"></div></div><div class="nm" style="flex:1">${h.esc(h.name(e).split(' ')[0])}</div><div class="vl" style="font-size:13px">${h.esc(at ? d.home : st === 'not_home' ? d.away : h.ok(e) ? h.cap(st) : d.unknown)}</div></div>`;
-      }).join('')}`, { p: home.people, people: t.people, home: t.at_home, away: t.away, unknown: t.unknown, cap: SMALLCAP });
+      }).join('')}`, { p: home.people, people: t.people, home: t.at_home, away: t.away, unknown: t.unknown, cap: GROUPCAP });
     }
-    [].concat(cfg.links || []).forEach((x, i) => { fields[`k${i}`] = line(x.icon || 'mdi:arrow-top-right', v('grey'), x.name || x.path, false, { action: 'navigate', navigation_path: x.path }, { out: true }); });
-    fields.l0 = line('mdi:cog-outline', v('grey'), t.settings, false, { action: 'navigate', navigation_path: '/config/dashboard' }, { out: true });
+    [].concat(cfg.links || []).forEach((x, i) => { fields[`k${i}`] = line(x.icon || 'mdi:arrow-top-right', v('grey'), x.name || x.path, false, /^([a-z][a-z\d+.-]*:|\/\/)/i.test(x.path) ? { action: 'url', url_path: x.path } : { action: 'navigate', navigation_path: x.path }, { out: true }); });
+    if (admin) fields.l0 = line('mdi:cog-outline', v('grey'), t.settings, false, { action: 'navigate', navigation_path: '/config/dashboard' }, { out: true });
     const ks = Object.keys(fields);
     return {
       type: 'custom:button-card', template: 'th', [`${ID}_bar`]: { cell: 'n', keys }, grid_options: { columns: 'full' },
@@ -787,7 +824,7 @@
     const star = (r, x, y) => `radial-gradient(${r}px ${r}px at ${x}% ${y}%,#fff 50%,transparent 51%)`;
     const sky = wet ? `<div class="sky" style="inset:-220px 0 0;opacity:.35;background:repeating-linear-gradient(105deg,transparent 0 9px,rgba(255,255,255,.55) 9px 10px,transparent 10px 22px) 0 0/220px 220px;${d.m ? 'animation:rain .9s linear infinite' : ''}"></div>`
       : stars ? `<div class="sky" style="inset:0;opacity:.8;background-image:${[[1.2, 12, 22], [1, 32, 12], [1.4, 58, 30], [1, 76, 16], [1.2, 88, 40], [1, 44, 48]].map((x) => star(...x)).join()};${d.m ? 'animation:stars 4s ease-in-out infinite alternate' : ''}"></div>` : '';
-    return `${sky}<div style="position:relative;display:flex;gap:12px;align-items:flex-start"><div style="flex:1;min-width:0"><div style="font-size:12px;line-height:16px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:rgba(255,255,255,.75)">${d.t.now} · ${h.clock()}</div><div style="font-size:30px;font-weight:700;letter-spacing:-.6px;line-height:36px;color:#fff;margin-top:6px;white-space:normal">${head}</div><div style="font-size:15px;line-height:21px;color:rgba(255,255,255,.94);margin-top:4px;white-space:normal">${h.esc(line)}</div></div><ha-icon icon="mdi:weather-${icon}" style="--mdc-icon-size:64px;color:#fff;opacity:.92;display:flex;filter:drop-shadow(0 4px 14px rgba(0,0,0,.25))"></ha-icon></div>`;
+    return `${sky}<div style="position:relative;display:flex;gap:12px;align-items:flex-start"><div style="flex:1;min-width:0"><div style="font-size:13px;line-height:17px;font-weight:600;color:rgba(255,255,255,.8)">${d.t.now} · ${h.clock()}</div><div style="font-size:30px;font-weight:700;letter-spacing:-.6px;line-height:36px;color:#fff;margin-top:6px;white-space:normal">${head}</div><div style="font-size:15px;line-height:21px;color:rgba(255,255,255,.94);margin-top:4px;white-space:normal">${h.esc(line)}</div></div><ha-icon icon="mdi:weather-${icon}" style="--mdc-icon-size:64px;color:#fff;opacity:.92;display:flex;filter:drop-shadow(0 4px 14px rgba(0,0,0,.25))"></ha-icon></div>`;
   }, {
     w: home.weather, m: motion, weather: t.weather,
     t: { sky: t.sky, part: t.part, hello: t.hello, now: t.now, outside: t.outside, feels: t.feels, sunset: t.sunset, sunrise: t.sunrise },
@@ -819,17 +856,20 @@
     },
     energy: (c) => {
       const { grid, solar, battery } = c.power, t = c.t, cap = (x) => caption(x, true), P = c.cfg.price_entity;
+      // Power Flow Card Plus takes one entity per source, so a list goes in as one made-up entity that the glass around it adds up.
+      const sum = Object.fromEntries(Object.entries({ grid, solar, battery }).filter(([, x]) => Array.isArray(x)).map(([k, x]) => [`sensor.${ID}_${k}`, x]));
+      const one = (k, x) => (Array.isArray(x) ? `sensor.${ID}_${k}` : x);
       const flow = c.has.flow && (grid || solar) ? [glass({
-        type: 'custom:power-flow-card-plus', kilo_threshold: 1000, kilo_decimals: 1, base_decimals: 0, min_flow_rate: 0.75, max_flow_rate: 6, clickable_entities: true, display_zero_lines: { mode: 'grey_out' },
+        type: 'custom:power-flow-card-plus', kilo_threshold: 1000, kilo_decimals: 1, base_decimals: 0, min_flow_rate: 0.75, max_flow_rate: 6, clickable_entities: !Object.keys(sum).length, display_zero_lines: { mode: 'grey_out' },
         entities: {
-          ...(grid ? { grid: { entity: grid, name: t.grid, color: { consumption: '#0A84FF', production: '#30D158' }, display_state: 'one_way', color_circle: 'color_dynamically', color_value: false } } : {}),
-          ...(solar ? { solar: { entity: solar, name: t.solar, color: '#FF9F0A', display_zero_state: true } } : {}),
-          ...(battery ? { battery: { entity: battery, name: t.battery, color: { consumption: '#30D158', production: '#30D158' } } } : {}),
+          ...(grid ? { grid: { entity: one('grid', grid), name: t.grid, color: { consumption: '#0A84FF', production: '#30D158' }, display_state: 'one_way', color_circle: 'color_dynamically', color_value: false } } : {}),
+          ...(solar ? { solar: { entity: one('solar', solar), name: t.solar, color: '#FF9F0A', display_zero_state: true } } : {}),
+          ...(battery ? { battery: { entity: one('battery', battery), name: t.battery, color: { consumption: '#30D158', production: '#30D158' } } } : {}),
           home: { name: c.name, color_icon: 'solar' },
           ...(c.power.devices.length ? { individual: c.power.devices.slice(0, 2).map((x, i) => ({ entity: x.e, name: x.n, icon: c.hass.states[x.e]?.attributes.icon || 'mdi:power-plug', color: ['#FF9F0A', '#0A84FF'][i], display_zero: false })) } : {}),
         },
-      }, { css: '.label{max-width:108px!important;margin:0 -14px!important}' })] : [];
-      const W = (e, icon, color, name, plus, minus, none = '') => rowOf((h, d) => { const w = h.pw(d.e); return h.row(d.i, w ? h.C[d.c] : h.C.grey, d.n, w > 0 ? d.p : w < 0 ? d.m : w === 0 ? d.z : '', w === undefined ? '–' : h.watt(Math.abs(w)).join(' '), false); }, { e, i: icon, c: color, n: name, p: plus, m: minus, z: none }, { action: 'more-info', entity: e });
+      }, { sum, css: '.label{max-width:108px!important;margin:0 -14px!important}' })] : [];
+      const W = (e, icon, color, name, plus, minus, none = '') => rowOf((h, d) => { const w = h.pw(d.e); return h.row(d.i, w ? h.C[d.c] : h.C.grey, d.n, w > 0 ? d.p : w < 0 ? d.m : w === 0 ? d.z : '', w === undefined ? '–' : h.watt(Math.abs(w)).join(' '), false); }, { e, i: icon, c: color, n: name, p: plus, m: minus, z: none }, Array.isArray(e) ? { action: 'navigate', navigation_path: '/energy' } : { action: 'more-info', entity: e });
       const rows = [
         ...(P ? [rowOf((h, d) => h.row('mdi:cash-multiple', h.C.blue, d.n, '', h.ok(d.e) ? `${h.num(h.n(d.e), 2)} ${h.a(d.e, 'unit_of_measurement') || ''}` : '–', false), { e: P, n: t.price_now }, { action: 'more-info', entity: P })] : []),
         ...(grid ? [W(grid, 'mdi:transmission-tower', 'blue', t.grid, t.from_grid, t.to_grid)] : []),
@@ -872,13 +912,13 @@
       return [[title(c, 'calendar', true), ...cal], lists].filter((x) => x.length);
     },
     more: (c) => {
-      const { home, t, hass } = c, cap = (k) => caption(t[k], true), st = (e) => hass.states[e]?.attributes || {}, admin = !!hass.user?.is_admin;
+      const { home, t, hass } = c, cap = (k) => caption(t[k], true), st = (e) => hass.states[e]?.attributes || {}, admin = c.admin; // the settings of Home Assistant only open for administrators
       const nav = (icon, color, name, path) => rowOf((h, d) => h.row(d.i, h.C[d.c], d.x, '', '', true), { i: icon, c: color, x: name }, path);
       const main = [title(c, 'more'), group([
         ...(home.lights.length ? [rowOf((h, d) => { const k = d.l.filter((e) => h.on(e)).length; return h.row('mdi:lightbulb-group', k ? h.C.amber : h.C.grey, d.x, `${k} ${k === 1 ? d.one : d.many}`, '', true); }, { l: home.lights, x: t.all_lights, one: t.lamp_on, many: t.lamps_on }, pop(`${ID}-lights`))] : []),
         rowOf((h, d) => { const x = d.b && h.date(h.s(d.b)); return h.row('mdi:shield-check-outline', h.C.green, d.x, x ? `${d.k} ${h.ago(x)}` : '', '', true); }, { x: t.status, b: home.backup, k: t.backup }, pop(`${ID}-status`)),
         ...(admin ? [rowOf((h, d) => h.row('mdi:robot-outline', h.C.blue, d.x, '', String(d.n), true), { x: t.automations, n: home.automations.length }, { action: 'navigate', navigation_path: '/config/automation/dashboard' })] : []),
-        nav('mdi:cog-outline', 'grey', t.settings, { action: 'navigate', navigation_path: '/config/dashboard' }),
+        ...(admin ? [nav('mdi:cog-outline', 'grey', t.settings, { action: 'navigate', navigation_path: '/config/dashboard' })] : []),
       ])];
       const modes = home.modes.length ? [cap('modes'), group(home.modes.map((e) => switchRow(e, st(e).friendly_name || e, st(e).icon || 'mdi:toggle-switch-outline', 'teal')))] : [];
       const kiosk = c.has.kiosk ? {
@@ -888,7 +928,7 @@
       const upkeep = [cap('upkeep'), group([
         ...(admin ? [rowOf((h, d) => h.row('mdi:tune-variant', h.C.blue, d.a, d.b, '', true), { a: t.edit, b: t.edit_sub }, { action: 'fire-dom-event', [ID]: { do: 'edit' } })] : []),
         ...(c.has.kiosk || admin ? [kiosk] : []),
-        ...systemRows(home, t).slice(-1),
+        ...(admin ? systemRows(home, t).slice(-1) : []),
         ...(admin ? [{
           [`${ID}_hold`]: { ...t.hold, ask: t.restart_ask }, tap_action: { action: 'perform-action', perform_action: 'homeassistant.restart', confirmation: { text: t.restart_ask } },
           custom_fields: { c: js((h, d) => `<div class="row" data-rest="${h.esc(d.b)}">${h.ic('mdi:restart', h.C.red)}<div class="tx"><div class="nm">${h.esc(d.a)}</div><div class="sb">${h.esc(d.b)}</div></div></div>`, { a: t.restart, b: c.motion ? t.hold.rest : t.restart_rest }) },
@@ -922,7 +962,7 @@
     const cols = content[key](c);
     const pops = [
       ...(key === 'home' || key === 'climate' ? c.home.areas.filter((x) => key === 'home' || x.temp).map((x) => roomPopup(c, x)) : []),
-      ...(key === 'home' || key === 'more' ? [statusPopup(c.home, c.t, c.desktop), ...(c.home.lights.length ? [lightsPopup(c)] : [])] : []),
+      ...(key === 'home' || key === 'more' ? [statusPopup(c.home, c.t, c.desktop, c.admin), ...(c.home.lights.length ? [lightsPopup(c)] : [])] : []),
     ];
     const base = { title: key === 'home' ? c.name : c.t[key], path: key, icon: VIEW_ICON[key][0], type: 'sections', ...(c.theme ? { theme: c.theme } : {}) };
     const sec = (cards, extra = {}) => ({ type: 'grid', cards: cards.map((x) => (x.type === `custom:${ID}-glass` ? { ...x, desktop: c.desktop } : x)), ...extra });
@@ -1413,15 +1453,28 @@ border:.5px solid var(--${ID}-line,rgba(255,255,255,.26));box-shadow:var(--${ID}
       const grey = config.card.type === 'custom:plotly-graph' ? `var(--th-axis, #77777C)` : config.desktop ? SOFT : '';
       if (grey) box.style.setProperty('--secondary-text-color', grey); else box.style.removeProperty('--secondary-text-color');
       el.addEventListener('ll-rebuild', (e) => { e.stopPropagation(); this._build(config); }, { once: true });
-      if (this._hass) el.hass = this._hass;
+      if (this._hass) el.hass = this._sum(this._hass);
       el.layout = 'grid';
       box.replaceChildren(el);
       this._card = el;
       if (config.css) Promise.resolve(el.updateComplete).then(() => el.shadowRoot?.append(Object.assign(document.createElement('style'), { textContent: config.css })));
       if (config.reveal) this._reveal(el, box);
     }
-    set hass(hass) { this._hass = hass; if (this._card) this._card.hass = hass; }
+    set hass(hass) { this._hass = hass; if (this._card) this._card.hass = this._sum(hass); }
     get hass() { return this._hass; }
+    // Entities that only exist for the card inside: the total of a list of power sensors, in watt.
+    _sum(hass) {
+      const list = Object.entries(this._config?.sum || {});
+      if (!list.length) return hass;
+      const made = (this._made ||= {}), states = { ...hass.states };
+      for (const [id, from] of list) {
+        const W = from.map((e) => states[e]).map((x) => parseFloat(x?.state) * (x?.attributes.unit_of_measurement === 'kW' ? 1000 : 1)).filter((x) => !isNaN(x));
+        const state = W.length ? String(W.reduce((p, q) => p + q)) : 'unavailable', now = new Date().toISOString();
+        if (made[id]?.state !== state) made[id] = { entity_id: id, state, attributes: { unit_of_measurement: 'W', device_class: 'power' }, last_changed: now, last_updated: now };
+        states[id] = made[id];
+      }
+      return { ...hass, states };
+    }
     getCardSize() { return this._card?.getCardSize?.() ?? 3; }
     // A graph rises into view once, the first time you see it.
     _reveal(el, box) {
@@ -1453,6 +1506,11 @@ border:.5px solid var(--${ID}-line,rgba(255,255,255,.26));box-shadow:var(--${ID}
       const raw = this.dataset.x;
       if (raw !== this._raw) { this._raw = raw; this._x = JSON.parse(raw); this._f = this._x.o && new Intl.DateTimeFormat(this._x.loc, this._x.o); }
       const x = this._x, now = new Date();
+      if (x.steps) {
+        const html = (x.steps.filter(([at]) => at <= now).pop() || x.steps[0])[1];
+        if (html !== this._html) { this._html = html; this.innerHTML = html; }
+        return;
+      }
       let text = x.part ? x.part[Math.floor(now.getHours() / 6)] : this._f.format(now);
       if (x.cap) text = text.charAt(0).toUpperCase() + text.slice(1);
       if (text !== this.textContent) this.textContent = text;
@@ -1537,7 +1595,7 @@ border:.5px solid var(--${ID}-line,rgba(255,255,255,.26));box-shadow:var(--${ID}
 
   // Power sensors: your own choice first, otherwise the ones in the energy dashboard.
   function readPower(hass, cfg, prefs) {
-    const src = (type) => (prefs?.energy_sources || []).filter((x) => x.type === type).map((x) => x.stat_rate).find((id) => id && hass.states[id]);
+    const src = (type) => { const l = [...new Set((prefs?.energy_sources || []).filter((x) => x.type === type).map((x) => x.stat_rate).filter((id) => id && hass.states[id]))]; return l.length > 1 ? l : l[0]; };
     const devices = (prefs?.device_consumption || []).filter((x) => x.stat_rate && hass.states[x.stat_rate]).map((x) => ({ e: x.stat_rate, n: x.name || hass.states[x.stat_rate].attributes.friendly_name || x.stat_rate }));
     return { grid: cfg.power_entity || src('grid'), solar: cfg.solar_entity || src('solar'), battery: cfg.battery_entity || src('battery'), devices };
   }
@@ -1563,7 +1621,7 @@ border:.5px solid var(--${ID}-line,rgba(255,255,255,.26));box-shadow:var(--${ID}
     const lang = hass.locale?.language || 'en', tf = hass.locale?.time_format;
     const h24 = tf === '24' || (tf !== '12' && !new Date(2020, 1, 1, 15).toLocaleTimeString(tf === 'system' ? undefined : lang).startsWith('3'));
     const motion = cfg.animations !== false;
-    const c = { cfg, hass, home, has, power, keys, t, lang, h24, desktop, kiosk, motion, name: cfg.name || t.home, theme: hass.themes?.themes?.[NAME] ? NAME : undefined };
+    const c = { cfg, hass, admin: !!hass.user?.is_admin, home, has, power, keys, t, lang, h24, desktop, kiosk, motion, name: cfg.name || t.home, theme: hass.themes?.themes?.[NAME] ? NAME : undefined };
     return { title: c.name, ...(found.kiosk ? { kiosk_mode: { hide_header: hide, hide_sidebar: hide } } : {}), button_card_templates: templates(desktop, motion, t.say), views: [...keys.map((k) => buildView(k, c)), ...[].concat(cfg.extra_views || [])] };
   }
 
