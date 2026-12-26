@@ -241,6 +241,16 @@ A room and its light. The lamp button acts, the rest of the tile opens the room.
 
 One tap sets the light of a room. The scene you started last is lit for as long as the light has not changed since. "Off" is always last.
 
+### Choice
+
+![Choices and a time](images/choice.webp)
+
+For a setting with two to four short options, all in view. The strip is 38 px high in the grey of a switch that is off, the chosen option is a lighter pill of 32 px with weight 600. More options, or long ones, become a list. A time gets a round button of 36 px for a quarter of an hour earlier and later, and a tap on the row opens the whole clock.
+
+### Car
+
+A system card for one car. The row says what happens now or next: "Charging · 10.7 kW", "Charges from 02:15", or "Not plugged in". The icon is green while it charges, blue when a plan is waiting and grey otherwise. It is on the home page only while the car is plugged in. The pop-up starts with the battery, then the plan, then the settings. The bar is red under 20%, amber under 50% and green above that.
+
 ### Controls
 
 ![Sliders](images/tiles.webp)
@@ -294,7 +304,7 @@ Everything about one room or system. It starts with its own title and key figure
 
 - **Everything you can tap, you can reach with Tab** and press with Enter or space. This goes for every card that has a `tap_action`, also your own.
 - **The ring only shows after a key press**: 3 px in blue, inside the shape of the button. A mouse or a finger never brings it up.
-- **Every button has a name and a role.** The name is the text on the card. A button with only an icon needs a name of its own: `elstar_key: { name: Close }` in the card. A switch says whether it is on, a tab whether it is the current one.
+- **Every button has a name and a role.** The name is the text on the card. A button with only an icon needs a name of its own: `elstar_key: { name: Close }` in the card. A switch says whether it is on, a tab whether it is the current one, an option whether it is the chosen one.
 - **A pop-up takes the focus** and Tab stays inside it. After closing, with the button or with Escape, the focus is back on the card that opened it.
 - **Colour or an icon alone is not enough.** A badge says in words what it means, such as "Open".
 - With the keyboard, holding is replaced by a normal question.
@@ -323,6 +333,7 @@ The templates of the dashboard also work in your own cards, under `extra_cards` 
 | `th_plain` | text without a card |
 | `th_wall` | text on the background of a large screen |
 | `th_pill` | a pill, such as a scene |
+| `th_seg` | one option in a row of choices |
 
 `variables.h` holds the building blocks: `h.row(icon, colour, name, secondLine, value, arrow)`, `h.swrow(icon, colour, name, secondLine, isOn)`, `h.ic(icon, colour)` for an icon circle, `h.C.amber` and the other colours, `h.deg(20.4)`, `h.watt(640)` and `h.esc(text)` for text that comes from elsewhere.
 

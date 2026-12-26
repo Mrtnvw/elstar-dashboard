@@ -178,6 +178,7 @@ Under **More > Dashboard settings** you change the dashboard without any code. E
 | Entities to hide | `hide` | none |
 | Start in kiosk mode | `hide_header` | off |
 | Share the kiosk switch between devices | `kiosk_entity` | each device has its own |
+| Electric car | `car` | not shown, see [below](#your-electric-car) |
 | Animations | `animations` | on |
 
 ### Kiosk mode
@@ -185,6 +186,28 @@ Under **More > Dashboard settings** you change the dashboard without any code. E
 With [Kiosk Mode](https://github.com/NemesisRE/kiosk-mode) installed, a switch under **More** hides the menu and sidebar of Home Assistant, on that device only. Would you rather share it? Create a toggle helper and choose it in the settings. On pages outside the dashboard, such as Settings, the sidebar comes back, so you can always return.
 
 Did you lock yourself out? Add `?disable_km` to the address, and the menu is back.
+
+### Your electric car
+
+Do you charge at home? Choose the sensors of your car and charger under **Electric car** in the settings. You then get a row on the Energy view and under More, and on the home page while the car is plugged in. Tap it for the battery, the charging plan and the settings. Everything is optional, as long as there is a battery or a charger.
+
+```yaml
+strategy:
+  type: custom:elstar
+  car:
+    battery: sensor.car_battery           # in %
+    range: sensor.car_range
+    power: sensor.charger_power           # charging, above 100 W
+    plug: binary_sensor.charger_plug      # on when the car is plugged in
+    mode: input_select.charge_mode        # or the select of your charger
+    target: input_select.charge_target    # or a number
+    departure: input_datetime.car_departure
+    start: input_datetime.charge_start    # the plan, also a sensor with a time
+    end: input_datetime.charge_end
+    refresh: script.car_refresh           # asks the car for new data
+```
+
+A choice of two to four short options becomes a row of buttons, anything longer a list. **Elstar shows and sets, it does not control the charger.** Working out the cheapest hours and starting or stopping is up to your own automations or your charger.
 
 ### Your own cards
 

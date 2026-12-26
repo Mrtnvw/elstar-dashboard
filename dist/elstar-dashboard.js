@@ -43,6 +43,7 @@
       hold: { rest: 'Hold to restart', hold: 'Keep holding…', off: 'Released, nothing happened', busy: 'Restarting…', done: 'Connected again', fail: 'Restarting did not work' },
       lock: { is: { locked: 'Locked', unlocked: 'Unlocked', locking: 'One moment', unlocking: 'One moment', open: 'Open', opening: 'One moment', jammed: 'Jammed' }, rest: 'Hold to unlock', tap: 'Tap to lock', ask: 'Unlock {x}?', hold: 'Keep holding…', off: 'Released, still locked', busy: 'One moment' },
       say: { silent: 'no response. The switch is back where it was.', again: 'Retry' },
+      car: { name: 'Car', from: 'Charges from {x}', done: 'ready around {x}', to: 'to {x}%', goal: 'charges to {x}%', plugged: 'Plugged in', unplugged: 'Not plugged in', plan: 'Charging plan', none: 'No plan yet', refresh: 'Refresh the car', busy: 'One moment', set: 'Settings', mode: 'Charging mode', target: 'Charge to', leave: 'Departure', less: '15 minutes earlier', more: '15 minutes later', range: 'range' },
       missing: 'This dashboard needs one more thing',
       missing_text: 'Install these dashboard cards from Settings > Marketplace (HACS on older versions) and reload the page:',
       empty: 'No areas with devices found', empty_text: 'Create areas under Settings > Areas and assign your devices to them. This dashboard then fills itself.',
@@ -73,6 +74,7 @@
       hold: { rest: 'Houd ingedrukt om te herstarten', hold: 'Blijf vasthouden…', off: 'Losgelaten, er is niets gebeurd', busy: 'Bezig met herstarten…', done: 'Weer verbonden', fail: 'Herstarten is niet gelukt' },
       lock: { is: { locked: 'Op slot', unlocked: 'Niet op slot', locking: 'Even geduld', unlocking: 'Even geduld', open: 'Open', opening: 'Even geduld', jammed: 'Geblokkeerd' }, rest: 'Houd ingedrukt om te openen', tap: 'Tik om op slot te doen', ask: '{x} ontgrendelen?', hold: 'Blijf vasthouden…', off: 'Losgelaten, nog op slot', busy: 'Even geduld' },
       say: { silent: 'geen reactie. De schakelaar staat terug.', again: 'Opnieuw' },
+      car: { name: 'Auto', from: 'Laadt vanaf {x}', done: 'klaar rond {x}', to: 'tot {x}%', goal: 'laadt tot {x}%', plugged: 'Aangesloten', unplugged: 'Niet aangesloten', plan: 'Laadplan', none: 'Nog geen plan', refresh: 'Auto verversen', busy: 'Even geduld', set: 'Instellen', mode: 'Laadmodus', target: 'Laden tot', leave: 'Vertrek', less: '15 minuten eerder', more: '15 minuten later', range: 'bereik' },
       missing: 'Dit dashboard heeft nog iets nodig',
       missing_text: 'Installeer deze dashboardkaarten via Instellingen > Marketplace (HACS op oudere versies) en ververs de pagina:',
       empty: 'Geen ruimtes met apparaten gevonden', empty_text: 'Maak ruimtes aan onder Instellingen > Ruimtes en wijs je apparaten toe. Dit dashboard vult zich dan vanzelf.',
@@ -103,6 +105,7 @@
       hold: { rest: 'Zum Neustarten gedrückt halten', hold: 'Weiter gedrückt halten…', off: 'Losgelassen, nichts passiert', busy: 'Startet neu…', done: 'Wieder verbunden', fail: 'Neustart hat nicht geklappt' },
       lock: { is: { locked: 'Abgeschlossen', unlocked: 'Aufgeschlossen', locking: 'Moment', unlocking: 'Moment', open: 'Geöffnet', opening: 'Moment', jammed: 'Klemmt' }, rest: 'Zum Aufschließen gedrückt halten', tap: 'Zum Abschließen tippen', ask: '{x} aufschließen?', hold: 'Weiter gedrückt halten…', off: 'Losgelassen, noch abgeschlossen', busy: 'Moment' },
       say: { silent: 'keine Antwort. Der Schalter steht wieder wie vorher.', again: 'Nochmal' },
+      car: { name: 'Auto', from: 'Lädt ab {x}', done: 'fertig gegen {x}', to: 'bis {x}%', goal: 'lädt bis {x}%', plugged: 'Angeschlossen', unplugged: 'Nicht angeschlossen', plan: 'Ladeplan', none: 'Noch kein Plan', refresh: 'Auto aktualisieren', busy: 'Moment', set: 'Einstellen', mode: 'Lademodus', target: 'Laden bis', leave: 'Abfahrt', less: '15 Minuten früher', more: '15 Minuten später', range: 'Reichweite' },
       missing: 'Diesem Dashboard fehlt noch etwas',
       missing_text: 'Installiere diese Dashboard-Karten unter Einstellungen > Marketplace (HACS in älteren Versionen) und lade die Seite neu:',
       empty: 'Keine Bereiche mit Geräten gefunden', empty_text: 'Lege unter Einstellungen > Bereiche deine Räume an und ordne ihnen Geräte zu. Dieses Dashboard füllt sich dann von selbst.',
@@ -237,6 +240,12 @@
       extra_styles: reach('-4px 0'),
       show_name: true, show_icon: false, show_state: false, show_label: false, hold_action: { action: 'none' },
       styles: { card: css({ height: '36px', padding: '0 14px', 'border-radius': '18px', background: mix(CELL, 78), 'box-shadow': 'none', border: 'none' }), name: css({ 'font-size': '15px', 'font-weight': '600' }) },
+    },
+    // One choice in a row of two to four, see choice() below.
+    th_seg: {
+      [ID]: motion, extra_styles: reach('-8px 0'),
+      show_name: true, show_icon: false, show_state: false, show_label: false, hold_action: { action: 'none' }, double_tap_action: { action: 'none' },
+      styles: { card: css({ height: '32px', padding: '0 6px', 'border-radius': '16px', border: 'none' }), name: css({ 'font-size': '13px', 'white-space': 'nowrap', color: 'var(--primary-text-color)' }) },
     },
   });
 
@@ -746,6 +755,101 @@
     return popup(`${ID}-status`, t.status, { data: {} }, [...list('danger', home.danger, t.safety), ...list('open', home.openings, t.openings), ...list('battery', home.batteries, t.batteries), ...(admin ? [caption('Home Assistant'), group(systemRows(home, t), 'thp')] : [])], desktop, t.close);
   };
 
+  // ---------------------------------------------------------------- car
+  // Shows and sets what your own charger integration and automations offer. Elstar itself never starts or stops charging.
+  const CAR = (h, d, now) => {
+    // A moment comes as a date with a time, or as a time alone: then it is the next time the clock says so.
+    const at = (e) => {
+      if (!e || !h.ok(e)) return null;
+      const m = /^(\d\d):(\d\d)/.exec(h.s(e));
+      if (!m) return h.date(h.s(e));
+      const q = new Date(now); q.setHours(+m[1], +m[2], 0, 0);
+      if (q < now) q.setDate(q.getDate() + 1);
+      return q;
+    };
+    const fill = (text, x) => text.replace('{x}', x);
+    const w = d.power ? h.pw(d.power) : undefined, soc = d.battery ? h.n(d.battery) : undefined, goal = d.target ? h.n(d.target) : undefined;
+    const start = at(d.start), end = at(d.end), off = !!d.plug && !h.on(d.plug), busy = w > 100, later = !busy && start > now;
+    const ready = end > now && (busy || later) ? fill(d.t.done, h.hm(end)) : '';
+    const head = busy ? `${d.t.charging} · ${h.watt(w).join(' ')}` : later && !off ? fill(d.t.from, h.hm(start)) : d.name;
+    const sub = busy ? [goal && fill(d.t.to, h.num(goal, 0)), ready].filter(Boolean).join(' · ') : later && !off ? ready : off ? d.t.unplugged : d.plug && h.ok(d.plug) ? d.t.plugged : '';
+    const plan = busy ? (end > now ? `${d.t.now} – ${h.hm(end)}` : d.t.now) : later ? h.hm(start) + (end > start ? ` – ${h.hm(end)}` : '') : d.t.none;
+    return { soc, goal, head, sub: h.cap(sub), plan, color: busy ? h.C.green : later && !off ? h.C.blue : h.C.grey, times: [start, end].filter((x) => x > now).map(Number).sort((p, q) => p - q) };
+  };
+  // Draws again by itself when the plan starts or ends.
+  const carJs = (fn, d) => {
+    const D = JSON.stringify(d).replace(/\]\]\]/g, ']] ]');
+    return `[[[ const h = variables.h, d = ${D}, car = ${CAR.toString()}, draw = ${fn.toString()}; const now = Date.now(), first = car(h, d, now); return h.steps([now, ...first.times].map((x) => [x, draw(h, d, car(h, d, x))])); ]]]`;
+  };
+  const carData = (c) => ({ ...c.car, name: c.car.name || c.t.car.name, t: { ...c.t.car, charging: c.t.charging, now: c.t.now } });
+  const carRow = (c, always) => ({ custom_fields: { c: carJs((h, d, x) => h.row('mdi:ev-station', x.color, d.always ? d.name : x.head, d.always && x.head !== d.name ? x.head : x.sub, x.soc === undefined ? '' : `${h.num(x.soc, 0)}%`, true), { ...carData(c), always }) }, tap_action: pop(`${ID}-car`) });
+  const carCard = (c) => ({ type: 'custom:button-card', template: 'th', grid_options: { columns: 'full' }, ...carRow(c) });
+
+  // Two to four short options next to each other. More than that, or longer ones, become Home Assistant's own list.
+  const choice = (c, e, icon, color, name) => {
+    const list = c.hass.states[e]?.attributes.options || [], text = (x) => (/^\d+$/.test(x) ? `${x}%` : c.hass.formatEntityState?.(c.hass.states[e], x) || x);
+    if (list.length < 2 || list.length > 4 || list.some((x) => text(x).length > 12)) return null;
+    const look = (o, yes, no) => `[[[ return states['${e}'] && states['${e}'].state === ${JSON.stringify(o)} ? '${yes}' : '${no}'; ]]]`;
+    return {
+      styles: { grid: css({ 'grid-template-areas': '"c" "t"', 'row-gap': '10px' }), custom_fields: { t: css({ width: '100%', 'box-sizing': 'border-box', 'padding-left': '6px' }) } },
+      custom_fields: {
+        c: js((h, d) => h.row(d.i, h.C[d.c], d.n, '', '', false), { i: icon, c: color, n: name }),
+        t: { card: {
+          type: 'custom:button-card', template: 'th_cell',
+          styles: { card: css({ background: v('switch-off'), 'border-radius': '19px', padding: '3px', overflow: 'visible' }), grid: css({ display: 'flex', gap: '2px', 'align-items': 'center' }), custom_fields: Object.fromEntries(list.map((_, i) => [`s${i}`, css({ flex: '1 1 0', 'min-width': '0' })])) },
+          custom_fields: Object.fromEntries(list.map((o, i) => [`s${i}`, { card: {
+            type: 'custom:button-card', template: 'th_seg', entity: e, name: text(o), [`${ID}_key`]: { name: `${name}: ${text(o)}`, pick: o },
+            tap_action: { action: 'perform-action', perform_action: `${e.split('.')[0]}.select_option`, target: { entity_id: e }, data: { option: o } },
+            styles: { card: css({ background: look(o, `var(--th-seg-thumb, ${CELL})`, 'transparent'), 'box-shadow': look(o, '0 1px 3px rgba(0,0,0,.12), 0 1px 1px rgba(0,0,0,.04)', 'none') }), name: css({ 'font-weight': look(o, '600', '500') }) },
+          } }])),
+        } },
+      },
+    };
+  };
+  // A time with a button for a quarter of an hour earlier and later. A tap on the row opens the whole clock.
+  const timeRow = (e, icon, name, t) => {
+    const step = (i, label, add) => ({ card: {
+      type: 'custom:button-card', [`${ID}_key`]: { name: label }, icon: i, show_name: false, extra_styles: reach('-4px'), hold_action: { action: 'none' },
+      tap_action: { action: 'perform-action', perform_action: e.startsWith('time.') ? 'time.set_value' : 'input_datetime.set_datetime', target: { entity_id: e }, data: { time: `[[[ const m = /(\\d\\d):(\\d\\d)/.exec((states['${e}'] || {}).state) || [0, 0, 0], x = (m[1] * 60 + +m[2] + ${add}) % 1440; return [Math.floor(x / 60), x % 60, 0].map((q) => String(q).padStart(2, '0')).join(':'); ]]]` } },
+      styles: { card: css({ width: '36px', height: '36px', 'border-radius': '50%', padding: '0', background: 'var(--secondary-background-color)', 'box-shadow': 'none', border: 'none' }), icon: css({ width: '18px', color: 'var(--primary-text-color)' }) },
+    } });
+    return {
+      entity: e, tap_action: { action: 'more-info' },
+      styles: { grid: css({ 'grid-template-areas': '"txt m p"', 'grid-template-columns': '1fr 36px 36px', 'column-gap': '8px', 'align-items': 'center' }), custom_fields: { txt: css({ width: '100%', 'min-width': '0' }) } },
+      custom_fields: {
+        txt: js((h, d) => { const m = /(\d\d):(\d\d)/.exec(h.s(d.e)); return h.row(d.i, h.C.blue, d.n, '', m ? h.hm(new Date(2020, 0, 1, +m[1], +m[2])) : '–', false); }, { e, i: icon, n: name }),
+        m: step('mdi:minus', t.less, 1425), p: step('mdi:plus', t.more, 15),
+      },
+    };
+  };
+  const carPopup = (c) => {
+    const { car, hass } = c, t = c.t.car, d = carData(c), cards = [];
+    if (car.battery) {
+      cards.push(btn('thp', () => '', {}, {
+        custom_fields: { c: carJs((h, q, x) => {
+          const km = q.range && h.ok(q.range) ? `${h.num(h.n(q.range), 0)} ${h.a(q.range, 'unit_of_measurement') || 'km'} ${q.t.range}` : '';
+          const line = [km, x.goal ? q.t.goal.replace('{x}', h.num(x.goal, 0)) : ''].filter(Boolean).join(' · ');
+          return `<div class="lbl">${h.esc(x.head === q.name ? x.sub : x.head)}</div><div style="font-size:40px;font-weight:700;letter-spacing:-0.4px;line-height:46px;color:var(--primary-text-color)">${x.soc === undefined ? '–' : `${h.num(x.soc, 0)}<span class="unit"> %</span>`}</div><div style="height:8px;border-radius:4px;background:var(--secondary-background-color);overflow:hidden;margin:8px 0"><div style="height:100%;border-radius:4px;background:${x.soc < 20 ? h.C.red : x.soc < 50 ? h.C.amber : h.C.green};width:${Math.max(0, Math.min(100, x.soc || 0))}%"></div></div>${line ? `<div class="sb">${h.esc(h.cap(line))}</div>` : ''}`;
+        }, d) }, ...card({ padding: '14px 16px' }),
+      }));
+    }
+    if (car.start) cards.push(btn('thp', () => '', {}, { custom_fields: { c: carJs((h, q, x) => `<div class="lbl">${h.esc(q.t.plan)}</div><div style="font-size:28px;font-weight:700;letter-spacing:-0.4px;line-height:34px;margin-top:2px;color:var(--primary-text-color)">${h.esc(x.plan)}</div>`, d) }, ...card({ padding: '14px 16px' }) }));
+    if (car.refresh) {
+      const k = car.refresh.split('.')[0], run = { script: 'script.turn_on', button: 'button.press', input_button: 'input_button.press' }[k] || 'homeassistant.update_entity';
+      cards.push(btn('thp', (h, q) => { const on = q.k && h.on(q.e); return h.row('mdi:refresh', on ? h.C.grey : h.C.blue, q.t.refresh, on ? q.t.busy : '', '', false); }, { e: car.refresh, k: k === 'script', t: { refresh: t.refresh, busy: t.busy } }, { tap_action: { action: 'perform-action', perform_action: run, target: { entity_id: car.refresh } } }));
+    }
+    const rows = [], tiles = [];
+    for (const [e, icon, color, name] of [[car.mode, 'mdi:ev-station', 'green', t.mode], [car.target, 'mdi:battery-charging-high', 'amber', t.target]]) {
+      if (!e) continue;
+      const seg = choice(c, e, icon, color, name);
+      if (seg) rows.push(seg);
+      else tiles.push(tile(e, { name, icon, features: [{ type: /number\./.test(e) ? 'numeric-input' : 'select-options' }] }));
+    }
+    if (car.departure) rows.push(timeRow(car.departure, 'mdi:clock-end', t.leave, t));
+    if (rows.length || tiles.length) cards.push(caption(t.set), ...(rows.length ? [group(rows, 'thp')] : []), ...tiles);
+    return popup(`${ID}-car`, d.name, { data: {} }, cards, c.desktop, c.t.close);
+  };
+
   // ---------------------------------------------------------------- navigation
   const VIEW_ICON = { home: ['mdi:home', 'blue'], energy: ['mdi:lightning-bolt', 'amber'], climate: ['mdi:thermometer', 'orange'], calendar: ['mdi:calendar', 'purple'], more: ['mdi:dots-grid', 'grey'] };
 
@@ -862,7 +966,8 @@
   const content = {
     home: (c) => {
       const extra = [].concat(c.cfg.extra_cards || []);
-      const head = [greeting(c.home, c.t, c.desktop), ...(c.desktop ? (c.home.weather ? [nowCard(c)] : []) : c.home.people.length ? [people(c.home, c.t)] : []), ...figures(c.home, c.cfg, c.t, c.has, c.power), ...chips(c.hass, c.home, c.power, c.t), status(c.home, c.t)];
+      const head = [greeting(c.home, c.t, c.desktop), ...(c.desktop ? (c.home.weather ? [nowCard(c)] : []) : c.home.people.length ? [people(c.home, c.t)] : []), ...figures(c.home, c.cfg, c.t, c.has, c.power), ...chips(c.hass, c.home, c.power, c.t), status(c.home, c.t),
+        ...(c.car?.plug ? [{ type: 'conditional', grid_options: { columns: 'full' }, conditions: [{ condition: 'state', entity: c.car.plug, state: 'on' }], card: carCard(c) }] : [])]; // the car only matters here while it is plugged in
       const mid = [...(c.home.climate.length ? [heating(c.home, c.t)] : []), ...(c.home.calendars.length ? [agenda(c.home, c.t)] : []), ...extra];
       const last = rooms(c.home, c.cfg, c.t, c.desktop);
       return mid.length ? [head, mid, last] : [head, last];
@@ -896,7 +1001,7 @@
       }, { l: c.power.devices, none: t.using_none })] : [];
       const day = powerChart(c, c.power);
       const g = (type, o = {}) => glass({ type, ...o });
-      const now = [title(c, 'energy'), ...(flow.length || rows.length ? [cap(t.now)] : []), ...flow, ...(rows.length ? [group(rows)] : [])];
+      const now = [title(c, 'energy'), ...(flow.length || rows.length || c.car ? [cap(t.now)] : []), ...flow, ...(c.car ? [carCard(c)] : []), ...(rows.length ? [group(rows)] : [])];
       const period = c.has.energy ? [cap(t.period), g('energy-date-selection'), g('energy-distribution', { link_dashboard: true }), g('energy-usage-graph'), ...(c.has.gas ? [g('energy-gas-graph')] : []), ...(c.has.water ? [g('energy-water-graph')] : []), ...(c.has.devices ? [g('energy-devices-graph')] : [])] : [];
       return [now, period, [...using, ...(day.length ? [cap(t.last24), ...day] : [])]].filter((x) => x.length);
     },
@@ -929,6 +1034,7 @@
       const nav = (icon, color, name, path) => rowOf((h, d) => h.row(d.i, h.C[d.c], d.x, '', '', true), { i: icon, c: color, x: name }, path);
       const main = [title(c, 'more'), group([
         ...(home.lights.length ? [rowOf((h, d) => { const k = d.l.filter((e) => h.on(e)).length; return h.row('mdi:lightbulb-group', k ? h.C.amber : h.C.grey, d.x, `${k} ${k === 1 ? d.one : d.many}`, '', true); }, { l: home.lights, x: t.all_lights, one: t.lamp_on, many: t.lamps_on }, pop(`${ID}-lights`))] : []),
+        ...(c.car ? [carRow(c, true)] : []),
         rowOf((h, d) => { const x = d.b && h.date(h.s(d.b)); return h.row('mdi:shield-check-outline', h.C.green, d.x, x ? `${d.k} ${h.ago(x)}` : '', '', true); }, { x: t.status, b: home.backup, k: t.backup }, pop(`${ID}-status`)),
         ...(admin ? [rowOf((h, d) => h.row('mdi:robot-outline', h.C.blue, d.x, '', String(d.n), true), { x: t.automations, n: home.automations.length }, { action: 'navigate', navigation_path: '/config/automation/dashboard' })] : []),
         ...(admin ? [nav('mdi:cog-outline', 'grey', t.settings, { action: 'navigate', navigation_path: '/config/dashboard' })] : []),
@@ -976,6 +1082,7 @@
     const pops = [
       ...(key === 'home' || key === 'climate' ? c.home.areas.filter((x) => key === 'home' || x.temp).map((x) => roomPopup(c, x)) : []),
       ...(key === 'home' || key === 'more' ? [statusPopup(c.home, c.t, c.desktop, c.admin), ...(c.home.lights.length ? [lightsPopup(c)] : [])] : []),
+      ...(c.car && ['home', 'energy', 'more'].includes(key) ? [carPopup(c)] : []),
     ];
     const base = { title: key === 'home' ? c.name : c.t[key], path: key, icon: VIEW_ICON[key][0], type: 'sections', ...(c.theme ? { theme: c.theme } : {}) };
     const sec = (cards, extra = {}) => ({ type: 'grid', cards: cards.map((x) => (x.type === `custom:${ID}-glass` ? { ...x, desktop: c.desktop } : x)), ...extra });
@@ -1469,7 +1576,7 @@
       if (!box || !c || !ours(el)) return;
       const own = c[`${ID}_key`] || {}, a = c.tap_action || {};
       const old = button(el);
-      if (own.skip || !a.action || a.action === 'none') { if (old) for (const k of ['data-key', 'tabindex', 'role', 'aria-label', 'aria-checked', 'aria-current', 'aria-haspopup']) old.removeAttribute(k); return; }
+      if (own.skip || !a.action || a.action === 'none') { if (old) for (const k of ['data-key', 'tabindex', 'role', 'aria-label', 'aria-checked', 'aria-pressed', 'aria-current', 'aria-haspopup']) old.removeAttribute(k); return; }
       const two = Object.values(c.custom_fields || {}).some((f) => (f?.card?.tap_action?.action || 'none') !== 'none');
       const x = two ? el.shadowRoot.getElementById('txt') : box, sw = el.shadowRoot.querySelector('.sw');
       if (!x) return;
@@ -1481,6 +1588,7 @@
       set(x, 'tabindex', 0);
       set(x, 'role', on !== null ? 'switch' : ['navigate', 'url'].includes(a.action) && !hash && !own.name ? 'link' : 'button');
       set(x, 'aria-checked', on);
+      set(x, 'aria-pressed', own.pick ? states[c.entity]?.state === own.pick : null);
       set(x, 'aria-current', own.now ? 'page' : null);
       set(x, 'aria-haspopup', hash ? 'dialog' : null);
       const signs = [...el.shadowRoot.querySelectorAll('[data-say]')].map((s) => s.dataset.say); // icons on a tile that mean something
@@ -1758,7 +1866,10 @@ border:.5px solid var(--${ID}-line,rgba(255,255,255,.26));box-shadow:var(--${ID}
     const home = readHome(hass, cfg);
     const power = readPower(hass, cfg, prefs), sources = prefs?.energy_sources || [], source = (type) => sources.some((x) => x.type === type);
     const has = { ...found, energy: cfg.energy !== false && sources.length > 0, devices: !!prefs?.device_consumption?.length, gas: source('gas'), water: source('water') };
-    const keys = ['home', ...(cfg.energy !== false && (has.energy || power.grid || power.solar) ? ['energy'] : []), ...(home.climate.length || home.areas.some((x) => x.temp) ? ['climate'] : []), ...(home.calendars.length || home.todo.length ? ['calendar'] : []), 'more'];
+    // The car: only what exists in this Home Assistant, and only with a battery or a charger to show.
+    const own = Object.fromEntries(Object.entries(cfg.car || {}).filter(([k, x]) => x && (k === 'name' || hass.states[x])));
+    const car = own.battery || own.power ? own : null;
+    const keys = ['home', ...(cfg.energy !== false && (has.energy || power.grid || power.solar || car) ? ['energy'] : []), ...(home.climate.length || home.areas.some((x) => x.temp) ? ['climate'] : []), ...(home.calendars.length || home.todo.length ? ['calendar'] : []), 'more'];
     // The kiosk switch is remembered per device, or shared through a helper if you pick one.
     const kiosk = { entity: hass.states[cfg.kiosk_entity] ? cfg.kiosk_entity : undefined, key: `${ID}-kiosk-${desktop ? 'desktop' : 'mobile'}`, start: cfg.hide_header ? 'on' : 'off' };
     kiosk.on = found.kiosk && (kiosk.entity ? hass.states[kiosk.entity].state : localStorage.getItem(kiosk.key) || kiosk.start) === 'on';
@@ -1766,7 +1877,7 @@ border:.5px solid var(--${ID}-line,rgba(255,255,255,.26));box-shadow:var(--${ID}
     const lang = hass.locale?.language || 'en', tf = hass.locale?.time_format;
     const h24 = tf === '24' || (tf !== '12' && !new Date(2020, 1, 1, 15).toLocaleTimeString(tf === 'system' ? undefined : lang).startsWith('3'));
     const motion = cfg.animations !== false;
-    const c = { cfg, hass, admin: !!hass.user?.is_admin, home, has, power, keys, t, lang, h24, desktop, kiosk, motion, name: cfg.name || t.home, theme: hass.themes?.themes?.[NAME] ? NAME : undefined };
+    const c = { cfg, hass, admin: !!hass.user?.is_admin, home, has, power, car, keys, t, lang, h24, desktop, kiosk, motion, name: cfg.name || t.home, theme: hass.themes?.themes?.[NAME] ? NAME : undefined };
     return { title: c.name, ...(found.kiosk ? { kiosk_mode: { hide_header: hide, hide_sidebar: hide } } : {}), button_card_templates: templates(desktop, motion, t.say), views: [...keys.map((k) => buildView(k, c)), ...[].concat(cfg.extra_views || [])] };
   }
 
@@ -1790,12 +1901,25 @@ border:.5px solid var(--${ID}-line,rgba(255,255,255,.26));box-shadow:var(--${ID}
     { name: 'hide', selector: { entity: { multiple: true } } },
     { name: 'hide_header', selector: { boolean: {} } },
     { name: 'kiosk_entity', selector: { entity: { filter: { domain: 'input_boolean' } } } },
+    { name: 'car', type: 'expandable', icon: 'mdi:ev-station', schema: [
+      { name: 'name', selector: { text: {} } },
+      { name: 'battery', k: 'car_battery', selector: { entity: { filter: { domain: 'sensor' } } } },
+      { name: 'range', k: 'car_range', selector: { entity: { filter: { domain: 'sensor' } } } },
+      { name: 'power', k: 'car_power', selector: { entity: { filter: { domain: 'sensor', device_class: 'power' } } } },
+      { name: 'plug', k: 'car_plug', selector: { entity: { filter: { domain: ['binary_sensor', 'input_boolean'] } } } },
+      { name: 'mode', k: 'car_mode', selector: { entity: { filter: { domain: ['select', 'input_select'] } } } },
+      { name: 'target', k: 'car_target', selector: { entity: { filter: { domain: ['select', 'input_select', 'number', 'input_number'] } } } },
+      { name: 'departure', k: 'car_departure', selector: { entity: { filter: { domain: ['input_datetime', 'time'] } } } },
+      { name: 'start', k: 'car_start', selector: { entity: { filter: { domain: ['input_datetime', 'sensor'] } } } },
+      { name: 'end', k: 'car_end', selector: { entity: { filter: { domain: ['input_datetime', 'sensor'] } } } },
+      { name: 'refresh', k: 'car_refresh', selector: { entity: { filter: { domain: ['script', 'button', 'input_button'] } } } },
+    ] },
     { name: 'animations', default: true, selector: { boolean: {} } },
   ];
   const LABEL = {
-    en: { name: 'Name', weather_entity: 'Weather', indoor_entity: 'Indoor temperature', power_entity: 'Power from the grid now', solar_entity: 'Solar power now', battery_entity: 'Battery power now', price_entity: 'Electricity price', calendars: 'Calendars', todo: 'To-do lists', modes: 'Switches to show as modes under More', people: 'People', room_tiles: 'Number of room tiles', area_order: 'Rooms to show first, in this order', hide_areas: 'Rooms to hide', outdoor_areas: 'Outdoor areas: their lights don\'t count for "Lights on" and "All lights off"', hide: 'Entities to hide', hide_header: 'Start in kiosk mode: menu and sidebar hidden (needs Kiosk Mode)', kiosk_entity: 'Share the kiosk switch between devices through this helper', animations: 'Animations' },
-    nl: { name: 'Naam', weather_entity: 'Weer', indoor_entity: 'Binnentemperatuur', power_entity: 'Vermogen van het net nu', solar_entity: 'Vermogen van de zonnepanelen nu', battery_entity: 'Vermogen van de batterij nu', price_entity: 'Stroomprijs', calendars: 'Agenda\'s', todo: 'Takenlijsten', modes: 'Schakelaars die als modus onder Meer staan', people: 'Mensen', room_tiles: 'Aantal kamertegels', area_order: 'Ruimtes die vooraan staan, in deze volgorde', hide_areas: 'Ruimtes verbergen', outdoor_areas: 'Buiten: deze lampen tellen niet mee bij "Lampen aan" en "Alle lampen uit"', hide: 'Entiteiten verbergen', hide_header: 'Starten in kioskmodus: menu en zijbalk verborgen (vraagt Kiosk Mode)', kiosk_entity: 'Kioskschakelaar delen tussen apparaten via deze helper', animations: 'Animaties' },
-    de: { name: 'Name', weather_entity: 'Wetter', indoor_entity: 'Innentemperatur', power_entity: 'Leistung aus dem Netz jetzt', solar_entity: 'Solarleistung jetzt', battery_entity: 'Batterieleistung jetzt', price_entity: 'Strompreis', calendars: 'Kalender', todo: 'Aufgabenlisten', modes: 'Schalter, die unter Mehr als Modus erscheinen', people: 'Personen', room_tiles: 'Anzahl der Raumkacheln', area_order: 'Räume, die zuerst kommen, in dieser Reihenfolge', hide_areas: 'Räume ausblenden', outdoor_areas: 'Außenbereiche: Ihre Lampen zählen nicht bei "Lampen an" und "Alle Lampen aus"', hide: 'Entitäten ausblenden', hide_header: 'Im Kioskmodus starten: Menü und Seitenleiste ausgeblendet (braucht Kiosk Mode)', kiosk_entity: 'Kioskschalter über diesen Helfer zwischen Geräten teilen', animations: 'Animationen' },
+    en: { name: 'Name', weather_entity: 'Weather', indoor_entity: 'Indoor temperature', power_entity: 'Power from the grid now', solar_entity: 'Solar power now', battery_entity: 'Battery power now', price_entity: 'Electricity price', calendars: 'Calendars', todo: 'To-do lists', modes: 'Switches to show as modes under More', people: 'People', room_tiles: 'Number of room tiles', area_order: 'Rooms to show first, in this order', hide_areas: 'Rooms to hide', outdoor_areas: 'Outdoor areas: their lights don\'t count for "Lights on" and "All lights off"', hide: 'Entities to hide', hide_header: 'Start in kiosk mode: menu and sidebar hidden (needs Kiosk Mode)', kiosk_entity: 'Share the kiosk switch between devices through this helper', car: 'Electric car', car_battery: 'Battery of the car', car_range: 'Range', car_power: 'Power of the charger', car_plug: 'Plugged in', car_mode: 'Charging mode', car_target: 'Charge to', car_departure: 'Departure', car_start: 'Start of charging', car_end: 'End of charging', car_refresh: 'Button or script that refreshes the car', animations: 'Animations' },
+    nl: { name: 'Naam', weather_entity: 'Weer', indoor_entity: 'Binnentemperatuur', power_entity: 'Vermogen van het net nu', solar_entity: 'Vermogen van de zonnepanelen nu', battery_entity: 'Vermogen van de batterij nu', price_entity: 'Stroomprijs', calendars: 'Agenda\'s', todo: 'Takenlijsten', modes: 'Schakelaars die als modus onder Meer staan', people: 'Mensen', room_tiles: 'Aantal kamertegels', area_order: 'Ruimtes die vooraan staan, in deze volgorde', hide_areas: 'Ruimtes verbergen', outdoor_areas: 'Buiten: deze lampen tellen niet mee bij "Lampen aan" en "Alle lampen uit"', hide: 'Entiteiten verbergen', hide_header: 'Starten in kioskmodus: menu en zijbalk verborgen (vraagt Kiosk Mode)', kiosk_entity: 'Kioskschakelaar delen tussen apparaten via deze helper', car: 'Elektrische auto', car_battery: 'Accu van de auto', car_range: 'Bereik', car_power: 'Vermogen van de laadpaal', car_plug: 'Aangesloten', car_mode: 'Laadmodus', car_target: 'Laden tot', car_departure: 'Vertrek', car_start: 'Begin van het laden', car_end: 'Einde van het laden', car_refresh: 'Knop of script dat de auto ververst', animations: 'Animaties' },
+    de: { name: 'Name', weather_entity: 'Wetter', indoor_entity: 'Innentemperatur', power_entity: 'Leistung aus dem Netz jetzt', solar_entity: 'Solarleistung jetzt', battery_entity: 'Batterieleistung jetzt', price_entity: 'Strompreis', calendars: 'Kalender', todo: 'Aufgabenlisten', modes: 'Schalter, die unter Mehr als Modus erscheinen', people: 'Personen', room_tiles: 'Anzahl der Raumkacheln', area_order: 'Räume, die zuerst kommen, in dieser Reihenfolge', hide_areas: 'Räume ausblenden', outdoor_areas: 'Außenbereiche: Ihre Lampen zählen nicht bei "Lampen an" und "Alle Lampen aus"', hide: 'Entitäten ausblenden', hide_header: 'Im Kioskmodus starten: Menü und Seitenleiste ausgeblendet (braucht Kiosk Mode)', kiosk_entity: 'Kioskschalter über diesen Helfer zwischen Geräten teilen', car: 'Elektroauto', car_battery: 'Akku des Autos', car_range: 'Reichweite', car_power: 'Leistung der Wallbox', car_plug: 'Angeschlossen', car_mode: 'Lademodus', car_target: 'Laden bis', car_departure: 'Abfahrt', car_start: 'Beginn des Ladens', car_end: 'Ende des Ladens', car_refresh: 'Taste oder Skript, das das Auto aktualisiert', animations: 'Animationen' },
   };
   class Editor extends HTMLElement {
     setConfig(config) { this._config = config; this._draw(); }
@@ -1808,6 +1932,10 @@ border:.5px solid var(--${ID}-line,rgba(255,255,255,.26));box-shadow:var(--${ID}
           e.stopPropagation();
           const next = { ...this._config, ...e.detail.value };
           for (const k of Object.keys(next)) if (next[k] === '' || next[k] == null || (Array.isArray(next[k]) && !next[k].length)) delete next[k];
+          if (next.car) {
+            next.car = Object.fromEntries(Object.entries(next.car).filter(([, x]) => x));
+            if (!Object.keys(next.car).length) delete next.car;
+          }
           if (next.animations === true) delete next.animations;
           this._config = next;
           this.dispatchEvent(new CustomEvent('config-changed', { detail: { config: next }, bubbles: true, composed: true }));
@@ -1815,7 +1943,7 @@ border:.5px solid var(--${ID}-line,rgba(255,255,255,.26));box-shadow:var(--${ID}
         this.append(this._form);
       }
       const L = LABEL[(this._hass.locale?.language || 'en').split('-')[0]] || LABEL.en;
-      Object.assign(this._form, { hass: this._hass, data: { animations: true, ...this._config }, schema: FORM, computeLabel: (s) => L[s.name] || s.name });
+      Object.assign(this._form, { hass: this._hass, data: { animations: true, ...this._config }, schema: FORM, computeLabel: (s) => L[s.k || s.name] || s.name });
     }
   }
   const define = (tag, cls) => { if (!customElements.get(tag)) customElements.define(tag, cls); };

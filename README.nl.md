@@ -172,6 +172,7 @@ Onder **Meer > Dashboard instellen** pas je het dashboard aan zonder code. Alles
 | Entiteiten verbergen | `hide` | geen |
 | Starten in kioskmodus | `hide_header` | uit |
 | Kioskschakelaar delen tussen apparaten | `kiosk_entity` | elk apparaat heeft zijn eigen |
+| Elektrische auto | `car` | niet getoond, zie [hieronder](#je-elektrische-auto) |
 | Animaties | `animations` | aan |
 
 ### Kioskmodus
@@ -179,6 +180,28 @@ Onder **Meer > Dashboard instellen** pas je het dashboard aan zonder code. Alles
 Met [Kiosk Mode](https://github.com/NemesisRE/kiosk-mode) geïnstalleerd verbergt een schakelaar onder **Meer** het menu en de zijbalk van Home Assistant, alleen op dat apparaat. Wil je hem liever delen? Maak een schakelaarhelper en kies die in de instellingen. Op pagina's buiten het dashboard, zoals Instellingen, komt de zijbalk terug, zodat je altijd terug kunt.
 
 Heb je jezelf buitengesloten? Zet `?disable_km` achter het adres, en het menu is terug.
+
+### Je elektrische auto
+
+Laad je thuis? Kies de sensoren van je auto en laadpaal onder **Elektrische auto** in de instellingen. Je krijgt dan een rij op Energie en onder Meer, en op het scherm Thuis zolang de auto is aangesloten. Tik erop voor de accu, het laadplan en de instellingen. Alles is optioneel, zolang er een accu of een laadpaal is.
+
+```yaml
+strategy:
+  type: custom:elstar
+  car:
+    battery: sensor.car_battery           # in %
+    range: sensor.car_range
+    power: sensor.charger_power           # laadt, boven 100 W
+    plug: binary_sensor.charger_plug      # aan als de auto is aangesloten
+    mode: input_select.charge_mode        # of de keuzelijst van je laadpaal
+    target: input_select.charge_target    # of een getal
+    departure: input_datetime.car_departure
+    start: input_datetime.charge_start    # het plan, ook een sensor met een tijd
+    end: input_datetime.charge_end
+    refresh: script.car_refresh           # vraagt de auto om nieuwe gegevens
+```
+
+Een keuze uit twee tot vier korte opties wordt een rij knoppen, al het andere een lijst. **Elstar toont en stelt in, maar bestuurt de laadpaal niet.** De goedkoopste uren uitrekenen en het laden starten of stoppen doen je eigen automatiseringen of je laadpaal.
 
 ### Je eigen kaarten
 
