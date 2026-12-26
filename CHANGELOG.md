@@ -13,6 +13,7 @@
 - A room called "Lights" or "Status" opens its own pop-up.
 - `links` can point to a web address, which opens in a new tab.
 - An event that ends at midnight no longer shows a day too many, and a temperature just below zero no longer reads "-0.0°".
+- An update of Home Assistant itself is now named in the maintenance line on the home view, and the Updates row shows which version is waiting. That row takes you straight to the updates.
 - Section titles are no longer in capitals.
 
 ## 0.1.0

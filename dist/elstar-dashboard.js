@@ -188,8 +188,13 @@
     const days = (d) => { const z = (q) => new Date(q.getFullYear(), q.getMonth(), q.getDate()); return Math.round((z(d) - z(new Date())) / 864e5); };
     const ago = (d) => { const m = Math.round((d - Date.now()) / 6e4), f = new Intl.RelativeTimeFormat(loc, { numeric: 'auto' }); return Math.abs(m) < 60 ? f.format(m, 'minute') : Math.abs(m) < 2880 ? f.format(Math.round(m / 60), 'hour') : f.format(Math.round(m / 1440), 'day'); };
     const name = (e) => a(e, 'friendly_name') || e;
+    // Names and versions of the Home Assistant updates that are waiting, such as "HA 2027.1.0".
+    const release = (list, short) => list.filter(on).map((e) => {
+      const w = short ? 'HA' : 'Home Assistant';
+      return `${/_core/.test(e) ? w : /_operating/.test(e) ? `${w} OS` : 'Supervisor'} ${a(e, 'latest_version') || ''}`.trim();
+    });
     const pic = (e, size) => { const p = a(e, 'entity_picture'); return p ? `<img src="${esc(p)}" alt="" style="width:${size}px;height:${size}px;border-radius:50%;object-fit:cover;display:block">` : `<div style="width:${size}px;height:${size}px;border-radius:50%;background:${C.indigo};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600">${esc(name(e)[0])}</div>`; };
-    return { s, a, ok, n, on, open, low, charge, esc, num, deg, watt, pw, cap, day, hm, clock, today, part, steps, C, ic, chev, row, sw, swrow, date, days, ago, name, pic };
+    return { s, a, ok, n, on, open, low, charge, esc, num, deg, watt, pw, cap, day, hm, clock, today, part, steps, C, ic, chev, row, sw, swrow, date, days, ago, name, pic, release };
   };
 
   // Turns a function into a button-card JS template. The function only sees its arguments.
@@ -339,7 +344,10 @@
       danger: dom(visible, 'binary_sensor').filter((id) => DANGER.includes(dc(id))),
       openings, garage: openings.filter((id) => GARAGE.includes(dc(id))),
       batteries: [...percent, ...dom(ids, 'binary_sensor').filter((id) => dc(id) === 'battery' && !(reg[id]?.device_id && percent.some((e) => reg[e]?.device_id === reg[id].device_id)))],
-      updates: dom(ids, 'update'), automations: dom(ids, 'automation'),
+      updates: dom(ids, 'update'),
+      // Updates of Home Assistant itself. Only an administrator can install them, so only they get to see them on the home view.
+      ha: hass.user?.is_admin ? ids.filter((id) => /^update\.home_assistant_(core|operating_system|supervisor)(_|$)/.test(id)) : [],
+      automations: dom(ids, 'automation'),
       calendars: cfg.calendars || dom(visible, 'calendar'), todo: cfg.todo || dom(visible, 'todo'), modes: cfg.modes || [],
       active: ['timer', 'media_player', 'vacuum', 'lawn_mower', 'lock', 'alarm_control_panel'].flatMap((d) => dom(visible, d)),
       backup: ids.find((id) => reg[id]?.platform === 'backup' && reg[id]?.translation_key === 'last_successful_automatic_backup'),
@@ -408,6 +416,7 @@
       if (!top.length) top.push(h.row('mdi:check-circle', h.C.green, d.t.ok, d.t.ok_sub, '', true));
       // One still line: what fits in 32 characters, then "+2 more".
       const low = d.batteries.filter((e) => h.low(e, d.low)).map((e) => `${name(e).replace(/[\s:·-]*(battery( level| low)?|batterij(niveau)?|batterie(stand|ladung)?|akku(stand)?)\s*$/i, '')} ${h.charge(e, d.t.low)}`);
+      low.unshift(...h.release(d.ha, true).map((x) => `Update ${x}`));
       const fit = [];
       for (const x of low) { if (fit.length && [...fit, x].join(', ').length > 32) break; fit.push(x); }
       const rest = low.length - fit.length;
@@ -415,7 +424,7 @@
     };
     const now = Date.now(), later = d.garage.filter((e) => h.open(e) && due(e) > now).map(due).sort((p, q) => p - q);
     return later.length ? h.steps([now, ...later].map((at) => [at, make(at)])) : make(now);
-  }, { w: home.placed([...home.danger, ...home.openings, ...home.batteries]), danger: home.danger, openings: home.openings, garage: home.garage, batteries: home.batteries, low: 20, t: { low: t.low, ok: t.ok, ok_sub: t.ok_sub, open_one: t.open_one, open_many: t.open_many, offline: t.offline, detectors: t.detectors, maintenance: t.maintenance, more_n: t.more_n } },
+  }, { w: home.placed([...home.danger, ...home.openings, ...home.batteries]), danger: home.danger, openings: home.openings, garage: home.garage, batteries: home.batteries, ha: home.ha, low: 20, t: { low: t.low, ok: t.ok, ok_sub: t.ok_sub, open_one: t.open_one, open_many: t.open_many, offline: t.offline, detectors: t.detectors, maintenance: t.maintenance, more_n: t.more_n } },
   { tap_action: pop(`${ID}-status`) });
 
   const heating = (home, t) => btn('th', (h, d) => {
@@ -726,7 +735,11 @@
   };
   const systemRows = (home, t) => [
     ...(home.backup ? [rowOf((h, d) => { const x = h.date(h.s(d.e)), late = !x || Date.now() - x > 3 * 864e5; return h.row('mdi:backup-restore', late ? h.C.orange : h.C.green, d.t.backup, x ? '' : d.t.no_backup, x ? h.ago(x) : '', false); }, { e: home.backup, t: { backup: t.backup, no_backup: t.no_backup } }, { action: 'navigate', navigation_path: '/config/backup' })] : []),
-    rowOf((h, d) => { const k = d.l.filter((e) => h.on(e)).length; return h.row('mdi:update', k ? h.C.orange : h.C.grey, d.t.updates, k ? `${k} ${k === 1 ? d.t.update_1 : d.t.updates_n}` : d.t.updates_none, '', true); }, { l: home.updates, t: { updates: t.updates, updates_none: t.updates_none, updates_n: t.updates_n, update_1: t.update_1 } }, { action: 'navigate', navigation_path: '/config/updates' }),
+    rowOf((h, d) => {
+      const all = d.l.filter((e) => h.on(e)), own = d.ha.filter((e) => h.on(e)), ha = h.release(own, own.length > 1), k = all.length, rest = k - ha.length;
+      const sub = ha.length ? ha.join(' · ') + (rest ? ` · +${rest} ${d.t.more_n}` : '') : k ? `${k} ${k === 1 ? d.t.update_1 : d.t.updates_n}` : d.t.updates_none;
+      return h.row('mdi:update', k ? h.C.orange : h.C.grey, d.t.updates, sub, '', true);
+    }, { l: home.updates, ha: home.ha, t: { more_n: t.more_n, updates: t.updates, updates_none: t.updates_none, updates_n: t.updates_n, update_1: t.update_1 } }, { action: 'navigate', navigation_path: '/config/updates' }),
   ];
   const statusPopup = (home, t, desktop, admin) => {
     const list = (k, ids, title) => (ids.length ? [caption(title), btn('thp', LIST, { k, w: home.placed(ids), list: ids, low: 20, b: t.low, x: t.detected, none: t.none, off: t.offline, o: t.open.toLowerCase(), c: t.closed })] : []);

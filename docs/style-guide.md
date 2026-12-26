@@ -213,7 +213,7 @@ Only what is on or running at this moment. When nothing is, the whole row disapp
 
 ![Status card](images/status.webp)
 
-Nothing wrong is one green line. Otherwise there is a line per point, the most serious one first: red for danger and failure, orange for attention. A sensor called "Smoke" does not tell you where to look, so the room is added when the name does not contain it. Something that is often open for a moment, such as a garage door, only counts after ten minutes. Maintenance, such as low batteries, stays in one grey line that names the first and ends with "+2 more".
+Nothing wrong is one green line. Otherwise there is a line per point, the most serious one first: red for danger and failure, orange for attention. A sensor called "Smoke" does not tell you where to look, so the room is added when the name does not contain it. Something that is often open for a moment, such as a garage door, only counts after ten minutes. Maintenance, such as low batteries, stays in one grey line that names the first and ends with "+2 more". An update of Home Assistant itself comes first in that line, for administrators only. Other updates, which come almost daily, are only counted in the **Updates** row, so the line stays quiet.
 
 ### System card
 

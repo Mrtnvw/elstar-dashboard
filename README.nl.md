@@ -107,7 +107,7 @@ Het dashboard wordt opnieuw opgebouwd elke keer dat je het opent, dus een nieuwe
 | **Energie** | Waar je stroom op dit moment vandaan komt en heen gaat, de totalen van vandaag, wat het meeste gebruikt en een grafiek van de laatste 24 uur |
 | **Klimaat** | Elke thermostaat, de temperatuur en luchtvochtigheid in de andere kamers en een grafiek |
 | **Agenda** | De komende twee weken uit al je agenda's, en je takenlijsten |
-| **Meer** | Alle lampen, status, automatiseringen, je eigen modi zoals Vakantie, en onderhoud |
+| **Meer** | Alle lampen, status, automatiseringen, je eigen modi zoals Vakantie, en onderhoud, met een directe weg naar de updates |
 
 Een scherm dat niets te tonen heeft, wordt weggelaten. Zonder agenda is er dus geen tab Agenda.
 
