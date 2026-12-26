@@ -811,7 +811,7 @@
     const step = (i, label, add) => ({ card: {
       type: 'custom:button-card', [`${ID}_key`]: { name: label }, icon: i, show_name: false, extra_styles: reach('-4px'), hold_action: { action: 'none' },
       tap_action: { action: 'perform-action', perform_action: e.startsWith('time.') ? 'time.set_value' : 'input_datetime.set_datetime', target: { entity_id: e }, data: { time: `[[[ const m = /(\\d\\d):(\\d\\d)/.exec((states['${e}'] || {}).state) || [0, 0, 0], x = (m[1] * 60 + +m[2] + ${add}) % 1440; return [Math.floor(x / 60), x % 60, 0].map((q) => String(q).padStart(2, '0')).join(':'); ]]]` } },
-      styles: { card: css({ width: '36px', height: '36px', 'border-radius': '50%', padding: '0', background: 'var(--secondary-background-color)', 'box-shadow': 'none', border: 'none' }), icon: css({ width: '18px', color: 'var(--primary-text-color)' }) },
+      styles: { card: css({ width: '36px', height: '36px', 'border-radius': '50%', padding: '0', background: 'var(--th-switch-off)', 'box-shadow': 'none', border: 'none' }), icon: css({ width: '18px', color: 'var(--primary-text-color)' }) },
     } });
     return {
       entity: e, tap_action: { action: 'more-info' },

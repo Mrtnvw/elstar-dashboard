@@ -245,7 +245,7 @@ One tap sets the light of a room. The scene you started last is lit for as long 
 
 ![Choices and a time](images/choice.webp)
 
-For a setting with two to four short options, all in view. The strip is 38 px high in the grey of a switch that is off, the chosen option is a lighter pill of 32 px with weight 600. More options, or long ones, become a list. A time gets a round button of 36 px for a quarter of an hour earlier and later, and a tap on the row opens the whole clock.
+For a setting with two to four short options, all in view. The strip is 38 px high in the grey of a switch that is off, the chosen option is a lighter pill of 32 px with weight 600. More options, or long ones, become a list. A time gets a round button of 36 px, in the same grey as the strip, for a quarter of an hour earlier and later, and a tap on the row opens the whole clock.
 
 ### Car
 
