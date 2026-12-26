@@ -207,7 +207,7 @@ Who is home, without times. A photo or an initial, with a green dot for home and
 
 ![Chips](images/chips.webp)
 
-Only what is on or running at this moment. When nothing is, the whole row disappears.
+Only what is on, running or about to start by itself. Something that waits shows when it starts: "Dishwasher · start 03:30". Add the day when that is more than twelve hours away, and drop the time once it runs. When there is nothing to show, the whole row disappears.
 
 ### Status card
 
