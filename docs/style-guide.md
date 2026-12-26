@@ -4,7 +4,7 @@ How Elstar looks, moves and speaks, on phones and on large screens. Use it to ad
 
 Every picture on this page is taken from the dashboard itself, with made-up data: light on the left, dark on the right.
 
-**On this page:** [Principles](#principles) · [Layout](#layout) · [Material](#material) · [Colour](#colour) · [Type](#type) · [Space, size and corners](#space-size-and-corners) · [Motion](#motion) · [Components](#components) · [Touch and confirmation](#touch-and-confirmation) · [Words](#words) · [Icons](#icons) · [Build your own card](#build-your-own-card)
+**On this page:** [Principles](#principles) · [Layout](#layout) · [Material](#material) · [Colour](#colour) · [Type](#type) · [Space, size and corners](#space-size-and-corners) · [Motion](#motion) · [Components](#components) · [Touch and confirmation](#touch-and-confirmation) · [Keyboard and screen reader](#keyboard-and-screen-reader) · [Words](#words) · [Icons](#icons) · [Build your own card](#build-your-own-card)
 
 ## Principles
 
@@ -289,6 +289,15 @@ Everything about one room or system. It starts with its own title and key figure
 - **"Lights on" and "All lights off" are about the house itself.** Lights in an outdoor area, such as the garden, don't count. They stay in their own room and in the list of all lights.
 - **At least 44 px to hit.** A smaller button has invisible room around it.
 - With a screen reader or voice control, holding is replaced by a normal question.
+
+## Keyboard and screen reader
+
+- **Everything you can tap, you can reach with Tab** and press with Enter or space. This goes for every card that has a `tap_action`, also your own.
+- **The ring only shows after a key press**: 3 px in blue, inside the shape of the button. A mouse or a finger never brings it up.
+- **Every button has a name and a role.** The name is the text on the card. A button with only an icon needs a name of its own: `elstar_key: { name: Close }` in the card. A switch says whether it is on, a tab whether it is the current one.
+- **A pop-up takes the focus** and Tab stays inside it. After closing, with the button or with Escape, the focus is back on the card that opened it.
+- **Colour or an icon alone is not enough.** A badge says in words what it means, such as "Open".
+- With the keyboard, holding is replaced by a normal question.
 
 ## Words
 

@@ -129,6 +129,7 @@ Tik op een kamer om hem te openen. Je ziet de scènes, het klimaat, de ramen, la
 - Om een deur van het slot te halen of Home Assistant te herstarten houd je de knop 1,2 seconde vast. Laat je eerder los, dan gebeurt er niets. De deur weer op slot doen is één tik. Na een herstart toont een balk de voortgang tot Home Assistant terug is.
 - Na "Alle lampen uit" zie je een vinkje als alle lampen uit zijn, en niet eerder.
 - Kleine knoppen hebben een groter aanraakvlak dan je ziet.
+- Elke knop werkt ook met het toetsenbord: Tab om te verplaatsen, Enter of spatie om te drukken, Escape om een pop-up te sluiten. Een schermlezer leest de naam voor en wat de knop doet.
 - Elk scherm heeft eigen achtergrondkleuren. Op een groot scherm volgt de weerkaart de zon, en als het regent zie je regen.
 
 Heb je je apparaat ingesteld op minder beweging, minder doorzichtigheid of meer contrast, dan volgt Elstar dat. Je kunt de animaties ook uitzetten in de instellingen.

@@ -21,7 +21,7 @@
     en: {
       hello: ['Good night', 'Good morning', 'Good afternoon', 'Good evening'], part: ['night', 'morning', 'afternoon', 'evening'], feels: 'feels like', light_1: 'light', light_n: 'lights',
       sky: { 'clear-night': 'Clear', cloudy: 'Cloudy', fog: 'Foggy', hail: 'Icy', lightning: 'Stormy', 'lightning-rainy': 'Stormy', partlycloudy: 'Partly cloudy', pouring: 'Wet', rainy: 'Rainy', snowy: 'Snowy', 'snowy-rainy': 'Wet', sunny: 'Sunny', windy: 'Windy', 'windy-variant': 'Windy' },
-      home: 'Home', lights: 'Lights', climate: 'Climate', energy: 'Energy', more: 'More', overview: 'Overview',
+      close: 'Close', home: 'Home', lights: 'Lights', climate: 'Climate', energy: 'Energy', more: 'More', overview: 'Overview',
       outside: 'outside', at_home: 'Home', away: 'Away', inside: 'Inside', lights_on: 'Lights on', open: 'Open',
       power: 'Power', returning: 'Returning', unknown: 'Unknown', rooms: 'Rooms', light_on: 'light on', light_off: 'light off',
       ok: 'All good', ok_sub: 'Nothing needs your attention', offline: 'offline', detectors: 'detectors', detected: 'detected', maintenance: 'Maintenance',
@@ -51,7 +51,7 @@
     nl: {
       hello: ['Goedenacht', 'Goedemorgen', 'Goedemiddag', 'Goedenavond'], part: ['nacht', 'ochtend', 'middag', 'avond'], feels: 'voelt als', light_1: 'lamp', light_n: 'lampen',
       sky: { 'clear-night': 'Heldere', cloudy: 'Bewolkte', fog: 'Mistige', hail: 'Koude', lightning: 'Onstuimige', 'lightning-rainy': 'Onstuimige', partlycloudy: 'Half bewolkte', pouring: 'Natte', rainy: 'Regenachtige', snowy: 'Witte', 'snowy-rainy': 'Natte', sunny: 'Zonnige', windy: 'Winderige', 'windy-variant': 'Winderige' },
-      home: 'Thuis', lights: 'Licht', climate: 'Klimaat', energy: 'Energie', more: 'Meer', overview: 'Overzicht',
+      close: 'Sluiten', home: 'Thuis', lights: 'Licht', climate: 'Klimaat', energy: 'Energie', more: 'Meer', overview: 'Overzicht',
       outside: 'buiten', at_home: 'Thuis', away: 'Weg', inside: 'Binnen', lights_on: 'Lampen aan', open: 'Open',
       power: 'Stroom', returning: 'Terug', unknown: 'Onbekend', rooms: 'Ruimtes', light_on: 'licht aan', light_off: 'licht uit',
       ok: 'Alles in orde', ok_sub: 'Niets vraagt je aandacht', offline: 'offline', detectors: 'melders', detected: 'gemeld', maintenance: 'Onderhoud',
@@ -81,7 +81,7 @@
     de: {
       hello: ['Gute Nacht', 'Guten Morgen', 'Guten Tag', 'Guten Abend'], part: ['in der Nacht', 'am Morgen', 'am Nachmittag', 'am Abend'], feels: 'gefühlt', light_1: 'Lampe', light_n: 'Lampen',
       sky: { 'clear-night': 'Klar', cloudy: 'Bewölkt', fog: 'Neblig', hail: 'Hagel', lightning: 'Gewitter', 'lightning-rainy': 'Gewitter', partlycloudy: 'Teils bewölkt', pouring: 'Starkregen', rainy: 'Regnerisch', snowy: 'Schnee', 'snowy-rainy': 'Schneeregen', sunny: 'Sonnig', windy: 'Windig', 'windy-variant': 'Windig' },
-      home: 'Zuhause', lights: 'Licht', climate: 'Klima', energy: 'Energie', more: 'Mehr', overview: 'Übersicht',
+      close: 'Schließen', home: 'Zuhause', lights: 'Licht', climate: 'Klima', energy: 'Energie', more: 'Mehr', overview: 'Übersicht',
       outside: 'draußen', at_home: 'Zuhause', away: 'Unterwegs', inside: 'Innen', lights_on: 'Lampen an', open: 'Offen',
       power: 'Strom', returning: 'Einspeisung', unknown: 'Unbekannt', rooms: 'Räume', light_on: 'Licht an', light_off: 'Licht aus',
       ok: 'Alles in Ordnung', ok_sub: 'Nichts braucht deine Aufmerksamkeit', offline: 'offline', detectors: 'Melder', detected: 'erkannt', maintenance: 'Wartung',
@@ -593,7 +593,7 @@
       custom_fields: {
         btn: {
           card: {
-            type: 'custom:button-card', icon: x.icon, show_name: false,
+            type: 'custom:button-card', [`${ID}_key`]: x.lights.length ? { name: `${x.name}: ${t.lights}`, lights: x.lights } : { skip: true }, icon: x.icon, show_name: false,
             tap_action: x.lights.length ? { action: 'perform-action', perform_action: lit('light.turn_off', 'light.turn_on'), target: { entity_id: x.lights } } : pop(x.hash),
             hold_action: { action: 'none' },
             styles: {
@@ -604,10 +604,10 @@
         },
         bdg: js((h, d) => {
           const b = [];
-          if (d.open.some((e) => h.on(e))) b.push(['mdi:door-open', h.C.orange]);
-          if (d.climate.some((e) => h.s(e) !== 'off' && ['heating', 'preheating'].includes(h.a(e, 'hvac_action')))) b.push(['mdi:fire', h.C.orange]);
-          return `<div style="display:flex;gap:4px">${b.map(([i, c]) => `<span style="display:inline-flex;align-items:center;height:20px;border-radius:10px;padding:0 7px;color:${c};background:color-mix(in srgb, ${c} 18%, transparent)"><ha-icon icon="${i}" style="--mdc-icon-size:13px;display:flex"></ha-icon></span>`).join('')}</div>`;
-        }, { open: x.openings, climate: x.climate }),
+          if (d.open.some((e) => h.on(e))) b.push(['mdi:door-open', h.C.orange, d.say[0]]);
+          if (d.climate.some((e) => h.s(e) !== 'off' && ['heating', 'preheating'].includes(h.a(e, 'hvac_action')))) b.push(['mdi:fire', h.C.orange, d.say[1]]);
+          return `<div style="display:flex;gap:4px">${b.map(([i, c, x]) => `<span data-say="${h.esc(x)}" style="display:inline-flex;align-items:center;height:20px;border-radius:10px;padding:0 7px;color:${c};background:color-mix(in srgb, ${c} 18%, transparent)"><ha-icon icon="${i}" style="--mdc-icon-size:13px;display:flex"></ha-icon></span>`).join('')}</div>`;
+        }, { open: x.openings, climate: x.climate, say: [t.open, t.heats] }),
         txt: js(ROOM_SUB, roomData(x, t, true)),
       },
     };
@@ -625,7 +625,7 @@
   };
 
   // ---------------------------------------------------------------- pop-ups
-  const popup = (hash, title, sub, cards, desktop) => ({
+  const popup = (hash, title, sub, cards, desktop, close) => ({
     type: 'custom:bubble-card', card_type: 'pop-up', hash: `#${hash}`, name: title, show_header: false,
     width_desktop: desktop ? '620px' : '540px', bg_opacity: desktop ? '55' : '74', bg_blur: desktop ? '18' : '22',
     // Native tiles inside the pop-up take their colour and corners from these variables; no card-mod needed.
@@ -643,7 +643,7 @@
         }, { title, ...sub.data }),
         x: {
           card: {
-            type: 'custom:button-card', icon: 'mdi:close', show_name: false, extra_styles: reach('-6px'), hold_action: { action: 'none' },
+            type: 'custom:button-card', [`${ID}_key`]: { name: close }, icon: 'mdi:close', show_name: false, extra_styles: reach('-6px'), hold_action: { action: 'none' },
             tap_action: { action: 'navigate', navigation_path: '[[[ return location.pathname; ]]]' },
             styles: { card: css({ width: '32px', height: '32px', 'border-radius': '50%', padding: '0', background: 'var(--secondary-background-color)', 'box-shadow': 'none', border: 'none' }), icon: css({ width: '16px', color: 'var(--secondary-text-color)' }) },
           },
@@ -710,7 +710,7 @@
       if (rows.length) cards.push(group(rows, 'thp'));
     }
     if (x.automations.length) cards.push(cap('automations'), group(x.automations.map((id) => switchRow(id, short(id), 'mdi:robot-outline', 'indigo')), 'thp'));
-    return popup(x.hash, x.name, { data: { temp: x.temp, hum: x.hum } }, cards, desktop);
+    return popup(x.hash, x.name, { data: { temp: x.temp, hum: x.hum } }, cards, desktop, t.close);
   };
 
   const lightsPopup = (c) => {
@@ -719,7 +719,7 @@
     for (const x of home.areas.filter((q) => q.lights.length)) {
       cards.push(caption(x.name), ...pair(x.lights.map((id) => ({ type: 'tile', entity: id, name: h1(trim(st(id).friendly_name || id, x.name)), color: 'amber', tap_action: { action: 'toggle' }, icon_tap_action: { action: 'toggle' } }))));
     }
-    return popup(`${ID}-lights`, t.lights, { data: { lights: home.lights, one: t.lamp_on, many: t.lamps_on } }, cards, c.desktop);
+    return popup(`${ID}-lights`, t.lights, { data: { lights: home.lights, one: t.lamp_on, many: t.lamps_on } }, cards, c.desktop, t.close);
   };
 
   const LIST = (h, d, states) => {
@@ -743,7 +743,7 @@
   ];
   const statusPopup = (home, t, desktop, admin) => {
     const list = (k, ids, title) => (ids.length ? [caption(title), btn('thp', LIST, { k, w: home.placed(ids), list: ids, low: 20, b: t.low, x: t.detected, none: t.none, off: t.offline, o: t.open.toLowerCase(), c: t.closed })] : []);
-    return popup(`${ID}-status`, t.status, { data: {} }, [...list('danger', home.danger, t.safety), ...list('open', home.openings, t.openings), ...list('battery', home.batteries, t.batteries), ...(admin ? [caption('Home Assistant'), group(systemRows(home, t), 'thp')] : [])], desktop);
+    return popup(`${ID}-status`, t.status, { data: {} }, [...list('danger', home.danger, t.safety), ...list('open', home.openings, t.openings), ...list('battery', home.batteries, t.batteries), ...(admin ? [caption('Home Assistant'), group(systemRows(home, t), 'thp')] : [])], desktop, t.close);
   };
 
   // ---------------------------------------------------------------- navigation
@@ -767,7 +767,7 @@
     custom_fields: Object.fromEntries(keys.map((k, i) => {
       const c = k === current ? v('blue') : v('tab-off');
       return [`t${i}`, { card: {
-        type: 'custom:button-card', name: t[k], icon: VIEW_ICON[k][0], show_state: false, layout: 'vertical', tap_action: go(k), hold_action: { action: 'none' }, extra_styles: NO_RIPPLE,
+        type: 'custom:button-card', [`${ID}_key`]: { now: k === current }, name: t[k], icon: VIEW_ICON[k][0], show_state: false, layout: 'vertical', tap_action: go(k), hold_action: { action: 'none' }, extra_styles: NO_RIPPLE,
         styles: {
           card: css({ 'box-shadow': 'none', border: 'none', ...pill(k === current ? mix('var(--primary-text-color)', 9) : 'none'), 'border-radius': '999px', padding: '5px 0' }),
           icon: css({ width: '26px', color: c }), name: css({ 'font-size': '11px', 'font-weight': '600', color: `color-mix(in srgb, ${c} 60%, var(--primary-text-color))`, 'margin-top': '2px' }),
@@ -790,7 +790,7 @@
       return isNaN(T) ? '' : vl(`${warm ? '<ha-icon icon="mdi:fire" style="--mdc-icon-size:13px;vertical-align:-1px"></ha-icon> ' : ''}${h.deg(T)}`, warm ? h.C.orange : '');
     };
     const line = (icon, color, label, active, tap, value) => ({ card: {
-      type: 'custom:button-card', template: 'th_cell', tap_action: tap, extra_styles: `${CSS}${NO_RIPPLE}`,
+      type: 'custom:button-card', template: 'th_cell', [`${ID}_key`]: { now: active }, tap_action: tap, extra_styles: `${CSS}${NO_RIPPLE}`,
       styles: { card: css({ padding: '7px 10px', 'border-radius': '10px', ...pill(active ? mix(v('blue'), 16) : 'none') }) },
       custom_fields: { c: `[[[ return (${((h, d, value) => `<div class="row" style="gap:11px;min-height:22px"><ha-icon icon="${d.icon}" style="--mdc-icon-size:20px;color:${d.color};display:flex;flex:0 0 22px"></ha-icon><div class="nm" style="flex:1;font-weight:${d.active ? 600 : 500}">${h.esc(d.label)}</div>${value(h, d.value)}</div>`).toString()})(variables.h, ${JSON.stringify({ icon, color, label, active, value })}, ${VALUE.toString()}); ]]]` },
     } });
@@ -1366,13 +1366,13 @@
     for (const t of ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'mouseup', 'click', 'contextmenu']) {
       addEventListener(t, (e) => {
         if (t.startsWith('pointer')) pressed = Date.now();
-        if (t === 'pointerdown') spent = false;
+        if (t === 'pointerdown' || viaKey) spent = false;
         // The rest of a press that did its work must not count as a tap as well.
         if (spent) { e.stopImmediatePropagation(); if (e.cancelable) e.preventDefault(); return; }
         const el = target(e);
         if (!el) return;
         // A click without a press comes from a screen reader or voice control. Holding is no option there, so ask.
-        if (t === 'click' && Date.now() - pressed > 3000 && !job) ask(el);
+        if (t === 'click' && (viaKey || Date.now() - pressed > 3000) && !job) ask(el);
         e.stopImmediatePropagation();
         if (e.cancelable && t !== 'touchstart' && t !== 'pointerdown') e.preventDefault();
         if (t === 'pointerdown' && !e.button) start(el, e);
@@ -1397,6 +1397,7 @@
         row.querySelector('.sb').textContent = on ? a.on : a.off;
         row.querySelector('.ic').style.background = mix(col, 18);
         row.querySelector('.ic ha-icon').style.color = col;
+        mark(el);
       }
       // Kiosk Mode looks at its settings again when the location changes.
       dispatchEvent(new CustomEvent('location-changed', { detail: { replace: true } }));
@@ -1430,6 +1431,137 @@
     };
     follow();
   }
+  // ---------------------------------------------------------------- keyboard and screen reader
+  // Button Card answers to Enter and the space bar, but Tab skips it and a screen reader hears no button. This gives our own
+  // buttons a tab stop, a role and a name. Nothing changes for mouse and touch: the ring only shows after a key.
+  let viaKey = false; // true while a key presses a button
+  let mark = () => {}; // describes a card again after we changed it ourselves
+  function startKeys() {
+    const guard = (fn) => (...a) => { try { return fn(...a); } catch (e) { console.warn(ID, e); return undefined; } };
+    const sheet = new CSSStyleSheet();
+    // A room tile holds a second button, so there its text is the button, and the ring goes around the whole tile.
+    sheet.replaceSync(`[data-key]{scroll-margin:72px 0 110px}[data-key]:focus{outline:none}
+[data-key]:focus-visible,ha-card:has(#txt[data-key]:focus-visible){outline:3px solid ${v('blue')};outline-offset:-3px}
+[data-key=out]:focus-visible{outline-offset:2px}[data-key=row]:focus-visible{border-radius:20px!important}#txt[data-key]:focus-visible{outline:none}`);
+    const outer = (el) => { const h = el.getRootNode().host; return h?.localName === 'button-card' ? h : null; };
+    const ours = (el) => { for (let c = el; c; c = outer(c)) if (c._config?.[ID] === true) return true; return false; };
+    const button = (el) => el.shadowRoot?.querySelector('[data-key]');
+    const text = (el) => (el?.textContent || '').replace(/\s+/g, ' ').trim();
+    const deep = () => { let e = document.activeElement; while (e?.shadowRoot?.activeElement) e = e.shadowRoot.activeElement; return e; };
+    const lost = () => { const e = deep(); return !e || e === document.body || !e.isConnected; };
+    // The outer card builds its inner cards again when it refreshes. Remember the place, not the card.
+    const place = (el) => {
+      const ids = []; let top = el;
+      for (let up = outer(top); up; up = outer(top)) { ids.unshift(top.parentElement?.id); top = up; }
+      return () => { let c = top; for (const id of ids) c = c?.shadowRoot?.getElementById(id)?.querySelector('button-card'); return c?.isConnected ? c : null; };
+    };
+    const set = (el, name, value) => { if (value == null || value === '') el.removeAttribute(name); else if (el.getAttribute(name) !== String(value)) el.setAttribute(name, value); };
+
+    let at = null; // where the focus is: { find, el }
+    // On the button itself: a focus that moves between two cards of one view never gets as far as the window.
+    const onFocus = guard((e) => {
+      const x = e.currentTarget, el = x.getRootNode().host;
+      at = { el, find: place(el) };
+      if (x.id !== 'txt') x.dataset.key = x.offsetHeight <= 44 ? 'out' : getComputedStyle(x).borderRadius === '0px' ? 'row' : 'in'; // room for a ring around a small button
+    });
+    function dress(el) {
+      const box = el.shadowRoot?.querySelector('ha-card'), c = el._config;
+      if (!box || !c || !ours(el)) return;
+      const own = c[`${ID}_key`] || {}, a = c.tap_action || {};
+      const old = button(el);
+      if (own.skip || !a.action || a.action === 'none') { if (old) for (const k of ['data-key', 'tabindex', 'role', 'aria-label', 'aria-checked', 'aria-current', 'aria-haspopup']) old.removeAttribute(k); return; }
+      const two = Object.values(c.custom_fields || {}).some((f) => (f?.card?.tap_action?.action || 'none') !== 'none');
+      const x = two ? el.shadowRoot.getElementById('txt') : box, sw = el.shadowRoot.querySelector('.sw');
+      if (!x) return;
+      if (!el.shadowRoot.adoptedStyleSheets.includes(sheet)) el.shadowRoot.adoptedStyleSheets = [...el.shadowRoot.adoptedStyleSheets, sheet];
+      const states = el._hass?.states || {}, hash = a.action === 'navigate' && String(a.navigation_path).startsWith('#');
+      const on = sw ? sw.classList.contains('on') : own.lights ? own.lights.some((e) => states[e]?.state === 'on') : null;
+      if (!x.dataset.key) x.dataset.key = 'in';
+      x.addEventListener('focus', onFocus);
+      set(x, 'tabindex', 0);
+      set(x, 'role', on !== null ? 'switch' : ['navigate', 'url'].includes(a.action) && !hash && !own.name ? 'link' : 'button');
+      set(x, 'aria-checked', on);
+      set(x, 'aria-current', own.now ? 'page' : null);
+      set(x, 'aria-haspopup', hash ? 'dialog' : null);
+      const signs = [...el.shadowRoot.querySelectorAll('[data-say]')].map((s) => s.dataset.say); // icons on a tile that mean something
+      set(x, 'aria-label', own.name || (signs.length ? [text(x.querySelector('.nm')), text(x.querySelector('.sb')), ...signs].filter(Boolean).join(', ') : null));
+      if (at && at.el !== el && !at.el.isConnected && lost() && at.find() === el) { at.el = el; x.focus({ preventScroll: true }); }
+    }
+    mark = guard(dress);
+
+    // Pop-ups: the focus goes in when a key or screen reader opened it, stays in, and returns to the button afterwards.
+    const sheetOf = (hash, root = document.body) => {
+      for (const el of root.children) {
+        if (el.localName === 'bubble-card') { if (el.config?.hash === hash) return el; continue; }
+        const hit = (el.shadowRoot && sheetOf(hash, el.shadowRoot)) || sheetOf(hash, el);
+        if (hit) return hit;
+      }
+      return null;
+    };
+    let pop = null; // { hash, path, box, back }
+    const every = (ms, check) => { const end = Date.now() + ms, tick = guard(() => { if (!check() && Date.now() < end) setTimeout(tick, 60); }); tick(); };
+    function enter(hash, back) {
+      const me = (pop = { hash, path: location.pathname, back });
+      every(3000, () => {
+        if (pop !== me) return true;
+        const el = sheetOf(hash), box = el?.shadowRoot?.querySelector('.bubble-pop-up');
+        if (location.hash !== hash || !box?.classList.contains('is-popup-opened')) return false;
+        set(box, 'role', 'dialog'); set(box, 'aria-label', el.config.name); set(box, 'tabindex', -1);
+        box.style.outline = 'none';
+        me.box = box; box.focus({ preventScroll: true });
+        return true;
+      });
+    }
+    function leave() {
+      if (!pop?.box || location.hash === pop.hash) return;
+      const { back, path } = pop;
+      pop = null;
+      if (location.hash || location.pathname !== path) return;
+      every(1500, () => {
+        if (!lost() && !deep().closest?.('.bubble-pop-up') && !inPop(deep())) return true; // the focus is somewhere else already
+        const el = back(), x = el && button(el);
+        if (!x) return false;
+        x.focus({ preventScroll: true });
+        return deep() === x;
+      });
+    }
+    const inPop = (el) => { for (let n = el; n; n = n.parentNode || n.host) if (n.classList?.contains('bubble-pop-up')) return true; return false; };
+    for (const t of ['location-changed', 'popstate', 'hashchange']) addEventListener(t, () => setTimeout(guard(leave)));
+
+    addEventListener('keydown', guard((e) => {
+      const x = e.composedPath()[0];
+      if (!['Enter', ' '].includes(e.key) || !x?.dataset?.key || e.ctrlKey || e.metaKey || e.altKey) return;
+      e.preventDefault(); e.stopImmediatePropagation(); // otherwise the tile around the button answers as well
+      if (e.repeat) return;
+      viaKey = true;
+      // The press before the click makes Button Card forget an earlier long press.
+      try { x.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, composed: true, cancelable: true })); x.click(); } finally { viaKey = false; }
+    }), true);
+    // A click without a pointer: a key, a screen reader or voice control.
+    addEventListener('click', guard((e) => {
+      if (e.detail || e.pointerType) return;
+      const el = e.composedPath().find((n) => n.localName === 'button-card' && n._config);
+      const a = el && button(el) && el._config.tap_action;
+      if (a?.action === 'navigate' && String(a.navigation_path).startsWith('#')) enter(a.navigation_path, place(el));
+    }), true);
+    // Brings the focus back when it lands behind the open pop-up. Dialogs of Home Assistant are outside its main part, so they are left alone.
+    const keep = guard(() => {
+      if (!pop?.box || location.hash !== pop.hash) return;
+      for (let n = deep(); n && n !== pop.box; n = n.parentNode || n.host) if (n.localName === 'home-assistant-main') { pop.box.focus({ preventScroll: true }); return; }
+    });
+    addEventListener('keydown', (e) => { if (e.key === 'Tab') setTimeout(keep); }, true);
+    addEventListener('keyup', (e) => { if (e.key === 'Tab') keep(); }, true);
+    addEventListener('focusin', (e) => { if (!e.composedPath()[0].dataset?.key) at = null; keep(); }, true);
+    addEventListener('pointerdown', () => { at = null; }, true);
+
+    customElements.whenDefined('button-card').then(guard(() => {
+      const P = customElements.get('button-card').prototype, old = P.updated;
+      P.updated = function (...a) { old?.apply(this, a); mark(this); };
+      const scan = (root) => { for (const el of root.children) { if (el.localName === 'button-card' && el._config) mark(el); if (el.shadowRoot) scan(el.shadowRoot); scan(el); } };
+      scan(document.body); // cards that stood here before this file was loaded
+    }));
+  }
+
   // Opens the settings of this dashboard, also when kiosk mode hides the menu.
   function editSettings() {
     const root = dashboardRoot();
@@ -1687,7 +1819,7 @@ border:.5px solid var(--${ID}-line,rgba(255,255,255,.26));box-shadow:var(--${ID}
     }
   }
   const define = (tag, cls) => { if (!customElements.get(tag)) customElements.define(tag, cls); };
-  if (!customElements.get(`${ID}-strategy-editor`)) { startHold(); startMotion(); startActions(); startSidebar(); }
+  if (!customElements.get(`${ID}-strategy-editor`)) { startHold(); startMotion(); startActions(); startSidebar(); startKeys(); }
   define(`${ID}-glass`, Glass);
   define(`${ID}-agenda`, Agenda);
   define(`${ID}-time`, Time);

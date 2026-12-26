@@ -135,6 +135,7 @@ Tap a room to open it. You see its scenes, climate, windows, lights, blinds, med
 - To unlock a door or restart Home Assistant you hold the button for 1.2 seconds. If you let go earlier, nothing happens. Locking the door again is one tap. After a restart a bar shows the progress until Home Assistant is back.
 - After "All lights off" you see a tick when all lights are off, and not before.
 - Small buttons have a larger touch area than you see.
+- Every button also works with the keyboard: Tab to move, Enter or space to press, Escape to close a pop-up. Screen readers read out its name and what it does.
 - Every view has its own background colours. On a large screen the weather card follows the sun, and shows rain when it rains.
 
 Elstar follows your device if you have asked it for reduced motion, less transparency or more contrast. You can also switch the animations off in the settings.

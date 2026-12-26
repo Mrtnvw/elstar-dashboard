@@ -15,6 +15,7 @@
 - An event that ends at midnight no longer shows a day too many, and a temperature just below zero no longer reads "-0.0°".
 - An update of Home Assistant itself is now named in the maintenance line on the home view, and the Updates row shows which version is waiting. That row takes you straight to the updates.
 - Section titles are no longer in capitals.
+- Every button works with the keyboard (Tab, Enter or space) and has a name and a role for screen readers. A pop-up keeps the focus until you close it, also with Escape. With the keyboard, unlocking a door asks a question instead of holding. Nothing changes with a mouse or a finger.
 
 ## 0.1.0
 
