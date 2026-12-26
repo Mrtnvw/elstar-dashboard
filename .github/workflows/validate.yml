@@ -22,4 +22,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          # On a pull request: the contributor's own commit, not GitHub's temporary merge commit with its own addresses.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - run: python3 tools/privacy-check.py
