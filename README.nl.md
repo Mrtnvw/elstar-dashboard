@@ -90,7 +90,7 @@ Een sensor die offline is, staat er als offline en niet als "dicht" of "veilig".
 
 De kleuren hebben een vaste betekenis: oranje is warmte of aandacht, amber is licht, blauw is kou of stroom, groen is goed en rood is gevaar. Gewone instellingen zijn grijs.
 
-De telefoonversie is één kolom die je met je duim bedient. De grote versie heeft een zijbalk met de klok, het weer en wie er thuis is, en daarnaast maximaal drie kolommen. Beide bestaan uit dezelfde onderdelen. Je voegt één dashboard toe, en dat toont de versie die bij het scherm past.
+De telefoonversie is één kolom die je met je duim bedient. Draai je de telefoon op zijn kant, dan zie je op de meeste iPhones twee kolommen boven een lagere tabbalk. Een opengeklapte iPhone Duo en een tablet die je rechtop houdt hebben ook twee kolommen. De grote versie heeft een zijbalk met de klok, het weer en wie er thuis is, en daarnaast maximaal drie kolommen. Beide bestaan uit dezelfde onderdelen. Je voegt één dashboard toe, en dat toont de versie die bij het scherm past.
 
 Het dashboard wordt opnieuw opgebouwd elke keer dat je het opent, dus een nieuwe lamp verschijnt vanzelf. Je instellingen staan in je eigen Home Assistant en een update overschrijft ze niet.
 
@@ -268,7 +268,9 @@ Kies niet voor **Controle overnemen** als je updates wilt blijven krijgen: daarm
 
 ## Vragen
 
-**Werkt het op een tablet?** Ja. **Elstar** toont de telefoonversie als je hem rechtop houdt, en de grote versie als daar ruimte voor is.
+**Werkt het op een tablet?** Ja. **Elstar** toont de telefoonversie als je hem rechtop houdt, met twee kolommen, en de grote versie als daar ruimte voor is.
+
+**Werkt het op een iPhone Duo?** Ja. Dichtgeklapt zie je één kolom, opengeklapt twee, en de vouw loopt ertussendoor. De tabbalk en de pop-ups blijven vrij van de strook waar iOS de klok en de camera zet. Dit is gebouwd met de maten die Apple publiceert en getest op een nagebootst scherm, niet op het toestel zelf. Ziet er bij jou iets verkeerd uit, open dan een issue.
 
 **Kunnen mijn telefoon en mijn computer met een ander dashboard openen?** Niet met één account: Home Assistant gebruikt op al je apparaten dezelfde startpagina. **Elstar** lost dat op door zich aan het scherm aan te passen.
 

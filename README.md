@@ -96,7 +96,7 @@ A sensor that is offline is shown as offline, not as "closed" or "safe". If a ca
 
 The colours have a fixed meaning: orange is heat or attention, amber is light, blue is cold or power, green is fine and red is danger. Ordinary settings are grey.
 
-The phone version is one column that you can use with one thumb. The large version has a sidebar with the clock, the weather and who is home, and up to three columns next to it. Both are made of the same parts. You add one dashboard, and it shows the version that fits the screen.
+The phone version is one column that you can use with one thumb. Turn the phone on its side and most iPhones show two columns above a lower tab bar. An open iPhone Duo and a tablet held upright have two columns as well. The large version has a sidebar with the clock, the weather and who is home, and up to three columns next to it. Both are made of the same parts. You add one dashboard, and it shows the version that fits the screen.
 
 The dashboard is built again every time you open it, so a new lamp appears by itself. Your settings are kept in your own Home Assistant, and an update doesn't overwrite them.
 
@@ -274,7 +274,9 @@ Don't use **Take control** if you want to keep getting updates: that turns the d
 
 ## Questions
 
-**Does it work on a tablet?** Yes. **Elstar** shows the phone version when you hold it upright, and the large version when there is room for it.
+**Does it work on a tablet?** Yes. **Elstar** shows the phone version when you hold it upright, with two columns, and the large version when there is room for it.
+
+**Does it work on an iPhone Duo?** Yes. Closed you get one column, open you get two, and the fold runs between them. The tab bar and the pop-ups stay clear of the strip where iOS puts the clock and the camera. This was built with the sizes Apple publishes and tested in a simulated screen, not on the phone itself. If something looks wrong on yours, please open an issue.
 
 **Can my phone and my computer open with a different dashboard?** Not with one account: Home Assistant uses the same start page on all your devices. **Elstar** solves that by adapting to the screen.
 

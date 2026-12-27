@@ -125,6 +125,13 @@
   const pane = (c, p) => `color-mix(in srgb, ${c} var(--${ID}-pane, ${p}), transparent)`;
   const SOLID = '@media (prefers-reduced-transparency:reduce),(prefers-contrast:more)';
   const FORCED = '@media (forced-colors:active)'; // Windows contrast themes drop every background colour
+  // What a phone keeps for itself at the sides: the camera when it lies down, and on an iPhone Duo a strip of 84 px with the
+  // clock on one side only. <elstar-foot> sets --elstar-left and --elstar-right when the columns stand differently.
+  const LEFT = `var(--${ID}-left, var(--safe-area-inset-left, env(safe-area-inset-left, 0px)))`, RIGHT = `var(--${ID}-right, var(--safe-area-inset-right, env(safe-area-inset-right, 0px)))`;
+  // A phone on its side has little height. As in Apple's own apps, the tab bar is lower there, with the name next to the icon.
+  const LOW = '@media (max-height:499px) and (min-width:560px)';
+  const BOOK = '@media (horizontal-viewport-segments:2)'; // half folded, with the fold upright: nothing to tap on the fold
+  const HALF = { left: 'env(viewport-segment-left 1 0, 50vw)', width: 'env(viewport-segment-width 1 0, 50vw)' };
   const css = (o) => Object.entries(o).map(([k, x]) => ({ [k]: x }));
 
   // ---------------------------------------------------------------- button-card templates
@@ -706,7 +713,11 @@ ${FORCED}{.sw{box-sizing:border-box;border:1px solid ButtonText}.sw div{top:1px;
     styles: `.bubble-pop-up, .bubble-pop-up-background { border-radius: 38px 38px 0 0 !important; }
 .bubble-pop-up-container { padding-bottom: ${desktop ? 28 : 130}px !important; --${ID}-glass: 100%; --${ID}-line: transparent; --${ID}-shadow: none; --ha-card-background: ${pane(CELL, '78%')}; --ha-card-border-radius: 20px; --ha-card-border-width: 0px; --ha-card-box-shadow: none; --ha-card-features-border-radius: 10px; ${TILE} }
 ${SOLID}{.bubble-pop-up-container{--${ID}-pane:100%;--secondary-text-color:${SOFT}}.bubble-pop-up-background{background-color:var(--primary-background-color)!important}.bubble-pop-up,.bubble-pop-up-background{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
-${FORCED}{.bubble-pop-up-background{box-sizing:border-box;border:1px solid CanvasText}}`,
+${FORCED}{.bubble-pop-up-background{box-sizing:border-box;border:1px solid CanvasText}}
+@media (max-width:599px){.bubble-pop-up-container{padding-left:calc(18px + ${LEFT})!important;padding-right:calc(18px + ${RIGHT})!important}}
+@media (min-width:600px){.bubble-pop-up{translate:calc((${LEFT} - ${RIGHT}) / 2)}}
+${LOW}{.bubble-pop-up:not(.editor){--bubble-pop-up-available-height:calc(100vh - 12px);top:12px!important}${desktop ? '' : '.bubble-pop-up-container{padding-bottom:100px!important}'}}
+${BOOK}{.bubble-pop-up{translate:none;inset-inline-start:auto!important;left:${HALF.left}!important;width:${HALF.width}!important;min-width:0!important;max-width:none!important}.bubble-pop-up-container{padding-right:calc(18px + ${RIGHT})!important}}`,
     cards: [{
       type: 'custom:button-card', template: 'th_plain',
       styles: { card: css({ padding: '4px 4px 4px 8px' }), grid: css({ 'grid-template-areas': '"c x"', 'grid-template-columns': '1fr 32px', 'align-items': 'start' }) },
@@ -952,10 +963,11 @@ ${FORCED}{.bubble-pop-up-background{box-sizing:border-box;border:1px solid Canva
   const asText = (x) => x.replace(/[&<>"'[\]]/g, (y) => `&#${y.charCodeAt(0)};`);
   const tabbar = (keys, current, tab) => ({
     type: 'custom:button-card', template: 'th', [`${ID}_bar`]: { cell: 't', keys }, grid_options: { columns: 'full' },
+    extra_styles: `${CSS}${LOW}{ha-card{padding:5px!important}}${BOOK}{ha-card{left:calc(${HALF.left} + (${HALF.width} - ${RIGHT}) / 2)!important;width:min(calc(${HALF.width} - 24px - ${RIGHT}),516px)!important}}`,
     styles: {
       card: css({
-        position: 'fixed', left: '50%', transform: 'translateX(-50%)', 'z-index': '9', bottom: 'calc(env(safe-area-inset-bottom, 0px) * 0.6 + 8px)',
-        width: 'min(calc(100vw - 24px), 516px)', 'border-radius': '999px', padding: '6px', background: pane(CARD, '58%'),
+        position: 'fixed', left: `calc(50% + (${LEFT} - ${RIGHT}) / 2)`, transform: 'translateX(-50%)', 'z-index': '9', bottom: 'calc(env(safe-area-inset-bottom, 0px) * 0.6 + 8px)',
+        width: `min(calc(100vw - 24px - ${LEFT} - ${RIGHT}), 516px)`, 'border-radius': '999px', padding: '6px', background: pane(CARD, '58%'),
         '-webkit-backdrop-filter': 'blur(16px) saturate(190%)', 'backdrop-filter': 'blur(16px) saturate(190%)', border: '0.5px solid rgba(255,255,255,.35)',
         'box-shadow': 'inset 0 1px 0 rgba(255,255,255,.45), inset 0 -0.5px 0 rgba(255,255,255,.12), 0 8px 28px rgba(0,0,0,.16)',
       }),
@@ -964,7 +976,7 @@ ${FORCED}{.bubble-pop-up-background{box-sizing:border-box;border:1px solid Canva
     custom_fields: Object.fromEntries(keys.map((k, i) => {
       const c = k === current ? v('blue') : v('tab-off');
       return [`t${i}`, { card: {
-        type: 'custom:button-card', [`${ID}_key`]: { now: k === current }, name: asText(tab(k).name), icon: tab(k).icon, show_state: false, layout: 'vertical', tap_action: go(k), hold_action: { action: 'none' }, extra_styles: k === current ? NO_RIPPLE + HERE : NO_RIPPLE,
+        type: 'custom:button-card', [`${ID}_key`]: { now: k === current }, name: asText(tab(k).name), icon: tab(k).icon, show_state: false, layout: 'vertical', tap_action: go(k), hold_action: { action: 'none' }, extra_styles: `${NO_RIPPLE}${LOW}{ha-card{height:44px!important;padding:0!important}#container{grid-template-areas:"i n"!important;grid-template-columns:auto minmax(0,auto)!important;justify-content:center;align-items:center;column-gap:6px}#name{margin:0!important}#img-cell{width:22px!important;height:22px!important}#icon{width:22px!important}}${k === current ? HERE : ''}`,
         styles: {
           card: css({ 'box-shadow': 'none', border: 'none', ...pill(k === current ? mix('var(--primary-text-color)', 9) : 'none'), 'border-radius': '999px', padding: '5px 0', overflow: 'visible' }),
           icon: css({ width: '26px', color: c }), name: css({ 'font-size': '11px', 'font-weight': '600', color: `color-mix(in srgb, ${c} 60%, var(--primary-text-color))`, 'margin-top': '2px', 'max-width': '100%' }),
@@ -1125,9 +1137,9 @@ ${FORCED}{.bubble-pop-up-background{box-sizing:border-box;border:1px solid Canva
       const lists = home.todo.flatMap((e) => [caption(name(e), true), glass({ type: 'todo-list', entity: e, hide_completed: true, title: '', ...due(e) })]);
       return [[title(c, 'calendar', true), ...cal], lists].filter((x) => x.length);
     },
-    cameras: (c) => { // one below the other on a phone, side by side on a large screen
-      const out = Array.from({ length: c.desktop ? Math.min(3, c.cams.length) : 1 }, () => []);
-      c.cams.forEach((e, i) => out[i % out.length].push(cameraCard(e)));
+    cameras: (c) => { // side by side on a large screen, in two halves on a phone, so they keep their order when they stand one below the other
+      const n = c.cams.length, half = Math.ceil(n / 2), out = Array.from({ length: Math.min(c.desktop ? 3 : 2, n) }, () => []);
+      c.cams.forEach((e, i) => out[c.desktop ? i % out.length : Math.floor(i / half)].push(cameraCard(e)));
       out[0].unshift(title(c, 'cameras'));
       return out;
     },
@@ -1176,7 +1188,6 @@ ${FORCED}{.bubble-pop-up-background{box-sizing:border-box;border:1px solid Canva
       ? `${spot('60% 70% at 12% 8%', a)}, ${spot('55% 60% at 88% 12%', b)}, ${spot('70% 70% at 60% 105%', d)}, linear-gradient(160deg, ${from} 0%, ${to} 100%)`
       : `linear-gradient(${veil}, ${veil}), ${spot('60% 45% at 10% 6%', a)}, ${spot('55% 40% at 92% 22%', b)}, ${spot('70% 50% at 50% 100%', d)}, var(--primary-background-color)`;
   };
-  const spacer = { type: 'custom:button-card', template: 'th_plain', grid_options: { columns: 'full' }, ...card({ height: '90px' }) };
 
   // Another theme can have a gradient, a picture or "none" as card background. That can't be mixed, so then its plain card colour is used.
   const plainColour = (own) => {
@@ -1184,9 +1195,10 @@ ${FORCED}{.bubble-pop-up-background{box-sizing:border-box;border:1px solid Canva
     if (own || !bg || (bg !== 'none' && window.CSS.supports('color', bg))) s.removeProperty(`--${ID}-card`); else s.setProperty(`--${ID}-card`, 'var(--card-background-color)');
   };
 
+  const MIN = 295; // the narrowest column of the phone version when there are two
   // Your own view stays as it is and only gets the tab bar, so you can always go back.
   const withBar = (x, c) => {
-    const foot = [spacer, tabbar(c.bar, c.bar.includes(x.path) ? x.path : 'more', c.tab)];
+    const foot = [{ type: `custom:${ID}-foot`, own: true, grid_options: { columns: 'full' } }, tabbar(c.bar, c.bar.includes(x.path) ? x.path : 'more', c.tab)];
     return x.type === 'sections' || (!x.type && x.sections) ? { ...x, sections: [...[].concat(x.sections || []), { type: 'grid', cards: foot }] } : { ...x, cards: [...[].concat(x.cards || []), ...foot] };
   };
 
@@ -1199,7 +1211,8 @@ ${FORCED}{.bubble-pop-up-background{box-sizing:border-box;border:1px solid Canva
     ];
     const base = { title: key === 'home' ? c.name : c.t[key], path: key, icon: VIEW_ICON[key][0], type: 'sections', ...(c.theme ? { theme: c.theme } : {}) };
     const sec = (cards, extra = {}) => ({ type: 'grid', cards: cards.map((x) => (x.type === `custom:${ID}-glass` ? { ...x, desktop: c.desktop } : x)), ...extra });
-    if (!c.desktop) return { ...base, max_columns: 1, background: c.cfg.background || wall(key, false), sections: [sec([...cols.flat(), spacer, tabbar(c.bar, c.bar.includes(key) ? key : 'more', c.tab)]), ...(pops.length ? [sec(pops)] : [])] };
+    // One column on a phone. With room for it, as on an open iPhone Duo or a tablet, Home Assistant puts the second part next to the first.
+    if (!c.desktop) return { ...base, max_columns: 2, background: c.cfg.background || wall(key, false), sections: [sec(cols[0]), ...(cols.length > 1 ? [sec(cols.slice(1).flat())] : []), sec([{ type: `custom:${ID}-foot`, grid_options: { columns: 'full' } }, tabbar(c.bar, c.bar.includes(key) ? key : 'more', c.tab)], { column_span: 2 }), ...(pops.length ? [sec(pops)] : [])] };
     // Home Assistant lays sections out in rows, so each width gets its own set of columns next to the sidebar.
     const merge = (n) => { const out = Array.from({ length: Math.min(n, cols.length) }, () => []); cols.forEach((x, i) => out[Math.min(i, out.length - 1)].push(...x)); return out; };
     // These are the widths at which Home Assistant itself adds a column (320 px each): with its menu, and without it.
@@ -1615,10 +1628,8 @@ ${FORCED}{.bubble-pop-up-background{box-sizing:border-box;border:1px solid Canva
       if (a.rebuild) setTimeout(() => dashboardRoot()?.dispatchEvent(new CustomEvent('config-refresh', { bubbles: true, composed: true })), 620);
     });
   }
-  const dashboardRoot = () => {
-    const main = document.querySelector('home-assistant')?.shadowRoot?.querySelector('home-assistant-main')?.shadowRoot;
-    return main?.querySelector('ha-panel-lovelace')?.shadowRoot?.querySelector('hui-root');
-  };
+  const dashboardPage = () => document.querySelector('home-assistant')?.shadowRoot?.querySelector('home-assistant-main')?.shadowRoot?.querySelector('ha-panel-lovelace');
+  const dashboardRoot = () => dashboardPage()?.shadowRoot?.querySelector('hui-root');
   // Kiosk Mode hides the sidebar of Home Assistant, but leaves it hidden on pages that are not a dashboard,
   // so there was no way back from Settings. Show it there again; back on the dashboard Kiosk Mode hides it itself.
   const ours = new Set(); // dashboards (panel urls) that Elstar made
@@ -1960,6 +1971,39 @@ button{position:relative;flex:0 0 32px;height:32px;border:0;border-radius:50%;pa
   Bell.STAY = 120000; Bell.on = {}; Bell.shut = {};
 
   // ---------------------------------------------------------------- text that follows the clock
+  // The room under the tab bar. It also makes the view around it fit the phone version: the parts of a view are as far apart
+  // as the cards in them, and two columns stand in the middle of the screen, so the fold of a phone runs between them.
+  // In a view of your own it only keeps the tab bar in place.
+  class Foot extends HTMLElement {
+    setConfig(config) { this._own = config.own; this.style.cssText = 'display:block;height:90px'; }
+    getCardSize() { return 2; }
+    connectedCallback() {
+      const up = (el, tag) => { while (el && el.localName !== tag) el = el.parentNode || el.host; return el; };
+      const view = up(this, 'hui-sections-view'), box = up(this, 'hui-view-container');
+      if (!box || (!view && !this._own)) return;
+      const fit = () => {
+        const { left, width } = box.getBoundingClientRect(), gap = 'var(--ha-section-grid-row-gap, 8px)';
+        if (!width) return;
+        if (!this._own) {
+          view.style.marginTop = `calc(${getComputedStyle(box).getPropertyValue('--ha-view-sections-row-gap').trim() || '24px'} - ${gap})`;
+          view.style.setProperty('--ha-view-sections-row-gap', gap);
+        }
+        const inset = (side) => `var(--safe-area-inset-${side}, 0px)`, menu = left >= 1, look = getComputedStyle(box);
+        const pad = (l, r) => { box.style.paddingLeft = l; box.style.paddingRight = r; };
+        const keep = (l, r) => { for (const [side, x] of [['left', l], ['right', r]]) if (x) box.style.setProperty(`--${ID}-${side}`, x); else box.style.removeProperty(`--${ID}-${side}`); };
+        const start = menu ? `${Math.round(left)}px` : inset('left');
+        // Beside the menu of Home Assistant the columns can't be in the middle, but the tab bar stays above them.
+        const most = `max(${inset('left')}, ${inset('right')})`;
+        if (!this._own) pad(most, most);
+        const two = !this._own && !menu && width - 2 * parseFloat(look.paddingLeft) >= 2 * MIN + 3 * (parseFloat(look.getPropertyValue('--ha-view-sections-column-gap')) || 32);
+        if (!two && !this._own) pad('', '');
+        keep(two ? most : menu ? start : '', two ? most : '');
+      };
+      (this._seen = new ResizeObserver(fit)).observe(box);
+      fit();
+    }
+    disconnectedCallback() { this._seen?.disconnect(); }
+  }
   class Time extends HTMLElement {
     connectedCallback() { Time.all.add(this); this.tick(); Time.timer ??= setInterval(() => Time.all.forEach((x) => x.tick()), 1000); }
     disconnectedCallback() { Time.all.delete(this); if (!Time.all.size) { clearInterval(Time.timer); Time.timer = null; } }
@@ -2063,6 +2107,9 @@ button{position:relative;flex:0 0 32px;height:32px;border:0;border-radius:50%;pa
 
   async function generate(config, hass, desktop) {
     if (hass.panelUrl) ours.add(hass.panelUrl);
+    // Two columns of the phone version may be a little narrower than Home Assistant's own 320 px, so they fit an iPhone Duo held upright.
+    const page = dashboardPage()?.style;
+    if (desktop) page?.removeProperty('--ha-view-sections-column-min-width'); else page?.setProperty('--ha-view-sections-column-min-width', `${MIN}px`);
     const cfg = config || {};
     const t = TEXT[(cfg.language || hass.locale?.language || hass.language || 'en').split('-')[0]] || TEXT.en;
     const lack = await missing();
@@ -2185,6 +2232,7 @@ button{position:relative;flex:0 0 32px;height:32px;border:0;border-radius:50%;pa
   define(`${ID}-bell`, Bell);
   define(`${ID}-agenda`, Agenda);
   define(`${ID}-time`, Time);
+  define(`${ID}-foot`, Foot);
   define(`${ID}-strategy-editor`, Editor);
 
   // Home Assistant keeps one default dashboard per user, the same on every device. So the first one picks the version that fits the screen.

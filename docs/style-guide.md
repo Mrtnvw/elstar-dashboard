@@ -21,7 +21,7 @@ Every picture on this page is taken from the dashboard itself, with made-up data
 | | Elstar Mobile | Elstar Desktop |
 |---|---|---|
 | Navigation | floating tab bar, five tabs at most | glass sidebar with clock, weather, views and people |
-| Content | one column | one, two or three columns next to the sidebar |
+| Content | one column, or two from about 640 px of free width | one, two or three columns next to the sidebar |
 | Background | three spots of colour under a veil of 64% background colour | the same spots at full strength on a dark ground |
 | Pop-up | rises from the bottom, 130 px free at the end for the tab bar | centred, 620 px wide, 28 px free at the end |
 
@@ -30,6 +30,23 @@ The dashboard **Elstar** shows the phone version on a small screen and the large
 **Order of the home view:** greeting, people, three key figures, what is on now, status, climate, calendar, rooms. On a large screen the people move to the sidebar, and a weather card takes their place.
 
 **Order in a room:** title with the key figures, scenes, cameras, climate and openings, lights, covers, media, devices, automations. What you use most is at the top.
+
+**Phones that fold or lie down.** The width of the screen is not the width you can use.
+
+- An iPhone Duo keeps 84 px on one side for the clock and the camera, on the left when it is the left app of two. Anything with `position: fixed` uses `LEFT` and `RIGHT`, separately. Never assume that both sides are equal.
+- A background may run under that strip, a button or a text may not.
+- A page can't ask which phone it runs on. Go by the shape of the screen: any phone on its side is less than 500 px high, an open iPhone Duo is not.
+- Two columns are equally wide and stand in the middle of the screen, so the fold runs between them. A column is at least 295 px.
+- The tab bar stays at the bottom in every position, in the same order, so a tab is where you expect it. Apple's own apps move it to the side on an iPhone Duo. Elstar chooses not to.
+- When the browser reports a half folded phone, the tab bar and pop-ups move to the right half. Safari on an iPhone Duo only does that with two experimental settings on, so nothing may depend on it.
+
+| iPhone Duo | App, px | Kept free | Safari, px |
+| --- | --- | --- | --- |
+| Closed, upright | 466 × 678 | 84 at one side, 34 below | 382 × 580 |
+| Closed, on its side | 678 × 466 | 84 at one side | 594 × 368 |
+| Open, on its side | 951 × 669 | 84 at one side, 34 below | 951 × 585 |
+| Open, upright | 669 × 951 | 82 above, 34 below | 669 × 867 |
+| Two apps next to each other | about 469 × 669 | 84 at the outer side | 385 × 571 |
 
 **Columns.** Home Assistant adds a column for every 320 px. Elstar follows those same widths, so no empty column is left over:
 
@@ -278,7 +295,7 @@ One subject, the last 24 hours. The main line is smooth and 2.5 px with a soft g
 
 ![Tab bar](images/tabbar.webp)
 
-Floats 12 px from the edges and is at most 516 px wide. The current tab has a pill of 9% text colour and a blue icon. Five tabs at most: Home first, More last and three in between that people choose themselves. A view that isn't in the bar is a row at the top of More, and More is then the current tab.
+Floats 12 px from the edges, or from the strip a phone keeps for itself at the side, and is at most 516 px wide. On a screen lower than 500 px and at least 560 px wide, so a phone on its side, it is 56 px high instead of 66, with the name next to a 22 px icon. A tab is still 44 px high and the name 11 px. Pop-ups then start 12 px from the top. The current tab has a pill of 9% text colour and a blue icon. Five tabs at most: Home first, More last and three in between that people choose themselves. A view that isn't in the bar is a row at the top of More, and More is then the current tab.
 
 ### Doorbell
 
@@ -329,7 +346,7 @@ Everything about one room or system. It starts with its own title and key figure
 
 ## Icons
 
-[Material Design Icons](https://pictogrammers.com/library/mdi/), by name (`mdi:…`), because Home Assistant already includes them. No emoji, no brand logos and no drawings of our own. 20 px in an icon circle, 22 px in a lamp button, 26 px in the tab bar, 16 px in a chip.
+[Material Design Icons](https://pictogrammers.com/library/mdi/), by name (`mdi:…`), because Home Assistant already includes them. No emoji, no brand logos and no drawings of our own. 20 px in an icon circle, 22 px in a lamp button, 26 px in the tab bar (22 px on a phone on its side), 16 px in a chip.
 
 ## Build your own card
 
