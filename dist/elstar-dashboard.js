@@ -132,6 +132,11 @@
   const LOW = '@media (max-height:499px) and (min-width:560px)';
   const BOOK = '@media (horizontal-viewport-segments:2)'; // half folded, with the fold upright: nothing to tap on the fold
   const HALF = { left: 'env(viewport-segment-left 1 0, 50vw)', width: 'env(viewport-segment-width 1 0, 50vw)' };
+  // Kiosk Satellite, the wall panel app, puts this object in every page. Its panels are often slow, and blur behind every card is the
+  // heaviest thing to draw. Without it the cards look nearly the same, because the background is soft by itself. Pop-ups lie on text, so they are solid.
+  const PANEL = window.kioskSatellite?.platform === 'kiosksatellite';
+  const frost = (x) => (PANEL ? 'none' : x);
+  const TOUCH = '@media (pointer:coarse)';
   const css = (o) => Object.entries(o).map(([k, x]) => ({ [k]: x }));
 
   // ---------------------------------------------------------------- button-card templates
@@ -256,8 +261,8 @@ ${FORCED}{.sw{box-sizing:border-box;border:1px solid ButtonText}.sw div{top:1px;
         card: css({
           padding: '14px 16px 14px 10px', position: 'relative', overflow: 'hidden', 'text-align': 'left',
           background: pane(CARD, desktop ? 'var(--th-glass, 80%)' : '74%'),
-          '-webkit-backdrop-filter': desktop ? 'blur(28px) saturate(170%)' : 'blur(20px) saturate(180%)',
-          'backdrop-filter': desktop ? 'blur(28px) saturate(170%)' : 'blur(20px) saturate(180%)',
+          '-webkit-backdrop-filter': frost(desktop ? 'blur(28px) saturate(170%)' : 'blur(20px) saturate(180%)'),
+          'backdrop-filter': frost(desktop ? 'blur(28px) saturate(170%)' : 'blur(20px) saturate(180%)'),
           'border-radius': '20px', border: `0.5px solid rgba(255,255,255,${desktop ? '.22' : '.28'})`,
           'box-shadow': desktop ? 'inset 0 1px 0 rgba(255,255,255,.35), 0 10px 30px rgba(0,0,0,.14)' : 'inset 0 1px 0 rgba(255,255,255,.22), 0 6px 20px rgba(0,0,0,.08)',
           ...(desktop ? { '--secondary-text-color': SOFT } : {}),
@@ -706,13 +711,14 @@ ${FORCED}{.sw{box-sizing:border-box;border:1px solid ButtonText}.sw div{top:1px;
   };
 
   // ---------------------------------------------------------------- pop-ups
+  const POP_SOLID = `.bubble-pop-up-container{--${ID}-pane:100%;--secondary-text-color:${SOFT}}.bubble-pop-up-background{background-color:var(--primary-background-color)!important}.bubble-pop-up,.bubble-pop-up-background{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}`;
   const popup = (hash, title, sub, cards, desktop, close) => ({
     type: 'custom:bubble-card', card_type: 'pop-up', hash: `#${hash}`, name: String(title).replace(/[<>&]/g, ''), show_header: false, // Bubble Card draws the name as HTML; the title you see is in the card below
-    width_desktop: desktop ? '620px' : '540px', bg_opacity: desktop ? '55' : '74', bg_blur: desktop ? '18' : '22',
+    width_desktop: desktop ? '620px' : '540px', bg_opacity: PANEL ? '100' : desktop ? '55' : '74', bg_blur: PANEL ? '0' : desktop ? '18' : '22',
     // Native tiles inside the pop-up take their colour and corners from these variables; no card-mod needed.
     styles: `.bubble-pop-up, .bubble-pop-up-background { border-radius: 38px 38px 0 0 !important; }
 .bubble-pop-up-container { padding-bottom: ${desktop ? 28 : 130}px !important; --${ID}-glass: 100%; --${ID}-line: transparent; --${ID}-shadow: none; --ha-card-background: ${pane(CELL, '78%')}; --ha-card-border-radius: 20px; --ha-card-border-width: 0px; --ha-card-box-shadow: none; --ha-card-features-border-radius: 10px; ${TILE} }
-${SOLID}{.bubble-pop-up-container{--${ID}-pane:100%;--secondary-text-color:${SOFT}}.bubble-pop-up-background{background-color:var(--primary-background-color)!important}.bubble-pop-up,.bubble-pop-up-background{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+${PANEL ? POP_SOLID : `${SOLID}{${POP_SOLID}}`}
 ${FORCED}{.bubble-pop-up-background{box-sizing:border-box;border:1px solid CanvasText}}
 @media (max-width:599px){.bubble-pop-up-container{padding-left:calc(18px + ${LEFT})!important;padding-right:calc(18px + ${RIGHT})!important}}
 @media (min-width:600px){.bubble-pop-up{translate:calc((${LEFT} - ${RIGHT}) / 2)}}
@@ -967,8 +973,8 @@ ${BOOK}{.bubble-pop-up{translate:none;inset-inline-start:auto!important;left:${H
     styles: {
       card: css({
         position: 'fixed', left: `calc(50% + (${LEFT} - ${RIGHT}) / 2)`, transform: 'translateX(-50%)', 'z-index': '9', bottom: 'calc(env(safe-area-inset-bottom, 0px) * 0.6 + 8px)',
-        width: `min(calc(100vw - 24px - ${LEFT} - ${RIGHT}), 516px)`, 'border-radius': '999px', padding: '6px', background: pane(CARD, '58%'),
-        '-webkit-backdrop-filter': 'blur(16px) saturate(190%)', 'backdrop-filter': 'blur(16px) saturate(190%)', border: '0.5px solid rgba(255,255,255,.35)',
+        width: `min(calc(100vw - 24px - ${LEFT} - ${RIGHT}), 516px)`, 'border-radius': '999px', padding: '6px', background: pane(CARD, PANEL ? '92%' : '58%'),
+        '-webkit-backdrop-filter': frost('blur(16px) saturate(190%)'), 'backdrop-filter': frost('blur(16px) saturate(190%)'), border: '0.5px solid rgba(255,255,255,.35)',
         'box-shadow': 'inset 0 1px 0 rgba(255,255,255,.45), inset 0 -0.5px 0 rgba(255,255,255,.12), 0 8px 28px rgba(0,0,0,.16)',
       }),
       grid: css({ 'grid-template-areas': `"${keys.map((_, i) => `t${i}`).join(' ')}"`, 'grid-template-columns': `repeat(${keys.length}, 1fr)` }),
@@ -999,7 +1005,7 @@ ${BOOK}{.bubble-pop-up{translate:none;inset-inline-start:auto!important;left:${H
       return isNaN(T) ? '' : vl(`${warm ? '<ha-icon icon="mdi:fire" style="--mdc-icon-size:13px;vertical-align:-1px"></ha-icon> ' : ''}${h.deg(T)}`, warm ? h.C.orange : '');
     };
     const line = (icon, color, label, active, tap, value) => ({ card: {
-      type: 'custom:button-card', template: 'th_cell', [`${ID}_key`]: { now: active }, tap_action: tap, extra_styles: `${CSS}${NO_RIPPLE}${active ? HERE : ''}`,
+      type: 'custom:button-card', template: 'th_cell', [`${ID}_key`]: { now: active }, tap_action: tap, extra_styles: `${CSS}${NO_RIPPLE}${active ? HERE : ''}${TOUCH}{ha-card{padding:13px 10px!important}}`,
       styles: { card: css({ padding: '7px 10px', 'border-radius': '10px', ...pill(active ? mix(v('blue'), 16) : 'none') }) },
       custom_fields: { c: `[[[ return (${((h, d, value) => `<div class="row" style="gap:11px;min-height:22px"><ha-icon icon="${h.esc(d.icon)}" style="--mdc-icon-size:20px;color:${d.color};display:flex;flex:0 0 22px"></ha-icon><div class="nm" style="flex:1;font-weight:${d.active ? 600 : 500}">${h.esc(d.label)}</div>${value(h, d.value)}</div>`).toString()})(variables.h, ${JSON.stringify({ icon, color, label, active, value })}, ${VALUE.toString()}); ]]]` },
     } });
@@ -1015,7 +1021,7 @@ ${BOOK}{.bubble-pop-up{translate:none;inset-inline-start:auto!important;left:${H
         const sun = new Date(h.a('sun.sun', up ? 'next_setting' : 'next_rising'));
         const w = h.s(d.w), icon = { 'clear-night': 'night', partlycloudy: 'partly-cloudy', exceptional: 'cloudy' }[w] || (d.weather[w] ? w : 'cloudy');
         const wt = [isNaN(T) ? '' : `${h.deg(T)} ${d.outside}`, d.weather[w]].filter(Boolean).join(' · ');
-        return `<div style="padding:2px 6px 0 10px"><div style="display:flex;align-items:center;gap:9px;margin-bottom:14px"><div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(160deg,#64D2FF,#0A84FF);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 6px rgba(10,132,255,.35);display:flex;align-items:center;justify-content:center"><ha-icon icon="mdi:home" style="--mdc-icon-size:17px;color:#fff;display:flex"></ha-icon></div><div class="nm" style="font-weight:600">${h.esc(d.title)}</div></div><div style="font-size:54px;font-weight:700;letter-spacing:-1.6px;line-height:58px;color:var(--primary-text-color);font-variant-numeric:tabular-nums">${h.clock()}</div><div class="sb" style="font-size:15px;margin-top:2px">${h.today({ weekday: 'long', day: 'numeric', month: 'long' })}</div>${wt || !isNaN(sun) ? `<div style="display:flex;align-items:flex-start;gap:9px;margin-top:12px">${d.w ? `<ha-icon icon="mdi:weather-${icon}" style="--mdc-icon-size:22px;color:${h.C.blue};display:flex;flex:0 0 22px"></ha-icon>` : ''}<div style="flex:1;min-width:0"><div class="sb">${h.esc(wt)}</div>${isNaN(sun) ? '' : `<div class="sb">${h.cap(up ? d.sunset : d.sunrise)} ${h.hm(sun)}</div>`}</div></div>` : ''}</div><div style="${d.cap}">${d.views}</div>`;
+        return `<elstar-side></elstar-side><div style="padding:2px 6px 0 10px"><div style="display:flex;align-items:center;gap:9px;margin-bottom:14px"><div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(160deg,#64D2FF,#0A84FF);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 6px rgba(10,132,255,.35);display:flex;align-items:center;justify-content:center"><ha-icon icon="mdi:home" style="--mdc-icon-size:17px;color:#fff;display:flex"></ha-icon></div><div class="nm" style="font-weight:600">${h.esc(d.title)}</div></div><div style="font-size:54px;font-weight:700;letter-spacing:-1.6px;line-height:58px;color:var(--primary-text-color);font-variant-numeric:tabular-nums">${h.clock()}</div><div class="sb" style="font-size:15px;margin-top:2px">${h.today({ weekday: 'long', day: 'numeric', month: 'long' })}</div>${wt || !isNaN(sun) ? `<div style="display:flex;align-items:flex-start;gap:9px;margin-top:12px">${d.w ? `<ha-icon icon="mdi:weather-${icon}" style="--mdc-icon-size:22px;color:${h.C.blue};display:flex;flex:0 0 22px"></ha-icon>` : ''}<div style="flex:1;min-width:0"><div class="sb">${h.esc(wt)}</div>${isNaN(sun) ? '' : `<div class="sb">${h.cap(up ? d.sunset : d.sunrise)} ${h.hm(sun)}</div>`}</div></div>` : ''}</div><div style="${d.cap}">${d.views}</div>`;
       }, { w: home.weather, title, outside: t.outside, weather: t.weather, sunset: t.sunset, sunrise: t.sunrise, views: t.views, cap: GROUPCAP }),
     };
     keys.forEach((k, i) => { fields[`n${i}`] = line(VIEW_ICON[k][0], v(VIEW_ICON[k][1]), k === 'home' ? t.overview : t[k], k === current, go(k), values[k]); });
@@ -1161,7 +1167,7 @@ ${BOOK}{.bubble-pop-up{translate:none;inset-inline-start:auto!important;left:${H
       } : rowOf((h, d) => h.row('mdi:cellphone-lock', h.C.grey, d.a, d.b, '', true), { a: t.kiosk, b: t.kiosk_need }, { action: 'url', url_path: market('NemesisRE/kiosk-mode') });
       const upkeep = [cap('upkeep'), group([
         ...(admin ? [rowOf((h, d) => h.row('mdi:tune-variant', h.C.blue, d.a, d.b, '', true), { a: t.edit, b: t.edit_sub }, { action: 'fire-dom-event', [ID]: { do: 'edit' } })] : []),
-        ...(c.has.kiosk || admin ? [kiosk] : []),
+        ...((c.has.kiosk || admin) && !PANEL ? [kiosk] : []), // Kiosk Satellite has a switch of its own
         ...(admin ? systemRows(home, t).slice(-1) : []),
         ...(admin ? [restartRow(t, c.motion)] : []),
         rowOf((h, d) => h.row('mdi:information-outline', h.C.grey, d.n, '', d.v, true), { n: `${t.about} ${NAME}`, v: VERSION }, { action: 'url', url_path: DOCS }),
@@ -1220,7 +1226,7 @@ ${BOOK}{.bubble-pop-up{translate:none;inset-inline-start:auto!important;left:${H
     const set = (n, [lo, hi], [klo, khi]) => {
       const q = (p, z) => `(min-width: ${p}px) and (max-width: ${z - 1}px)`, screen = (m) => ({ condition: 'screen', media_query: m });
       const both = (state, m) => ({ condition: 'and', conditions: [{ condition: 'state', entity: c.kiosk.entity, state }, screen(m)] });
-      const visibility = c.kiosk.entity && c.has.kiosk ? [{ condition: 'or', conditions: [both('on', q(klo, khi)), { condition: 'and', conditions: [{ condition: 'state', entity: c.kiosk.entity, state_not: 'on' }, screen(q(lo, hi))] }] }] : [screen(q(lo, hi))];
+      const visibility = c.kiosk.entity && c.has.kiosk && !Panel.hides ? [{ condition: 'or', conditions: [both('on', q(klo, khi)), { condition: 'and', conditions: [{ condition: 'state', entity: c.kiosk.entity, state_not: 'on' }, screen(q(lo, hi))] }] }] : [screen(q(lo, hi))];
       return merge(n).map((x) => sec(x, { visibility }));
     };
     return { ...base, max_columns: 4, dense_section_placement: true, background: c.cfg.background || wall(key, true),
@@ -1630,6 +1636,23 @@ ${BOOK}{.bubble-pop-up{translate:none;inset-inline-start:auto!important;left:${H
   }
   const dashboardPage = () => document.querySelector('home-assistant')?.shadowRoot?.querySelector('home-assistant-main')?.shadowRoot?.querySelector('ha-panel-lovelace');
   const dashboardRoot = () => dashboardPage()?.shadowRoot?.querySelector('hui-root');
+  // Kiosk Satellite hides the sidebar of Home Assistant without Kiosk Mode. Ask it, so the columns fit the width that is really there.
+  const Panel = { hides: false };
+  const hidden = (x) => !!(x?.haKioskMode?.enabled && x.haKioskMode.hideSidebar);
+  async function panelHides() {
+    if (!PANEL) return false;
+    try { Panel.hides = hidden(await Promise.race([window.kioskSatellite.getKioskState(), new Promise((r) => setTimeout(r, 1500))])); } catch (_) { /* an older version */ }
+    return Panel.hides;
+  }
+  function startPanel() {
+    if (!PANEL) return;
+    addEventListener('kiosksatellite:kiosk-state', (e) => {
+      const now = hidden(e.detail);
+      if (now === Panel.hides) return;
+      Panel.hides = now;
+      if (ours.has(document.querySelector('home-assistant')?.hass?.panelUrl)) dashboardRoot()?.dispatchEvent(new CustomEvent('config-refresh', { bubbles: true, composed: true }));
+    });
+  }
   // Kiosk Mode hides the sidebar of Home Assistant, but leaves it hidden on pages that are not a dashboard,
   // so there was no way back from Settings. Show it there again; back on the dashboard Kiosk Mode hides it itself.
   const ours = new Set(); // dashboards (panel urls) that Elstar made
@@ -1828,7 +1851,7 @@ ${BOOK}{.bubble-pop-up{translate:none;inset-inline-start:auto!important;left:${H
   }
 
   // ---------------------------------------------------------------- glass around other cards
-  const PANE = `:host{display:block;border-radius:20px;overflow:hidden;background:color-mix(in srgb,${CARD} var(--${ID}-glass,74%),transparent);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  const PANE = `:host{display:block;border-radius:20px;overflow:hidden;background:color-mix(in srgb,${CARD} var(--${ID}-glass,74%),transparent);-webkit-backdrop-filter:${frost('blur(20px) saturate(180%)')};backdrop-filter:${frost('blur(20px) saturate(180%)')};
 border:.5px solid var(--${ID}-line,rgba(255,255,255,.26));box-shadow:var(--${ID}-shadow,inset 0 1px 0 rgba(255,255,255,.25),0 6px 20px rgba(0,0,0,.09));box-sizing:border-box}
 ${SOLID}{:host{background:${CARD};-webkit-backdrop-filter:none;backdrop-filter:none}}
 `;
@@ -2023,6 +2046,24 @@ button{position:relative;flex:0 0 32px;height:32px;border:0;border-radius:50%;pa
   }
   Time.all = new Set();
 
+  // ---------------------------------------------------------------- sidebar that stays
+  // On a touch screen the sidebar keeps its place while the rest scrolls, so another view is always one tap away.
+  // When it is taller than the screen it scrolls along until its last row shows.
+  class Side extends HTMLElement {
+    connectedCallback() {
+      let el = this;
+      while (el && !el.classList?.contains('section')) el = el.parentNode || el.host;
+      if (!el || !matchMedia('(pointer: coarse)').matches) return;
+      const fit = () => {
+        const gap = 'var(--ha-view-sections-row-gap, 8px)', head = 'var(--kiosk-header-height, var(--header-height, 0px))';
+        el.style.cssText += `;position:sticky;align-self:start;z-index:1;top:min(calc(${head} + ${gap}), calc(100vh - ${el.offsetHeight}px - ${gap}))`;
+      };
+      this._size = new ResizeObserver(fit);
+      this._size.observe(el);
+    }
+    disconnectedCallback() { this._size?.disconnect(); }
+  }
+
   // ---------------------------------------------------------------- events for the calendar card
   class Agenda extends HTMLElement {
     setConfig(config) { this._config = config; this._key = null; this._events = Agenda.last[config.calendars.join()]; this._draw(); this._load(); }
@@ -2133,7 +2174,7 @@ button{position:relative;flex:0 0 32px;height:32px;border:0;border-radius:50%;pa
     const tab = (k) => { const x = mine.find((y) => y.path === k); return x ? { name: String(x.title || k), icon: /^[\w-]+:[\w-]+$/.test(x.icon) ? x.icon : 'mdi:view-dashboard-outline', color: 'teal' } : { name: t[k], icon: VIEW_ICON[k][0], color: VIEW_ICON[k][1] }; };
     // The kiosk switch is remembered per device, or shared through a helper if you pick one.
     const kiosk = { entity: hass.states[cfg.kiosk_entity] ? cfg.kiosk_entity : undefined, key: `${ID}-kiosk-${desktop ? 'desktop' : 'mobile'}`, start: cfg.hide_header ? 'on' : 'off' };
-    kiosk.on = found.kiosk && (kiosk.entity ? hass.states[kiosk.entity].state : localStorage.getItem(kiosk.key) || kiosk.start) === 'on';
+    kiosk.on = await panelHides() || found.kiosk && (kiosk.entity ? hass.states[kiosk.entity].state : localStorage.getItem(kiosk.key) || kiosk.start) === 'on';
     const hide = kiosk.entity ? `[[[ is_state('${kiosk.entity}', 'on') ]]]` : `[[[ panel_url !== '' && (localStorage.getItem('${kiosk.key}') || '${kiosk.start}') === 'on' ]]]`;
     const lang = hass.locale?.language || 'en', tf = hass.locale?.time_format;
     const h24 = tf === '24' || (tf !== '12' && !new Date(2020, 1, 1, 15).toLocaleTimeString(tf === 'system' ? undefined : lang).startsWith('3'));
@@ -2227,12 +2268,13 @@ button{position:relative;flex:0 0 32px;height:32px;border:0;border-radius:50%;pa
     }
   }
   const define = (tag, cls) => { if (!customElements.get(tag)) customElements.define(tag, cls); };
-  if (!customElements.get(`${ID}-strategy-editor`)) { startHold(); startMotion(); startActions(); startSidebar(); startKeys(); }
+  if (!customElements.get(`${ID}-strategy-editor`)) { startHold(); startMotion(); startActions(); startSidebar(); startPanel(); startKeys(); }
   define(`${ID}-glass`, Glass);
   define(`${ID}-bell`, Bell);
   define(`${ID}-agenda`, Agenda);
   define(`${ID}-time`, Time);
   define(`${ID}-foot`, Foot);
+  define(`${ID}-side`, Side);
   define(`${ID}-strategy-editor`, Editor);
 
   // Home Assistant keeps one default dashboard per user, the same on every device. So the first one picks the version that fits the screen.

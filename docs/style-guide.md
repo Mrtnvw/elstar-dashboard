@@ -58,6 +58,8 @@ The dashboard **Elstar** shows the phone version on a small screen and the large
 
 **Kiosk mode** hides the menu and sidebar of Home Assistant on the dashboard only. On every other page, such as Settings, the sidebar is there, so there is always a way back.
 
+**Wall panel.** Kiosk Satellite hides the sidebar of Home Assistant without Kiosk Mode. Elstar asks the app and then uses the widths for kiosk mode.
+
 ## Material
 
 Elstar has a few layers, from back to front.
@@ -73,6 +75,7 @@ Elstar has a few layers, from back to front.
 - **Never put glass on glass.** A row in a group and a card in a pop-up have no blur of their own.
 - **Titles sit on the background, content sits in glass.** On a large screen a title on the background is white with a soft shadow, in both modes. Anything with its own card keeps the normal text colour.
 - **Respect the device.** When it asks for less transparency or more contrast, cards and pop-ups become solid. A colour that means something stays, such as the warm colour of a room with a light on. The weather card keeps its sky, and with more contrast that sky is half as bright.
+- **No blur in Kiosk Satellite.** Wall panels are often slow, and blur behind every card is the heaviest thing to draw. Cards keep their see-through colour, because the background is soft by itself. Pop-ups lie on top of text, so they are solid. Put `frost()` around every new blur.
 - **See-through goes through one variable.** Use `pane()`, which reads `--elstar-pane`, and never overrule a background. That way a card with a background of its own can't lose it.
 - **Never show a state with a background colour alone.** Windows contrast themes leave background colours out. A switch, a choice and the current view therefore also get an edge.
 - Mix with a variable, never with a fixed colour: `color-mix(in srgb, var(--ha-card-background) 74%, transparent)`.
@@ -323,6 +326,7 @@ Everything about one room or system. It starts with its own title and key figure
 - **Holding does nothing**, except where it is the confirmation: unlocking a door and restarting Home Assistant take 1.2 seconds of holding.
 - **Ask for confirmation only for something you rarely do or that has large effects**, such as unlocking a door, all lights off or a restart. Never for lights, scenes and other things you use every day.
 - **"Lights on" and "All lights off" are about the house itself.** Lights in an outdoor area, such as the garden, don't count. They stay in their own room and in the list of all lights.
+- **On a large touch screen** the rows in the sidebar are 48 px high instead of 36, and the sidebar stays in place while the rest scrolls. A sidebar that is taller than the screen scrolls along until its last row shows.
 - **At least 44 px to hit.** A smaller button has invisible room around it.
 - With a screen reader or voice control, holding is replaced by a normal question.
 

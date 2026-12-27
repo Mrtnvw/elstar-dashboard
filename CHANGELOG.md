@@ -11,6 +11,8 @@ New:
 - Made to fit the iPhone Duo. Open, the phone version has two columns with the fold between them. Closed, the tab bar and pop-ups stay clear of the strip with the clock and the camera, which covered the More tab and the buttons on the right.
 - A phone on its side has a layout of its own. The tab bar is lower, with the name next to the icon, most iPhones have two columns, and pop-ups use nearly the whole height. Upright nothing changes.
 - Tablets held upright get two columns too.
+- Elstar works with [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite), for example on a Lenovo ThinkSmart View. The columns fit when the app hides the sidebar; there used to be an empty column at some widths. Cards have no blur there and pop-ups are solid, which is less work for a slow panel.
+- On a large touch screen the rows in the sidebar are higher, and the sidebar stays in place while you scroll.
 
 Changed:
 

@@ -215,6 +215,23 @@ Met [Kiosk Mode](https://github.com/NemesisRE/kiosk-mode) geïnstalleerd verberg
 
 Heb je jezelf buitengesloten? Zet `?disable_km` achter het adres, en het menu is terug.
 
+### Wandscherm met Kiosk Satellite
+
+[Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite) toont je dashboard schermvullend op een Android-wandscherm of een slim scherm, zoals de Lenovo ThinkSmart View. Elstar herkent dat vanzelf:
+
+- De kolommen passen op het scherm als Kiosk Satellite de zijbalk verbergt. Je hebt daar Kiosk Mode niet voor nodig, en de schakelaar daarvan onder **Meer** staat er dan niet.
+- Kaarten hebben geen vervaging achter zich en pop-ups zijn dicht, want vervaging is veel werk voor een traag scherm.
+
+Op elk groot aanraakscherm zijn de regels in de zijbalk van Elstar zelf hoger en blijft die zijbalk staan als je scrolt.
+
+Voor de ThinkSmart View (1280 x 800):
+
+1. Zet in Kiosk Satellite **HA kiosk mode** aan, bij de instellingen voor Home Assistant.
+2. Is alles te klein? Zet **Zoom level** onder **Settings > Web Browsing** op hoogstens 1.25x. Alle drie de kolommen passen dan nog. Daarboven krijg je de telefoonversie.
+3. Geef het scherm een eigen gebruiker in Home Assistant zonder beheerrechten. De regels die naar de instellingen van Home Assistant gaan, staan er dan niet. Dat is nodig omdat Kiosk Satellite de zijbalk ook op die pagina's verbergt.
+
+Dit is getest in een browser op de maat van de ThinkSmart View, met de scripts van Kiosk Satellite zelf, en niet op het apparaat.
+
 ### Je elektrische auto
 
 Laad je thuis? Kies de sensoren van je auto en laadpaal onder **Elektrische auto** in de instellingen. Je krijgt dan een rij op Energie en onder Meer, en op het scherm Thuis zolang de auto is aangesloten. Tik erop voor de accu, het laadplan en de instellingen. Alles is optioneel, zolang er een accu of een laadpaal is.

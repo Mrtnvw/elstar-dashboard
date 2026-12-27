@@ -221,6 +221,23 @@ With [Kiosk Mode](https://github.com/NemesisRE/kiosk-mode) installed, a switch u
 
 Did you lock yourself out? Add `?disable_km` to the address, and the menu is back.
 
+### Wall panel with Kiosk Satellite
+
+[Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite) shows your dashboard full screen on an Android wall panel or a smart display, such as the Lenovo ThinkSmart View. Elstar recognises it by itself:
+
+- The columns fit the screen when Kiosk Satellite hides the sidebar. You don't need Kiosk Mode for that, and its switch under **More** is not shown there.
+- Cards have no blur behind them and pop-ups are solid, because blur is a lot of work for a slow panel.
+
+On any large touch screen, the rows in Elstar's own sidebar are higher and the sidebar stays in place while you scroll.
+
+For the ThinkSmart View (1280 x 800):
+
+1. In Kiosk Satellite, turn on **HA kiosk mode** in the settings for Home Assistant.
+2. Is everything too small? Set **Zoom level** under **Settings > Web Browsing** to 1.25x at most. All three columns still fit then. Above that you get the phone version.
+3. Give the panel its own Home Assistant user without administrator rights. The rows that lead to the settings of Home Assistant are then left out, and that matters because Kiosk Satellite also hides the sidebar on those pages.
+
+This was tested in a browser at the size of the ThinkSmart View with Kiosk Satellite's own scripts, not on the device itself.
+
 ### Your electric car
 
 Do you charge at home? Choose the sensors of your car and charger under **Electric car** in the settings. You then get a row on the Energy view and under More, and on the home page while the car is plugged in. Tap it for the battery, the charging plan and the settings. Everything is optional, as long as there is a battery or a charger.
