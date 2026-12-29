@@ -244,7 +244,7 @@ A room and its light. The lamp button acts, the rest of the tile opens the room.
 
 ![Scene pills](images/pills.webp)
 
-One tap sets the light of a room. The scene you started last is lit for as long as the light has not changed since. "Off" is always last.
+One tap sets the light of a room. The scene you started last is lit for as long as the light has not changed since. "Off" is always last, and turns grey (`#747479`) with white text when the light is off. `th-grey` is too light for white text.
 
 ### Choice
 

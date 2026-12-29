@@ -737,6 +737,7 @@ ${FORCED}{.bubble-pop-up-background{box-sizing:border-box;border:1px solid Canva
     const dim = (id) => (st(id).supported_color_modes || []).some((m) => m !== 'onoff');
     const light = (id) => tile(id, { name: short(id), color: 'amber', tap_action: { action: 'toggle' }, icon_tap_action: { action: 'toggle' }, ...(dim(id) ? { features: [{ type: 'light-brightness' }], features_position: 'inline' } : {}) });
     // The scene that was started last is lit, for as long as the light has not changed since.
+    // "Off" has its own grey: white text on th-grey is hard to read, above all in dark.
     const pillOf = (name, tap, own) => {
       const look = (yes, no) => js((h, d) => {
         const on = d.lights.filter((e) => h.on(e));
@@ -747,7 +748,7 @@ ${FORCED}{.bubble-pop-up-background{box-sizing:border-box;border:1px solid Canva
       }, { own: own || '', all: x.scenes, lights: x.lights, yes, no });
       return {
         type: 'custom:button-card', template: 'th_pill', name: words(name), tap_action: { action: 'perform-action', ...tap },
-        styles: { card: css({ background: look([v('amber'), v('grey')], pane(CELL, '78%')) }), name: css({ color: look(['#1C1C1E', '#FFFFFF'], 'var(--primary-text-color)') }) },
+        styles: { card: css({ background: look([v('amber'), '#747479'], pane(CELL, '78%')) }), name: css({ color: look(['#1C1C1E', '#FFFFFF'], 'var(--primary-text-color)') }) },
       };
     };
     const sens = [...x.openings.map((e) => ({ e, k: 'open' })), ...(x.co2 ? [{ e: x.co2, k: 'co2' }] : [])];
