@@ -351,7 +351,7 @@ ${FORCED}{.sw{box-sizing:border-box;border:1px solid ButtonText}.sw div{top:1px;
       const climate = dom(e, 'climate');
       const sensor = (k) => e.find((id) => id.startsWith('sensor.') && dc(id) === k);
       return {
-        id: x.area_id, name: x.name, icon: x.icon || 'mdi:sofa-outline', floor: x.floor_id, hash: `${ID}-${['lights', 'status'].includes(x.area_id) ? 'room-' : ''}${x.area_id}`, // a room can be called like one of our own pop-ups
+        id: x.area_id, name: x.name, icon: x.icon || 'mdi:sofa-outline', floor: x.floor_id, hash: `${ID}-${['lights', 'status', 'car'].includes(x.area_id) ? 'room-' : ''}${x.area_id}`, // a room can be called like one of our own pop-ups
         lights, members: all.filter((id) => members.has(id)), climate,
         temp: x.temperature_entity_id || sensor('temperature') || climate[0],
         hum: x.humidity_entity_id || sensor('humidity'), co2: sensor('carbon_dioxide'),
@@ -845,7 +845,7 @@ ${FORCED}{.bubble-pop-up-background{box-sizing:border-box;border:1px solid Canva
     const D = JSON.stringify(d).replace(/\]\]\]/g, ']] ]');
     return `[[[ const h = variables.h, d = ${D}, car = ${CAR.toString()}, draw = ${fn.toString()}; const now = Date.now(), first = car(h, d, now); return h.steps([now, ...first.times].map((x) => [x, draw(h, d, car(h, d, x))])); ]]]`;
   };
-  const carData = (c) => ({ ...c.car, name: c.car.name || c.t.car.name, t: { ...c.t.car, charging: c.t.charging, now: c.t.now } });
+  const carData = (c) => ({ ...c.car, name: c.car.name || c.t.car.name, t: { ...c.t.car, charging: c.t.charging, idle: c.t.idle, now: c.t.now } });
   const carRow = (c, always) => ({ custom_fields: { c: carJs((h, d, x) => h.row('mdi:ev-station', x.color, d.always ? d.name : x.head, d.always && x.head !== d.name ? x.head : x.sub, x.soc === undefined ? '' : `${h.num(x.soc, 0)}%`, true), { ...carData(c), always }) }, tap_action: pop(`${ID}-car`) });
   const carCard = (c) => ({ type: 'custom:button-card', template: 'th', grid_options: { columns: 'full' }, ...carRow(c) });
 
@@ -897,6 +897,8 @@ ${FORCED}{.bubble-pop-up-background{box-sizing:border-box;border:1px solid Canva
           return `<div class="lbl">${h.esc(x.head === q.name ? x.sub : x.head)}</div><div style="font-size:40px;font-weight:700;letter-spacing:-0.4px;line-height:46px;color:var(--primary-text-color)">${x.soc === undefined ? '–' : `${h.num(x.soc, 0)}<span class="unit"> %</span>`}</div><div style="height:8px;border-radius:4px;background:var(--secondary-background-color);overflow:hidden;margin:8px 0"><div style="height:100%;border-radius:4px;background:${x.soc < 20 ? h.C.red : x.soc < 50 ? h.C.amber : h.C.green};width:${Math.max(0, Math.min(100, x.soc || 0))}%"></div></div>${line ? `<div class="sb">${h.esc(h.cap(line))}</div>` : ''}`;
         }, d) }, ...card({ padding: '14px 16px' }),
       }));
+    } else { // only a charger: then the pop-up starts with what it is doing
+      cards.push(btn('thp', () => '', {}, { custom_fields: { c: carJs((h, q, x) => (x.head === q.name ? h.row('mdi:ev-station', x.color, x.sub || h.cap(q.t.idle), '', '', false) : h.row('mdi:ev-station', x.color, x.head, x.sub, '', false)), d) } }));
     }
     if (car.start) cards.push(btn('thp', () => '', {}, { custom_fields: { c: carJs((h, q, x) => `<div class="lbl">${h.esc(q.t.plan)}</div><div style="font-size:28px;font-weight:700;letter-spacing:-0.4px;line-height:34px;margin-top:2px;color:var(--primary-text-color)">${h.esc(x.plan)}</div>`, d) }, ...card({ padding: '14px 16px' }) }));
     if (car.refresh) {
