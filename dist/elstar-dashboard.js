@@ -395,7 +395,7 @@ ${FORCED}{.sw{box-sizing:border-box;border:1px solid ButtonText}.sw div{top:1px;
       // Updates of Home Assistant itself. Only an administrator can install them, so only they get to see them on the home view.
       ha: hass.user?.is_admin ? ids.filter((id) => /^update\.home_assistant_(core|operating_system|supervisor)(_|$)/.test(id)) : [],
       automations: dom(ids, 'automation'),
-      calendars: cfg.calendars || dom(visible, 'calendar'), todo: cfg.todo || dom(visible, 'todo'), modes: cfg.modes || [],
+      calendars: [].concat(cfg.calendars || dom(visible, 'calendar')), todo: [].concat(cfg.todo || dom(visible, 'todo')), modes: [].concat(cfg.modes || []),
       active: ['timer', 'media_player', 'vacuum', 'lawn_mower', 'lock', 'alarm_control_panel'].flatMap((d) => dom(visible, d)),
       backup: ids.find((id) => reg[id]?.platform === 'backup' && reg[id]?.translation_key === 'last_successful_automatic_backup'),
       inside: cfg.indoor_entity || areas.find((x) => x.climate.length)?.climate[0] || areas.find((x) => x.temp)?.temp,
@@ -694,7 +694,7 @@ ${FORCED}{.sw{box-sizing:border-box;border:1px solid ButtonText}.sw div{top:1px;
 
   // ---------------------------------------------------------------- pop-ups
   const popup = (hash, title, sub, cards, desktop, close) => ({
-    type: 'custom:bubble-card', card_type: 'pop-up', hash: `#${hash}`, name: title.replace(/[<>&]/g, ''), show_header: false, // Bubble Card draws the name as HTML; the title you see is in the card below
+    type: 'custom:bubble-card', card_type: 'pop-up', hash: `#${hash}`, name: String(title).replace(/[<>&]/g, ''), show_header: false, // Bubble Card draws the name as HTML; the title you see is in the card below
     width_desktop: desktop ? '620px' : '540px', bg_opacity: desktop ? '55' : '74', bg_blur: desktop ? '18' : '22',
     // Native tiles inside the pop-up take their colour and corners from these variables; no card-mod needed.
     styles: `.bubble-pop-up, .bubble-pop-up-background { border-radius: 38px 38px 0 0 !important; }
