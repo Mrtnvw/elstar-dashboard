@@ -580,7 +580,7 @@ ${FORCED}{.sw{box-sizing:border-box;border:1px solid ButtonText}.sw div{top:1px;
       xaxis: { tickformat: '%H:%M', hoverformat: '%H:%M', tick0: '2000-01-01 00:00', dtick: 21600000, showgrid: false, ticks: '', showline: false, fixedrange: true, showspikes: true, spikemode: 'across', spikesnap: 'cursor', spikethickness: -1, spikedash: 'dot', spikecolor: 'rgba(142,142,147,0.6)' },
       yaxis: { title: '', nticks: 4, gridcolor: 'rgba(142,142,147,0.18)', griddash: 'dot', zeroline: false, showline: false, ticks: '', fixedrange: true, ...y }, ...layout,
     },
-  }, { reveal: true, pad: '0 4px 2px', css: '.textpoint text{fill:var(--primary-text-color)!important}' });
+  }, { reveal: true, pad: '0 4px 2px', css: '.textpoint text{fill:var(--primary-text-color)!important} ha-card{transition:none}' }); // without that, a black edge fades out while the card loads
   const tempChart = (c, temp, climate) => {
     const src = climate && !temp?.startsWith('sensor.') ? climate : temp;
     if (!src) return [];
