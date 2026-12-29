@@ -29,7 +29,7 @@
       status: 'Status', safety: 'Safety', openings: 'Doors and windows', batteries: 'Low batteries', low: 'low', none: 'Nothing here',
       heating: 'heating', cooling: 'cooling', idle: 'idle', off: 'off', target: 'target', scenes: 'Scenes', covers: 'Covers',
       devices: 'Devices', media: 'Media', views: 'Views', people: 'People', settings: 'Settings',
-      automations: 'Automations', updates: 'Updates', updates_none: 'Everything is up to date', updates_n: 'updates available', restart_due: 'Restart needed', restart_for: 'Restart needed for {x}',
+      automations: 'Automations', updates: 'Updates', updates_none: 'Everything is up to date', updates_n: 'updates available', updating: 'Updating', finishing: 'Finishing up', restart_due: 'Restart needed', restart_for: 'Restart needed for {x}',
       update_1: 'update available', about: 'About', now: 'Now', sunrise: 'sunrise', sunset: 'sunset', closed: 'closed',
       temperature: 'Temperature', humidity: 'Humidity', humidity_in: 'humidity', on: 'on', room_temps: 'Temperature per room', other_rooms: 'Other rooms', turn_off_all: 'All lights off',
       turn_off_confirm: 'Turn off every light in the house?',
@@ -60,7 +60,7 @@
       status: 'Status', safety: 'Veiligheid', openings: 'Deuren en ramen', batteries: 'Lege batterijen', low: 'leeg', none: 'Niets te melden',
       heating: 'verwarmt', cooling: 'koelt', idle: 'in rust', off: 'uit', target: 'doel', scenes: 'Scènes', covers: 'Raambekleding',
       devices: 'Apparaten', media: 'Media', views: 'Weergaven', people: 'Mensen', settings: 'Instellingen',
-      automations: 'Automatiseringen', updates: 'Updates', updates_none: 'Alles is bijgewerkt', updates_n: 'updates beschikbaar', restart_due: 'Herstart nodig', restart_for: 'Herstart nodig voor {x}',
+      automations: 'Automatiseringen', updates: 'Updates', updates_none: 'Alles is bijgewerkt', updates_n: 'updates beschikbaar', updating: 'Bezig met updaten', finishing: 'Bezig met afronden', restart_due: 'Herstart nodig', restart_for: 'Herstart nodig voor {x}',
       update_1: 'update beschikbaar', about: 'Over', now: 'Nu', sunrise: 'zon op', sunset: 'zon onder', closed: 'dicht',
       temperature: 'Temperatuur', humidity: 'Luchtvochtigheid', humidity_in: 'luchtvochtigheid', on: 'aan', room_temps: 'Temperatuur per ruimte', other_rooms: 'Andere ruimtes', turn_off_all: 'Alle lampen uit',
       turn_off_confirm: 'Alle lampen in huis uitzetten?',
@@ -91,7 +91,7 @@
       status: 'Status', safety: 'Sicherheit', openings: 'Türen und Fenster', batteries: 'Schwache Batterien', low: 'schwach', none: 'Nichts zu melden',
       heating: 'heizt', cooling: 'kühlt', idle: 'in Ruhe', off: 'aus', target: 'Soll', scenes: 'Szenen', covers: 'Vorhänge und Rollläden',
       devices: 'Geräte', media: 'Medien', views: 'Ansichten', people: 'Personen', settings: 'Einstellungen',
-      automations: 'Automationen', updates: 'Updates', updates_none: 'Alles ist aktuell', updates_n: 'Updates verfügbar', restart_due: 'Neustart nötig', restart_for: 'Neustart nötig für {x}',
+      automations: 'Automationen', updates: 'Updates', updates_none: 'Alles ist aktuell', updates_n: 'Updates verfügbar', updating: 'Wird aktualisiert', finishing: 'Wird abgeschlossen', restart_due: 'Neustart nötig', restart_for: 'Neustart nötig für {x}',
       update_1: 'Update verfügbar', about: 'Über', now: 'Jetzt', sunrise: 'Sonnenaufgang', sunset: 'Sonnenuntergang', closed: 'geschlossen',
       temperature: 'Temperatur', humidity: 'Luftfeuchtigkeit', humidity_in: 'Luftfeuchtigkeit', on: 'an', room_temps: 'Temperatur je Raum', other_rooms: 'Andere Räume', turn_off_all: 'Alle Lampen aus',
       turn_off_confirm: 'Alle Lampen im Haus ausschalten?',
@@ -150,6 +150,13 @@
 .three{display:flex;gap:4px;margin:10px 0 0 clamp(0px,calc(100% - 282px),46px)}
 .maint{font-size:13px;line-height:18px;color:var(--secondary-text-color);margin:10px 0 0 46px;white-space:normal}
 #container>div{min-width:0}
+.pb{height:8px;border-radius:4px;margin-top:8px;overflow:hidden;background:color-mix(in srgb,var(--c) 20%,transparent)}
+.pb i{display:block;height:100%;border-radius:4px;background:var(--c)}
+.pb.any i{width:35%;animation:pb 1.8s ease-in-out infinite alternate}
+.pb.still i{width:100%;opacity:.5;animation:none}
+@keyframes pb{to{transform:translateX(186%)}}
+@media (prefers-reduced-motion:reduce){.pb.any i{width:100%;opacity:.5;animation:none}}
+${FORCED}{.pb{border:1px solid ButtonText}.pb i{forced-color-adjust:none;background:Highlight}}
 ${SOLID}{ha-card{--${ID}-pane:100%;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 ${FORCED}{.sw{box-sizing:border-box;border:1px solid ButtonText}.sw div{top:1px;left:1px;forced-color-adjust:none;background:ButtonText}.sw.on{forced-color-adjust:none;background:Highlight}.sw.on div{left:21px;background:HighlightText}}
 `;
@@ -201,10 +208,23 @@ ${FORCED}{.sw{box-sizing:border-box;border:1px solid ButtonText}.sw div{top:1px;
       const w = short ? 'HA' : 'Home Assistant';
       return `${/_core/.test(e) ? w : /_operating/.test(e) ? `${w} OS` : 'Supervisor'} ${a(e, 'latest_version') || ''}`.trim();
     });
+    // Updates by name, those of Home Assistant first. One gets its version too, in a longer list only Home Assistant does.
+    const versions = (list) => {
+      const own = /^update\.home_assistant_(core|operating_system|supervisor)(_|$)/, many = list.length > 1;
+      return [...release(list.filter((e) => own.test(e)), many), ...list.filter((e) => !own.test(e)).map((e) => String(a(e, 'title') || name(e)).split(/ [—–|-] /)[0].replace(/ (Update|Firmware)$/i, '') + (!many && a(e, 'latest_version') ? ` ${a(e, 'latest_version')}` : ''))].join(', ');
+    };
+    // Updates that are being installed. Not every integration reports how far it is. At 100% Home Assistant is still busy for a while.
+    const updating = (e) => ok(e) && !!a(e, 'in_progress');
+    const progress = (list, t) => {
+      const busy = list.filter(updating);
+      if (!busy.length) return null;
+      const all = busy.map((e) => a(e, 'update_percentage')), part = all.every((x) => typeof x === 'number') ? all.reduce((x, y) => x + y, 0) / all.length : null;
+      return { part: part !== null && part < 100 ? part : null, title: part !== null && part >= 100 ? t.finishing : t.updating + (part === null ? '' : ` · ${Math.round(part)}%`), names: versions(busy) };
+    };
     // What waits for a restart of Home Assistant, by name. Filled by watchRestart(), for administrators only.
     const due = () => window.elstarRestart || [];
     const pic = (e, size) => { const p = a(e, 'entity_picture'); return p ? `<img src="${esc(p)}" alt="" style="width:${size}px;height:${size}px;border-radius:50%;object-fit:cover;display:block">` : `<div style="width:${size}px;height:${size}px;border-radius:50%;background:${C.indigo};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600">${esc(name(e)[0])}</div>`; };
-    return { s, a, ok, n, on, open, low, charge, esc, num, deg, watt, pw, cap, day, hm, clock, today, part, steps, C, ic, chev, row, sw, swrow, date, days, ago, name, pic, release, due };
+    return { s, a, ok, n, on, open, low, charge, esc, num, deg, watt, pw, cap, day, hm, clock, today, part, steps, C, ic, chev, row, sw, swrow, date, days, ago, name, pic, release, versions, updating, progress, due };
   };
 
   // Turns a function into a button-card JS template. The function only sees its arguments.
@@ -454,14 +474,14 @@ ${FORCED}{.sw{box-sizing:border-box;border:1px solid ButtonText}.sw div{top:1px;
   const status = (home, t, admin, motion) => {
     const box = statusCard(home, t);
     if (!admin) return box;
-    const NEWS = `${JSON.stringify(home.updates)}.some((e) => variables.h.on(e))`, DUE = 'variables.h.due().length';
+    const NEWS = `${JSON.stringify(home.updates)}.some((e) => variables.h.on(e) || variables.h.updating(e))`, DUE = 'variables.h.due().length';
     const place = (own, top, bottom) => css({ display: `[[[ return ${own} ? 'block' : 'none'; ]]]`, margin: `[[[ return \`\${${top} ? 10 : 0}px -16px \${${bottom} ? -14 : 0}px -10px\`; ]]]` });
     const news = rowOf((h, d) => {
-      const all = d.l.filter((e) => h.on(e)), own = d.ha.filter((e) => h.on(e)), k = all.length;
-      const names = all.filter((e) => !own.includes(e)).map((e) => String(h.a(e, 'title') || h.name(e)).split(/ [—–|-] /)[0].replace(/ (Update|Firmware)$/i, ''));
-      const v = k === 1 && !own.length && h.a(all[0], 'latest_version');
-      return k ? h.row('mdi:update', h.C.orange, k === 1 ? h.cap(d.t.update_1) : `${k} ${d.t.updates_n}`, [...h.release(own, k > 1), ...names].join(', ') + (v ? ` ${v}` : ''), '', true) : '';
-    }, { l: home.updates, ha: home.ha, t: { updates_n: t.updates_n, update_1: t.update_1 } }, { action: 'navigate', navigation_path: '/config/updates' });
+      const busy = h.progress(d.l, d.t), wait = d.l.filter((e) => h.on(e) && !h.updating(e)), k = wait.length;
+      if (!busy) return k ? h.row('mdi:update', h.C.orange, k === 1 ? h.cap(d.t.update_1) : `${k} ${d.t.updates_n}`, h.versions(wait), '', true) : '';
+      const bar = `<div class="pb${busy.part !== null ? '' : d.m ? ' any' : ' any still'}" style="--c:${h.C.blue}"><i style="${busy.part === null ? '' : `width:${busy.part}%`}"></i></div>`;
+      return `<div class="row">${h.ic('mdi:update', h.C.blue)}<div class="tx"><div class="nm">${h.esc(busy.title)}</div><div class="sb">${h.esc(busy.names + (k ? ` · +${k} ${d.t.more_n}` : ''))}</div>${bar}</div>${h.chev}</div>`;
+    }, { l: home.updates, m: motion, t: { updates_n: t.updates_n, update_1: t.update_1, updating: t.updating, finishing: t.finishing, more_n: t.more_n } }, { action: 'navigate', navigation_path: '/config/updates' });
     const row = (x) => ({ card: { type: 'custom:button-card', template: 'th_cell_sep', ...x } });
     return {
       ...box, [`${ID}_due`]: true,
@@ -787,10 +807,10 @@ ${FORCED}{.bubble-pop-up-background{box-sizing:border-box;border:1px solid Canva
     ...(home.backup ? [rowOf((h, d) => { const x = h.date(h.s(d.e)), late = !x || Date.now() - x > 3 * 864e5; return h.row('mdi:backup-restore', late ? h.C.orange : h.C.green, d.t.backup, x ? '' : d.t.no_backup, x ? h.ago(x) : '', false); }, { e: home.backup, t: { backup: t.backup, no_backup: t.no_backup } }, { action: 'navigate', navigation_path: '/config/backup' })] : []),
     rowOf((h, d) => {
       const all = d.l.filter((e) => h.on(e)), own = d.ha.filter((e) => h.on(e)), ha = h.release(own, own.length > 1), k = all.length, rest = k - ha.length;
-      const news = ha.length ? ha.join(' · ') + (rest ? ` · +${rest} ${d.t.more_n}` : '') : k ? `${k} ${k === 1 ? d.t.update_1 : d.t.updates_n}` : '', due = h.due();
+      const busy = h.progress(d.l, d.t), news = busy ? `${busy.title} · ${busy.names}` : ha.length ? ha.join(' · ') + (rest ? ` · +${rest} ${d.t.more_n}` : '') : k ? `${k} ${k === 1 ? d.t.update_1 : d.t.updates_n}` : '', due = h.due();
       const sub = due.length ? (news ? `${d.t.restart_due} · ${news}` : d.t.restart_for.replace('{x}', () => due.join(', '))) : news || d.t.updates_none;
-      return h.row('mdi:update', k || due.length ? h.C.orange : h.C.grey, d.t.updates, sub, '', true);
-    }, { l: home.updates, ha: home.ha, t: { more_n: t.more_n, updates: t.updates, updates_none: t.updates_none, updates_n: t.updates_n, update_1: t.update_1, restart_due: t.restart_due, restart_for: t.restart_for } },
+      return h.row('mdi:update', busy || k || due.length ? h.C.orange : h.C.grey, d.t.updates, sub, '', true);
+    }, { l: home.updates, ha: home.ha, t: { more_n: t.more_n, updating: t.updating, finishing: t.finishing, updates: t.updates, updates_none: t.updates_none, updates_n: t.updates_n, update_1: t.update_1, restart_due: t.restart_due, restart_for: t.restart_for } },
     // With nothing left to update, the repairs page is where Home Assistant offers the restart.
     { action: 'navigate', navigation_path: `[[[ return variables.h.due().length && !${JSON.stringify(home.updates)}.some((e) => variables.h.on(e)) ? '/config/repairs' : '/config/updates'; ]]]` }, { [`${ID}_due`]: true }),
   ];
