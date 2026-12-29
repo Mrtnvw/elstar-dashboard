@@ -23,6 +23,7 @@ Fixed:
 - With another theme that has a gradient or nothing as card background, cards lost their background. They now use the plain card colour of that theme.
 - After updating an integration you couldn't see that Home Assistant still had to restart: the Updates row said that everything was up to date. The status card now has a row "Restart needed" and the Updates row names what is waiting. Hold that row for 1.2 seconds to restart Home Assistant. The Status pop-up has the same row. For administrators only, and only while something waits for a restart.
 - When you opened a view or room with a graph, a black edge flashed around that graph for a moment.
+- In German, the text at a lock and at Kiosk mode was too long for a phone.
 
 ## 0.2.0
 
