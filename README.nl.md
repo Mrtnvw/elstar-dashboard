@@ -87,7 +87,7 @@ De Marketplace installeert deze niet voor je. Ontbreekt er een die nodig is, dan
 
 ## Wat het doet
 
-Op de startpagina staat een statuskaart. Is er niets aan de hand, dan staat er één groene regel: "Alles in orde". Staat er een raam open, is een rookmelder offline of is een lekkagesensor nat, dan toont de kaart dat, met de ruimte erbij en het ernstigste bovenaan. Een garagedeur of poort telt pas mee als hij tien minuten openstaat. Batterijen die bijna leeg zijn staan eronder op een grijze regel. Een timer, muziek of de zonnepanelen zie je als kleine chip zolang ze aanstaan.
+Op de startpagina staat een statuskaart. Is er niets aan de hand, dan staat er één groene regel: "Alles in orde". Staat er een raam open, is een rookmelder offline of is een lekkagesensor nat, dan toont de kaart dat, met de ruimte erbij en het ernstigste bovenaan. Een garagedeur of poort telt pas mee als hij tien minuten openstaat. Batterijen die bijna leeg zijn staan eronder op een grijze regel. Beheerders zien ook een rij als er updates klaarstaan. Die toont de voortgang zolang er een wordt geïnstalleerd. Een timer, muziek of de zonnepanelen zie je als kleine chip zolang ze aanstaan.
 
 Een sensor die offline is, staat er als offline en niet als "dicht" of "veilig". Is een agenda niet bereikbaar, dan zegt Elstar welke en toont het geen lege dag. Krijgt een schakelaar geen antwoord, dan gaat hij terug en lees je waarom, met een knop om het opnieuw te proberen.
 

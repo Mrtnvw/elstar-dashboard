@@ -200,7 +200,7 @@ For something that stays on. The switch is 51 × 31 px and green when on. The se
 
 ![Key figures](images/figures.webp)
 
-One number you want to see every day. Three next to each other, never more. Only the icon has a fixed colour. No measurement? Then "Unknown", never 0.
+One number you want to see every day. Three next to each other, never more. Only the icon has a fixed colour. No measurement? Then a dash, never 0.
 
 ### People
 

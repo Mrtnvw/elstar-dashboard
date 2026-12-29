@@ -93,7 +93,7 @@ The Marketplace does not install these for you. If a required one is missing, th
 
 ## What it does
 
-The home page has a status card. When nothing is wrong it shows one green line, "All good". If a window is open, a smoke detector is offline or a leak sensor is wet, the card shows that instead, with the room it is in and the most serious first. A garage door or gate only counts after it has been open for ten minutes. Low batteries are on a grey line below it. A timer, music or the solar panels show as a small chip while they are on.
+The home page has a status card. When nothing is wrong it shows one green line, "All good". If a window is open, a smoke detector is offline or a leak sensor is wet, the card shows that instead, with the room it is in and the most serious first. A garage door or gate only counts after it has been open for ten minutes. Low batteries are on a grey line below it. Administrators also get a row when updates are waiting, and it shows the progress while one is installed. A timer, music or the solar panels show as a small chip while they are on.
 
 A sensor that is offline is shown as offline, not as "closed" or "safe". If a calendar can't be reached, Elstar says which one and doesn't show an empty day. If a switch gets no answer, it goes back and tells you why, with a button to try again.
 
