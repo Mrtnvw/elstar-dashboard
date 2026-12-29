@@ -25,8 +25,11 @@ Fixed:
 - White text on the "Off" button of a room was hard to read when the light is off, above all in dark mode.
 - When you opened a view or room with a graph, a black edge flashed around that graph for a moment.
 - In German, the text at a lock and at Kiosk mode was too long for a phone.
-- Names of scenes and rooms, options of the car, and icons of modes, rooms and links could run as HTML or as a template in your browser. They're plain text now. Thanks to Frenck for finding the first three.
 - In YAML, one calendar, to-do list or mode without a dash in front of it kept the whole dashboard from loading. That works now.
+
+Security:
+
+- Names of scenes and rooms, options of the car, and icons of modes, rooms and links could run as HTML or as a template in your browser. They're plain text now. Thanks to Frenck for finding the first three.
 
 ## 0.2.0
 
