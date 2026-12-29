@@ -229,6 +229,8 @@ ${FORCED}{.sw{box-sizing:border-box;border:1px solid ButtonText}.sw div{top:1px;
 
   // Turns a function into a button-card JS template. The function only sees its arguments.
   const js = (fn, data = {}) => `[[[ return (${fn.toString()})(variables.h, ${JSON.stringify(data).replace(/\]\]\]/g, ']] ]')}, states, entity); ]]]`;
+  // A native name of button-card is drawn as HTML, and one that starts with [[[ runs as a template. So names from outside go in like this.
+  const words = (name) => js((h, d) => `<span>${h.esc(d.n)}</span>`, { n: name });
 
   // Small buttons react to touches a little outside their edge, so there are 44 px to hit.
   const reach = (inset) => `ha-card{overflow:visible!important}ha-card::after{content:"";position:absolute;inset:${inset}}`;
@@ -351,7 +353,7 @@ ${FORCED}{.sw{box-sizing:border-box;border:1px solid ButtonText}.sw div{top:1px;
       const climate = dom(e, 'climate');
       const sensor = (k) => e.find((id) => id.startsWith('sensor.') && dc(id) === k);
       return {
-        id: x.area_id, name: x.name, icon: x.icon || 'mdi:sofa-outline', floor: x.floor_id, hash: `${ID}-${['lights', 'status', 'car'].includes(x.area_id) ? 'room-' : ''}${x.area_id}`, // a room can be called like one of our own pop-ups
+        id: x.area_id, name: x.name, icon: /^[\w-]+:[\w-]+$/.test(x.icon || '') ? x.icon : 'mdi:sofa-outline', floor: x.floor_id, hash: `${ID}-${['lights', 'status', 'car'].includes(x.area_id) ? 'room-' : ''}${x.area_id}`, // a room can be called like one of our own pop-ups
         lights, members: all.filter((id) => members.has(id)), climate,
         temp: x.temperature_entity_id || sensor('temperature') || climate[0],
         hum: x.humidity_entity_id || sensor('humidity'), co2: sensor('carbon_dioxide'),
@@ -522,7 +524,7 @@ ${FORCED}{.sw{box-sizing:border-box;border:1px solid ButtonText}.sw div{top:1px;
     }
     const sun = d.solar && h.pw(d.solar);
     if (sun > 0) A.push(['mdi:solar-power', h.C.amber, `${d.t.solar} · ${h.watt(sun).join(' ')}`]);
-    return A.map(([i, c, x]) => `<span class="chip" style="max-width:100%;box-sizing:border-box"><ha-icon icon="${i}" style="color:${c}"></ha-icon><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${h.esc(x)}</span></span>`).join('');
+    return A.map(([i, c, x]) => `<span class="chip" style="max-width:100%;box-sizing:border-box"><ha-icon icon="${h.esc(i)}" style="color:${c}"></ha-icon><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${h.esc(x)}</span></span>`).join('');
   };
   const chips = (hass, home, power, t) => {
     const modes = home.modes.map((e) => [e, hass.states[e]?.attributes.icon || 'mdi:toggle-switch-outline', hass.states[e]?.attributes.friendly_name || e]);
@@ -692,7 +694,7 @@ ${FORCED}{.sw{box-sizing:border-box;border:1px solid ButtonText}.sw div{top:1px;
 
   // ---------------------------------------------------------------- pop-ups
   const popup = (hash, title, sub, cards, desktop, close) => ({
-    type: 'custom:bubble-card', card_type: 'pop-up', hash: `#${hash}`, name: title, show_header: false,
+    type: 'custom:bubble-card', card_type: 'pop-up', hash: `#${hash}`, name: title.replace(/[<>&]/g, ''), show_header: false, // Bubble Card draws the name as HTML; the title you see is in the card below
     width_desktop: desktop ? '620px' : '540px', bg_opacity: desktop ? '55' : '74', bg_blur: desktop ? '18' : '22',
     // Native tiles inside the pop-up take their colour and corners from these variables; no card-mod needed.
     styles: `.bubble-pop-up, .bubble-pop-up-background { border-radius: 38px 38px 0 0 !important; }
@@ -744,7 +746,7 @@ ${FORCED}{.bubble-pop-up-background{box-sizing:border-box;border:1px solid Canva
         return on.length && at(d.own) && d.all.every((e) => at(e) <= at(d.own)) && at(d.own) >= changed - 15000 ? d.yes[0] : d.no;
       }, { own: own || '', all: x.scenes, lights: x.lights, yes, no });
       return {
-        type: 'custom:button-card', template: 'th_pill', name, tap_action: { action: 'perform-action', ...tap },
+        type: 'custom:button-card', template: 'th_pill', name: words(name), tap_action: { action: 'perform-action', ...tap },
         styles: { card: css({ background: look([v('amber'), v('grey')], pane(CELL, '78%')) }), name: css({ color: look(['#1C1C1E', '#FFFFFF'], 'var(--primary-text-color)') }) },
       };
     };
@@ -852,7 +854,7 @@ ${FORCED}{.bubble-pop-up-background{box-sizing:border-box;border:1px solid Canva
   // Two to four short options next to each other. More than that, or longer ones, become Home Assistant's own list.
   const choice = (c, e, icon, color, name) => {
     const list = c.hass.states[e]?.attributes.options || [], text = (x) => (/^\d+$/.test(x) ? `${x}%` : c.hass.formatEntityState?.(c.hass.states[e], x) || x);
-    if (list.length < 2 || list.length > 4 || list.some((x) => text(x).length > 12)) return null;
+    if (list.length < 2 || list.length > 4 || list.some((x) => text(x).length > 12 || x.includes('[[['))) return null; // the option itself goes into the action, where button-card would run it
     const look = (o, yes, no) => `[[[ return states['${e}'] && states['${e}'].state === ${JSON.stringify(o)} ? '${yes}' : '${no}'; ]]]`;
     return {
       styles: { grid: css({ 'grid-template-areas': '"c" "t"', 'row-gap': '10px' }), custom_fields: { t: css({ width: '100%', 'box-sizing': 'border-box', 'padding-left': '6px' }) } },
@@ -862,7 +864,7 @@ ${FORCED}{.bubble-pop-up-background{box-sizing:border-box;border:1px solid Canva
           type: 'custom:button-card', template: 'th_cell',
           styles: { card: css({ background: v('switch-off'), 'border-radius': '19px', padding: '3px', overflow: 'visible' }), grid: css({ display: 'flex', gap: '2px', 'align-items': 'center' }), custom_fields: Object.fromEntries(list.map((_, i) => [`s${i}`, css({ flex: '1 1 0', 'min-width': '0' })])) },
           custom_fields: Object.fromEntries(list.map((o, i) => [`s${i}`, { card: {
-            type: 'custom:button-card', template: 'th_seg', entity: e, name: text(o), [`${ID}_key`]: { name: `${name}: ${text(o)}`, pick: o },
+            type: 'custom:button-card', template: 'th_seg', entity: e, name: words(text(o)), [`${ID}_key`]: { name: `${name}: ${text(o)}`, pick: o },
             tap_action: { action: 'perform-action', perform_action: `${e.split('.')[0]}.select_option`, target: { entity_id: e }, data: { option: o } },
             styles: { card: css({ border: look(o, '1px solid transparent', 'none'), background: look(o, `var(--th-seg-thumb, ${CELL})`, 'transparent'), // a contrast theme of Windows draws the see-through edge
               'box-shadow': look(o, '0 1px 3px rgba(0,0,0,.12), 0 1px 1px rgba(0,0,0,.04)', 'none') }), name: css({ 'font-weight': look(o, '600', '500') }) },
@@ -972,7 +974,7 @@ ${FORCED}{.bubble-pop-up-background{box-sizing:border-box;border:1px solid Canva
     const line = (icon, color, label, active, tap, value) => ({ card: {
       type: 'custom:button-card', template: 'th_cell', [`${ID}_key`]: { now: active }, tap_action: tap, extra_styles: `${CSS}${NO_RIPPLE}${active ? HERE : ''}`,
       styles: { card: css({ padding: '7px 10px', 'border-radius': '10px', ...pill(active ? mix(v('blue'), 16) : 'none') }) },
-      custom_fields: { c: `[[[ return (${((h, d, value) => `<div class="row" style="gap:11px;min-height:22px"><ha-icon icon="${d.icon}" style="--mdc-icon-size:20px;color:${d.color};display:flex;flex:0 0 22px"></ha-icon><div class="nm" style="flex:1;font-weight:${d.active ? 600 : 500}">${h.esc(d.label)}</div>${value(h, d.value)}</div>`).toString()})(variables.h, ${JSON.stringify({ icon, color, label, active, value })}, ${VALUE.toString()}); ]]]` },
+      custom_fields: { c: `[[[ return (${((h, d, value) => `<div class="row" style="gap:11px;min-height:22px"><ha-icon icon="${h.esc(d.icon)}" style="--mdc-icon-size:20px;color:${d.color};display:flex;flex:0 0 22px"></ha-icon><div class="nm" style="flex:1;font-weight:${d.active ? 600 : 500}">${h.esc(d.label)}</div>${value(h, d.value)}</div>`).toString()})(variables.h, ${JSON.stringify({ icon, color, label, active, value })}, ${VALUE.toString()}); ]]]` },
     } });
     const values = {
       home: home.lights.length ? { lights: home.lights, one: t.light_1, many: t.light_n } : null,

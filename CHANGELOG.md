@@ -24,6 +24,7 @@ Fixed:
 - After updating an integration you couldn't see that Home Assistant still had to restart: the Updates row said that everything was up to date. The status card now has a row "Restart needed" and the Updates row names what is waiting. Hold that row for 1.2 seconds to restart Home Assistant. The Status pop-up has the same row. For administrators only, and only while something waits for a restart.
 - When you opened a view or room with a graph, a black edge flashed around that graph for a moment.
 - In German, the text at a lock and at Kiosk mode was too long for a phone.
+- Names of scenes and rooms, options of the car, and icons of modes, rooms and links could run as HTML or as a template in your browser. They're plain text now. Thanks to Frenck for finding the first three.
 
 ## 0.2.0
 
