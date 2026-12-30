@@ -1,6 +1,8 @@
 # Elstar dashboard
 
 <!-- ha-marketplace:exclude-start -->
+[![Open Elstar in the Marketplace of your Home Assistant](https://img.shields.io/badge/Marketplace-available-41BDF5)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Mrtnvw&repository=elstar-dashboard&category=plugin) [![Latest version](https://img.shields.io/github/v/release/Mrtnvw/elstar-dashboard)](https://github.com/Mrtnvw/elstar-dashboard/releases/latest) [![Number of downloads](https://img.shields.io/github/downloads/Mrtnvw/elstar-dashboard/total)](https://github.com/Mrtnvw/elstar-dashboard/releases)
+
 **English** · [Nederlands](README.nl.md)
 <!-- ha-marketplace:exclude-end -->
 

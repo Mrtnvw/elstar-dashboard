@@ -1,5 +1,7 @@
 # Elstar dashboard
 
+[![Open Elstar in de Marketplace van je Home Assistant](https://img.shields.io/badge/Marketplace-available-41BDF5)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Mrtnvw&repository=elstar-dashboard&category=plugin) [![Nieuwste versie](https://img.shields.io/github/v/release/Mrtnvw/elstar-dashboard)](https://github.com/Mrtnvw/elstar-dashboard/releases/latest) [![Aantal downloads](https://img.shields.io/github/downloads/Mrtnvw/elstar-dashboard/total)](https://github.com/Mrtnvw/elstar-dashboard/releases)
+
 [English](README.md) · **Nederlands**
 
 Een dashboard voor Home Assistant in glasstijl. Het bouwt zichzelf op uit de ruimtes en apparaten die je al hebt, met een versie voor je telefoon en een voor een groot scherm.
