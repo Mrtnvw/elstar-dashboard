@@ -21,7 +21,7 @@
     en: {
       hello: ['Good night', 'Good morning', 'Good afternoon', 'Good evening'], part: ['night', 'morning', 'afternoon', 'evening'], feels: 'feels like', light_1: 'light', light_n: 'lights',
       sky: { 'clear-night': 'Clear', cloudy: 'Cloudy', fog: 'Foggy', hail: 'Icy', lightning: 'Stormy', 'lightning-rainy': 'Stormy', partlycloudy: 'Partly cloudy', pouring: 'Wet', rainy: 'Rainy', snowy: 'Snowy', 'snowy-rainy': 'Wet', sunny: 'Sunny', windy: 'Windy', 'windy-variant': 'Windy' },
-      close: 'Close', home: 'Home', lights: 'Lights', climate: 'Climate', energy: 'Energy', more: 'More', overview: 'Overview',
+      close: 'Close', home: 'Home', lights: 'Lights', climate: 'Climate', energy: 'Energy', cameras: 'Cameras', more: 'More', overview: 'Overview',
       outside: 'outside', at_home: 'Home', away: 'Away', inside: 'Inside', lights_on: 'Lights on', open: 'Open',
       power: 'Power', returning: 'Returning', unknown: 'Unknown', rooms: 'Rooms', light_on: 'light on', light_off: 'light off',
       ok: 'All good', ok_sub: 'Nothing needs your attention', offline: 'offline', detectors: 'detectors', detected: 'detected', maintenance: 'Maintenance',
@@ -52,7 +52,7 @@
     nl: {
       hello: ['Goedenacht', 'Goedemorgen', 'Goedemiddag', 'Goedenavond'], part: ['nacht', 'ochtend', 'middag', 'avond'], feels: 'voelt als', light_1: 'lamp', light_n: 'lampen',
       sky: { 'clear-night': 'Heldere', cloudy: 'Bewolkte', fog: 'Mistige', hail: 'Koude', lightning: 'Onstuimige', 'lightning-rainy': 'Onstuimige', partlycloudy: 'Half bewolkte', pouring: 'Natte', rainy: 'Regenachtige', snowy: 'Witte', 'snowy-rainy': 'Natte', sunny: 'Zonnige', windy: 'Winderige', 'windy-variant': 'Winderige' },
-      close: 'Sluiten', home: 'Thuis', lights: 'Licht', climate: 'Klimaat', energy: 'Energie', more: 'Meer', overview: 'Overzicht',
+      close: 'Sluiten', home: 'Thuis', lights: 'Licht', climate: 'Klimaat', energy: 'Energie', cameras: "Camera's", more: 'Meer', overview: 'Overzicht',
       outside: 'buiten', at_home: 'Thuis', away: 'Weg', inside: 'Binnen', lights_on: 'Lampen aan', open: 'Open',
       power: 'Stroom', returning: 'Terug', unknown: 'Onbekend', rooms: 'Ruimtes', light_on: 'licht aan', light_off: 'licht uit',
       ok: 'Alles in orde', ok_sub: 'Niets vraagt je aandacht', offline: 'offline', detectors: 'melders', detected: 'gemeld', maintenance: 'Onderhoud',
@@ -921,7 +921,7 @@ ${FORCED}{.bubble-pop-up-background{box-sizing:border-box;border:1px solid Canva
   };
 
   // ---------------------------------------------------------------- navigation
-  const VIEW_ICON = { home: ['mdi:home', 'blue'], energy: ['mdi:lightning-bolt', 'amber'], climate: ['mdi:thermometer', 'orange'], calendar: ['mdi:calendar', 'purple'], more: ['mdi:dots-grid', 'grey'] };
+  const VIEW_ICON = { home: ['mdi:home', 'blue'], energy: ['mdi:lightning-bolt', 'amber'], climate: ['mdi:thermometer', 'orange'], calendar: ['mdi:calendar', 'purple'], cameras: ['mdi:cctv', 'teal'], more: ['mdi:dots-grid', 'grey'] };
 
   // The highlight of the current view hides through this variable while the gliding one is on its way.
   const pill = (c) => ({ background: `var(--${ID}-pill, ${c})`, transition: 'none' });
@@ -1044,6 +1044,7 @@ ${FORCED}{.bubble-pop-up-background{box-sizing:border-box;border:1px solid Canva
 
   // ---------------------------------------------------------------- content per view: a list of columns
   const content = {
+    cameras: (c) => { const view = [].concat(c.cfg.extra_views || []).find((x) => x.path === 'cameras'); return [view?.cards || []]; },
     home: (c) => {
       const extra = [].concat(c.cfg.extra_cards || []);
       const head = [greeting(c.home, c.t, c.desktop), ...(c.desktop ? (c.home.weather ? [nowCard(c)] : []) : c.home.people.length ? [people(c.home, c.t)] : []), ...figures(c.home, c.cfg, c.t, c.has, c.power), ...chips(c.hass, c.home, c.power, c.t), status(c.home, c.t, c.admin, c.motion),
@@ -1982,7 +1983,8 @@ ${SOLID}{:host{background:${CARD};-webkit-backdrop-filter:none;backdrop-filter:n
     // The car: only what exists in this Home Assistant, and only with a battery or a charger to show.
     const own = Object.fromEntries(Object.entries(cfg.car || {}).filter(([k, x]) => x && (k === 'name' || hass.states[x])));
     const car = own.battery || own.power ? own : null;
-    const keys = ['home', ...(cfg.energy !== false && (has.energy || power.grid || power.solar || car) ? ['energy'] : []), ...(home.climate.length || home.areas.some((x) => x.temp) ? ['climate'] : []), ...(home.calendars.length || home.todo.length ? ['calendar'] : []), 'more'];
+    const hasCameras = [].concat(cfg.extra_views || []).some((x) => x.path === 'cameras' && Array.isArray(x.cards));
+    const keys = ['home', ...(cfg.energy !== false && (has.energy || power.grid || power.solar || car) ? ['energy'] : []), ...(home.climate.length || home.areas.some((x) => x.temp) ? ['climate'] : []), ...(home.calendars.length || home.todo.length ? ['calendar'] : []), ...(hasCameras ? ['cameras'] : []), 'more'];
     // The kiosk switch is remembered per device, or shared through a helper if you pick one.
     const kiosk = { entity: hass.states[cfg.kiosk_entity] ? cfg.kiosk_entity : undefined, key: `${ID}-kiosk-${desktop ? 'desktop' : 'mobile'}`, start: cfg.hide_header ? 'on' : 'off' };
     kiosk.on = found.kiosk && (kiosk.entity ? hass.states[kiosk.entity].state : localStorage.getItem(kiosk.key) || kiosk.start) === 'on';
@@ -1993,7 +1995,7 @@ ${SOLID}{:host{background:${CARD};-webkit-backdrop-filter:none;backdrop-filter:n
     plainColour(hass.themes?.themes?.[NAME]);
     if (hass.user?.is_admin) watchRestart(hass.connection);
     const c = { cfg, hass, admin: !!hass.user?.is_admin, home, has, power, car, keys, t, lang, h24, desktop, kiosk, motion, name: cfg.name || t.home, theme: hass.themes?.themes?.[NAME] ? NAME : undefined };
-    return { title: c.name, ...(found.kiosk ? { kiosk_mode: { hide_header: hide, hide_sidebar: hide } } : {}), button_card_templates: templates(desktop, motion, t.say), views: [...keys.map((k) => buildView(k, c)), ...[].concat(cfg.extra_views || [])] };
+    return { title: c.name, ...(found.kiosk ? { kiosk_mode: { hide_header: hide, hide_sidebar: hide } } : {}), button_card_templates: templates(desktop, motion, t.say), views: [...keys.map((k) => buildView(k, c)), ...[].concat(cfg.extra_views || []).filter((x) => x.path !== 'cameras')] };
   }
 
   // ---------------------------------------------------------------- settings form
