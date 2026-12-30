@@ -32,8 +32,6 @@ Je hebt Home Assistant 2026.11 of nieuwer nodig. Elke link opent je eigen Home A
 4. [Elstar dashboard](https://my.home-assistant.io/redirect/hacs_repository/?owner=Mrtnvw&repository=elstar-dashboard&category=plugin)
 5. Als je wilt, voor [precies wat je op de afbeeldingen ziet](#wat-je-nodig-hebt): [Plotly Graph Card](https://my.home-assistant.io/redirect/hacs_repository/?owner=dbuezas&repository=lovelace-plotly-graph-card&category=plugin), [Calendar Card Pro](https://my.home-assistant.io/redirect/hacs_repository/?owner=alexpfau&repository=calendar-card-pro&category=plugin), [Power Flow Card Plus](https://my.home-assistant.io/redirect/hacs_repository/?owner=flixlix&repository=power-flow-card-plus&category=plugin) en [Kiosk Mode](https://my.home-assistant.io/redirect/hacs_repository/?owner=NemesisRE&repository=kiosk-mode&category=plugin)
 
-**Link 4 heeft één stap meer:** Home Assistant vraagt eerst of je dit project wilt toevoegen als aangepaste repository. Kies **Toevoegen** en daarna **Installeren**. Vraagt het om een GitHub-account te koppelen, doe dat dan één keer en open de link opnieuw.
-
 Daarna [voeg je het dashboard toe](#voeg-het-dashboard-toe).
 
 ## Voeg het dashboard toe
