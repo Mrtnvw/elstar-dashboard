@@ -174,6 +174,7 @@ Under **More > Dashboard settings** you change the dashboard without any code. E
 | Switches to show as modes under More | `modes` | none |
 | People | `people` | everyone with a tracked device |
 | Cameras | `cameras` | none |
+| Doorbell | `doorbell` | found by itself, see [below](#doorbell) |
 | Tabs on the phone, three at most | `tabs` | Energy, Climate and Calendar |
 | Number of room tiles | `room_tiles` | 4 |
 | Rooms to show first | `area_order` | by floor, then by name |
@@ -198,6 +199,20 @@ strategy:
   type: custom:elstar
   cameras: [camera.front_door, camera.garden]
   tabs: [cameras, energy, calendar]     # also: climate, or the path of your own view
+```
+
+### Doorbell
+
+When someone rings, the camera of the doorbell appears at the top of the home view, with live video. It goes away after two minutes, or when you tap the cross. You only see it when the home view is open: it isn't a notification.
+
+Elstar finds the doorbell by itself if Home Assistant knows it as a doorbell and the camera belongs to the same device, as with Ring, Nest, DoorBird and Reolink. Do you have a separate button and camera? Choose both under **Doorbell** in the settings.
+
+```yaml
+strategy:
+  type: custom:elstar
+  doorbell:
+    button: binary_sensor.front_door_bell   # or an event, button or toggle
+    camera: camera.front_door
 ```
 
 ### Kiosk mode

@@ -21,7 +21,7 @@
     en: {
       hello: ['Good night', 'Good morning', 'Good afternoon', 'Good evening'], part: ['night', 'morning', 'afternoon', 'evening'], feels: 'feels like', light_1: 'light', light_n: 'lights',
       sky: { 'clear-night': 'Clear', cloudy: 'Cloudy', fog: 'Foggy', hail: 'Icy', lightning: 'Stormy', 'lightning-rainy': 'Stormy', partlycloudy: 'Partly cloudy', pouring: 'Wet', rainy: 'Rainy', snowy: 'Snowy', 'snowy-rainy': 'Wet', sunny: 'Sunny', windy: 'Windy', 'windy-variant': 'Windy' },
-      close: 'Close', home: 'Home', lights: 'Lights', climate: 'Climate', energy: 'Energy', cameras: 'Cameras', more: 'More', overview: 'Overview',
+      close: 'Close', home: 'Home', lights: 'Lights', climate: 'Climate', energy: 'Energy', cameras: 'Cameras', rings: 'Someone is at the door', more: 'More', overview: 'Overview',
       outside: 'outside', at_home: 'Home', away: 'Away', inside: 'Inside', lights_on: 'Lights on', open: 'Open',
       power: 'Power', returning: 'Returning', unknown: 'Unknown', rooms: 'Rooms', light_on: 'light on', light_off: 'light off',
       ok: 'All good', ok_sub: 'Nothing needs your attention', offline: 'offline', detectors: 'detectors', detected: 'detected', maintenance: 'Maintenance',
@@ -52,7 +52,7 @@
     nl: {
       hello: ['Goedenacht', 'Goedemorgen', 'Goedemiddag', 'Goedenavond'], part: ['nacht', 'ochtend', 'middag', 'avond'], feels: 'voelt als', light_1: 'lamp', light_n: 'lampen',
       sky: { 'clear-night': 'Heldere', cloudy: 'Bewolkte', fog: 'Mistige', hail: 'Koude', lightning: 'Onstuimige', 'lightning-rainy': 'Onstuimige', partlycloudy: 'Half bewolkte', pouring: 'Natte', rainy: 'Regenachtige', snowy: 'Witte', 'snowy-rainy': 'Natte', sunny: 'Zonnige', windy: 'Winderige', 'windy-variant': 'Winderige' },
-      close: 'Sluiten', home: 'Thuis', lights: 'Licht', climate: 'Klimaat', energy: 'Energie', cameras: 'Camera\'s', more: 'Meer', overview: 'Overzicht',
+      close: 'Sluiten', home: 'Thuis', lights: 'Licht', climate: 'Klimaat', energy: 'Energie', cameras: 'Camera\'s', rings: 'Er wordt aangebeld', more: 'Meer', overview: 'Overzicht',
       outside: 'buiten', at_home: 'Thuis', away: 'Weg', inside: 'Binnen', lights_on: 'Lampen aan', open: 'Open',
       power: 'Stroom', returning: 'Terug', unknown: 'Onbekend', rooms: 'Ruimtes', light_on: 'licht aan', light_off: 'licht uit',
       ok: 'Alles in orde', ok_sub: 'Niets vraagt je aandacht', offline: 'offline', detectors: 'melders', detected: 'gemeld', maintenance: 'Onderhoud',
@@ -83,7 +83,7 @@
     de: {
       hello: ['Gute Nacht', 'Guten Morgen', 'Guten Tag', 'Guten Abend'], part: ['in der Nacht', 'am Morgen', 'am Nachmittag', 'am Abend'], feels: 'gefühlt', light_1: 'Lampe', light_n: 'Lampen',
       sky: { 'clear-night': 'Klar', cloudy: 'Bewölkt', fog: 'Neblig', hail: 'Hagel', lightning: 'Gewitter', 'lightning-rainy': 'Gewitter', partlycloudy: 'Teils bewölkt', pouring: 'Starkregen', rainy: 'Regnerisch', snowy: 'Schnee', 'snowy-rainy': 'Schneeregen', sunny: 'Sonnig', windy: 'Windig', 'windy-variant': 'Windig' },
-      close: 'Schließen', home: 'Zuhause', lights: 'Licht', climate: 'Klima', energy: 'Energie', cameras: 'Kameras', more: 'Mehr', overview: 'Übersicht',
+      close: 'Schließen', home: 'Zuhause', lights: 'Licht', climate: 'Klima', energy: 'Energie', cameras: 'Kameras', rings: 'Es klingelt', more: 'Mehr', overview: 'Übersicht',
       outside: 'draußen', at_home: 'Zuhause', away: 'Unterwegs', inside: 'Innen', lights_on: 'Lampen an', open: 'Offen',
       power: 'Strom', returning: 'Einspeisung', unknown: 'Unbekannt', rooms: 'Räume', light_on: 'Licht an', light_off: 'Licht aus',
       ok: 'Alles in Ordnung', ok_sub: 'Nichts braucht deine Aufmerksamkeit', offline: 'offline', detectors: 'Melder', detected: 'erkannt', maintenance: 'Wartung',
@@ -384,8 +384,14 @@ ${FORCED}{.sw{box-sizing:border-box;border:1px solid ButtonText}.sw div{top:1px;
     const split = (x) => (id) => {
       return of(id).some((e) => known.has(e) && !x.members.includes(e)) ? of(id).filter((e) => !known.has(e) && hass.states[e]) : [id];
     };
+    // A doorbell is an event entity that Home Assistant calls "doorbell" (Reolink has a sensor "visitor"), with a camera on the same device. Your own choice goes first.
+    const pick = cfg.doorbell || {}, cams = dom(visible, 'camera'), exists = (id) => typeof id === 'string' && hass.states[id];
+    const beside = (id) => cams.find((e) => reg[e]?.device_id && reg[e].device_id === reg[id]?.device_id);
+    const rings = visible.filter((id) => (id.startsWith('event.') && dc(id) === 'doorbell') || (id.startsWith('binary_sensor.') && reg[id]?.platform === 'reolink' && reg[id]?.translation_key === 'visitor'));
+    const bells = [...new Set([...(exists(pick.button) ? [pick.button] : []), ...rings])]
+      .map((e, i) => ({ e, cam: exists(pick.camera) && (i === 0) ? pick.camera : beside(e) })).filter((x) => x.cam);
     return {
-      placed, areas, weather, lights: [...new Set(areas.filter((x) => !outside.has(x.id)).flatMap((x) => x.lights.flatMap(split(x))))], // "lights on" and "all off" are about the house itself
+      bells, placed, areas, weather, lights: [...new Set(areas.filter((x) => !outside.has(x.id)).flatMap((x) => x.lights.flatMap(split(x))))], // "lights on" and "all off" are about the house itself
       climate: areas.flatMap((x) => x.climate),
       people: cfg.people || (tracked.length ? tracked : persons),
       danger: dom(visible, 'binary_sensor').filter((id) => DANGER.includes(dc(id))),
@@ -1054,7 +1060,8 @@ ${FORCED}{.bubble-pop-up-background{box-sizing:border-box;border:1px solid Canva
   const content = {
     home: (c) => {
       const extra = [].concat(c.cfg.extra_cards || []);
-      const head = [greeting(c.home, c.t, c.desktop), ...(c.desktop ? (c.home.weather ? [nowCard(c)] : []) : c.home.people.length ? [people(c.home, c.t)] : []), ...figures(c.home, c.cfg, c.t, c.has, c.power), ...chips(c.hass, c.home, c.power, c.t), status(c.home, c.t, c.admin, c.motion),
+      const bell = c.home.bells.length ? [{ type: `custom:${ID}-bell`, bells: c.home.bells, title: c.t.rings, close: c.t.close, lang: c.lang, h24: c.h24, motion: c.motion, grid_options: { columns: 'full' } }] : [];
+      const head = [...bell, greeting(c.home, c.t, c.desktop), ...(c.desktop ? (c.home.weather ? [nowCard(c)] : []) : c.home.people.length ? [people(c.home, c.t)] : []), ...figures(c.home, c.cfg, c.t, c.has, c.power), ...chips(c.hass, c.home, c.power, c.t), status(c.home, c.t, c.admin, c.motion),
         ...(c.car?.plug ? [{ type: 'conditional', grid_options: { columns: 'full' }, conditions: [{ condition: 'state', entity: c.car.plug, state: 'on' }], card: carCard(c) }] : [])]; // the car only matters here while it is plugged in
       const mid = [...(c.home.climate.length ? [heating(c.home, c.t)] : []), ...(c.home.calendars.length ? [agenda(c.home, c.t)] : []), ...extra];
       const last = rooms(c.home, c.cfg, c.t, c.desktop);
@@ -1809,6 +1816,10 @@ ${FORCED}{.bubble-pop-up-background{box-sizing:border-box;border:1px solid Canva
   }
 
   // ---------------------------------------------------------------- glass around other cards
+  const PANE = `:host{display:block;border-radius:20px;overflow:hidden;background:color-mix(in srgb,${CARD} var(--${ID}-glass,74%),transparent);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+border:.5px solid var(--${ID}-line,rgba(255,255,255,.26));box-shadow:var(--${ID}-shadow,inset 0 1px 0 rgba(255,255,255,.25),0 6px 20px rgba(0,0,0,.09));box-sizing:border-box}
+${SOLID}{:host{background:${CARD};-webkit-backdrop-filter:none;backdrop-filter:none}}
+`;
   class Glass extends HTMLElement {
     setConfig(config) {
       if (!config?.card) throw new Error('card is required');
@@ -1817,10 +1828,7 @@ ${FORCED}{.bubble-pop-up-background{box-sizing:border-box;border:1px solid Canva
       for (const [k, v] of Object.entries(config.vars || {})) this.style.setProperty(k, v);
       if (!this.shadowRoot) {
         this.attachShadow({ mode: 'open' }).innerHTML = `<style>
-:host{display:block;border-radius:20px;overflow:hidden;background:color-mix(in srgb,${CARD} var(--${ID}-glass,74%),transparent);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
-border:.5px solid var(--${ID}-line,rgba(255,255,255,.26));box-shadow:var(--${ID}-shadow,inset 0 1px 0 rgba(255,255,255,.25),0 6px 20px rgba(0,0,0,.09));box-sizing:border-box}
-${SOLID}{:host{background:${CARD};-webkit-backdrop-filter:none;backdrop-filter:none}}
-#in{--ha-card-background:transparent;--ha-card-border-width:0px;--ha-card-box-shadow:none;--ha-card-backdrop-filter:none;--ha-card-border-radius:20px;--ha-card-features-border-radius:10px;${TILE}}</style><div id="in"></div>`;
+${PANE}#in{--ha-card-background:transparent;--ha-card-border-width:0px;--ha-card-box-shadow:none;--ha-card-backdrop-filter:none;--ha-card-border-radius:20px;--ha-card-features-border-radius:10px;${TILE}}</style><div id="in"></div>`;
       }
       this._build(config);
     }
@@ -1885,6 +1893,70 @@ ${SOLID}{:host{background:${CARD};-webkit-backdrop-filter:none;backdrop-filter:n
     }
   }
   Glass.seen = new Set();
+
+  // ---------------------------------------------------------------- doorbell
+  // Someone rings: the camera of the doorbell stands at the top of Home for two minutes, or until you close it. The rest of the time the card takes no room.
+  class Bell extends HTMLElement {
+    get connectedWhileHidden() { return true; } // so it keeps listening
+    setConfig(config) { this._config = config; if (!this._key) this.hidden = true; this._look(); }
+    set hass(hass) { this._hass = hass; if (this._card) this._card.hass = hass; this._look(); }
+    get hass() { return this._hass; }
+    connectedCallback() { this._look(); }
+    disconnectedCallback() { clearTimeout(this._timer); this._clear(); }
+    getCardSize() { return this.hidden ? 0 : 5; }
+    // An event or a button has the time of the last press as its state. A sensor only counts from the moment it is on: after a restart "off" is new too.
+    _rang({ e }) {
+      const x = this._hass.states[e];
+      if (/^(event|button|input_button)\./.test(e)) {
+        const { event_type: type, event_types: types } = x?.attributes || {};
+        return types?.includes?.('ring') && type !== 'ring' ? 0 : Date.parse(x?.state) || 0;
+      }
+      if (x?.state === 'on') Bell.on[e] = Date.parse(x.last_changed) || 0;
+      return Bell.on[e] || 0;
+    }
+    _look() {
+      if (!this._hass || !this._config || !this.isConnected) return;
+      const now = Date.now();
+      const [last] = this._config.bells.map((x) => ({ ...x, at: this._rang(x) })).filter((x) => now - x.at < Bell.STAY && Bell.shut[x.e] !== x.at).sort((p, q) => q.at - p.at);
+      clearTimeout(this._timer);
+      // A large screen has a set of columns for every width. Only the one you see may open the camera.
+      const section = this.closest('hui-card')?.getRootNode().host;
+      if (!last || section?.checkVisibility?.() === false) return this._clear();
+      this._timer = setTimeout(() => this._look(), Math.min(Bell.STAY, last.at + Bell.STAY - now) + 50);
+      const key = `${last.e} ${last.at}`;
+      if (key !== this._key) { this._key = key; this._draw(last); }
+      return undefined;
+    }
+    _show(on) {
+      if (this.hidden !== on) return;
+      this.hidden = !on;
+      this.dispatchEvent(new CustomEvent('card-visibility-changed', { detail: { value: on }, bubbles: true, composed: true }));
+    }
+    // Without its card the camera stops sending.
+    _clear() { this._key = null; this._card = null; this.shadowRoot?.replaceChildren(); this._show(false); }
+    async _draw(x) {
+      const { title, close, lang, h24, motion } = this._config, key = this._key, name = this._hass.states[x.cam]?.attributes.friendly_name || '';
+      const root = this.shadowRoot || this.attachShadow({ mode: 'open' });
+      root.innerHTML = `<style>${PANE}:host([hidden]){display:none}
+${CSS}.row{padding:12px 14px;box-sizing:border-box}.nm{font-weight:600}
+button{position:relative;flex:0 0 32px;height:32px;border:0;border-radius:50%;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;background:var(--secondary-background-color);color:var(--secondary-text-color)}button::after{content:"";position:absolute;inset:-6px}button:focus-visible{outline:2px solid ${v('blue')};outline-offset:2px}
+#cam{--ha-card-border-radius:0px;--ha-card-border-width:0px;--ha-card-box-shadow:none;--ha-card-background:transparent;min-height:120px}</style><div class="row"><div class="ic" style="background:${mix(v('orange'), 18)}"><ha-icon icon="mdi:doorbell-video" style="color:${v('orange')}"></ha-icon></div><div class="tx" role="alert"><div class="nm"></div><div class="sb"></div></div><button><ha-icon icon="mdi:close" style="--mdc-icon-size:16px;display:flex"></ha-icon></button></div><div id="cam"></div>`;
+      root.querySelector('.nm').textContent = title;
+      root.querySelector('.sb').textContent = [name, new Intl.DateTimeFormat(lang, { hour: 'numeric', minute: '2-digit', hour12: !h24 }).format(x.at)].filter(Boolean).join(' · ');
+      const shut = root.querySelector('button');
+      shut.setAttribute('aria-label', close);
+      shut.addEventListener('click', () => { Bell.shut[x.e] = x.at; this._look(); });
+      this._show(true);
+      if (motion && !matchMedia('(prefers-reduced-motion: reduce)').matches) this.animate([{ opacity: 0, transform: 'translateY(-12px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.32,.72,0,1)' });
+      const make = (await window.loadCardHelpers()).createCardElement;
+      if (this._key !== key) return;
+      const el = make({ type: 'picture-entity', entity: x.cam, camera_view: 'live', show_state: false, show_name: false });
+      el.hass = this._hass;
+      root.getElementById('cam').replaceChildren(el);
+      this._card = el;
+    }
+  }
+  Bell.STAY = 120000; Bell.on = {}; Bell.shut = {};
 
   // ---------------------------------------------------------------- text that follows the clock
   class Time extends HTMLElement {
@@ -2038,6 +2110,10 @@ ${SOLID}{:host{background:${CARD};-webkit-backdrop-filter:none;backdrop-filter:n
     { name: 'modes', selector: { entity: { multiple: true, filter: { domain: ['input_boolean', 'switch', 'automation'] } } } },
     { name: 'people', selector: { entity: { multiple: true, filter: { domain: 'person' } } } },
     { name: 'cameras', selector: { entity: { multiple: true, reorder: true, filter: { domain: 'camera' } } } },
+    { name: 'doorbell', type: 'expandable', icon: 'mdi:doorbell-video', schema: [
+      { name: 'button', k: 'doorbell_button', selector: { entity: { filter: { domain: ['event', 'binary_sensor', 'button', 'input_button', 'input_boolean'] } } } },
+      { name: 'camera', k: 'doorbell_camera', selector: { entity: { filter: { domain: 'camera' } } } },
+    ] },
     { name: 'tabs', selector: { select: { multiple: true, reorder: true, options: [] } } },
     { name: 'room_tiles', selector: { number: { min: 0, max: 12, mode: 'box' } } },
     { name: 'area_order', selector: { area: { multiple: true } } },
@@ -2062,9 +2138,9 @@ ${SOLID}{:host{background:${CARD};-webkit-backdrop-filter:none;backdrop-filter:n
     { name: 'animations', default: true, selector: { boolean: {} } },
   ];
   const LABEL = {
-    en: { name: 'Name', weather_entity: 'Weather', indoor_entity: 'Indoor temperature', power_entity: 'Power from the grid now', solar_entity: 'Solar power now', battery_entity: 'Battery power now', price_entity: 'Electricity price', calendars: 'Calendars', todo: 'To-do lists', modes: 'Switches to show as modes under More', people: 'People', tabs: 'Tabs on the phone, three at most', cameras: 'Cameras', room_tiles: 'Number of room tiles', area_order: 'Rooms to show first, in this order', hide_areas: 'Rooms to hide', outdoor_areas: 'Outdoor areas: their lights don\'t count for "Lights on" and "All lights off"', hide: 'Entities to hide', hide_header: 'Start in kiosk mode: menu and sidebar hidden (needs Kiosk Mode)', kiosk_entity: 'Share the kiosk switch between devices through this helper', car: 'Electric car', car_battery: 'Battery of the car', car_range: 'Range', car_power: 'Power of the charger', car_plug: 'Plugged in', car_mode: 'Charging mode', car_target: 'Charge to', car_departure: 'Departure', car_start: 'Start of charging', car_end: 'End of charging', car_refresh: 'Button or script that refreshes the car', animations: 'Animations' },
-    nl: { name: 'Naam', weather_entity: 'Weer', indoor_entity: 'Binnentemperatuur', power_entity: 'Vermogen van het net nu', solar_entity: 'Vermogen van de zonnepanelen nu', battery_entity: 'Vermogen van de batterij nu', price_entity: 'Stroomprijs', calendars: 'Agenda\'s', todo: 'Takenlijsten', modes: 'Schakelaars die als modus onder Meer staan', people: 'Mensen', tabs: 'Tabs op de telefoon, hoogstens drie', cameras: 'Camera\'s', room_tiles: 'Aantal kamertegels', area_order: 'Ruimtes die vooraan staan, in deze volgorde', hide_areas: 'Ruimtes verbergen', outdoor_areas: 'Buiten: deze lampen tellen niet mee bij "Lampen aan" en "Alle lampen uit"', hide: 'Entiteiten verbergen', hide_header: 'Starten in kioskmodus: menu en zijbalk verborgen (vraagt Kiosk Mode)', kiosk_entity: 'Kioskschakelaar delen tussen apparaten via deze helper', car: 'Elektrische auto', car_battery: 'Accu van de auto', car_range: 'Bereik', car_power: 'Vermogen van de laadpaal', car_plug: 'Aangesloten', car_mode: 'Laadmodus', car_target: 'Laden tot', car_departure: 'Vertrek', car_start: 'Begin van het laden', car_end: 'Einde van het laden', car_refresh: 'Knop of script dat de auto ververst', animations: 'Animaties' },
-    de: { name: 'Name', weather_entity: 'Wetter', indoor_entity: 'Innentemperatur', power_entity: 'Leistung aus dem Netz jetzt', solar_entity: 'Solarleistung jetzt', battery_entity: 'Batterieleistung jetzt', price_entity: 'Strompreis', calendars: 'Kalender', todo: 'Aufgabenlisten', modes: 'Schalter, die unter Mehr als Modus erscheinen', people: 'Personen', tabs: 'Tabs auf dem Telefon, höchstens drei', cameras: 'Kameras', room_tiles: 'Anzahl der Raumkacheln', area_order: 'Räume, die zuerst kommen, in dieser Reihenfolge', hide_areas: 'Räume ausblenden', outdoor_areas: 'Außenbereiche: Ihre Lampen zählen nicht bei "Lampen an" und "Alle Lampen aus"', hide: 'Entitäten ausblenden', hide_header: 'Im Kioskmodus starten: Menü und Seitenleiste ausgeblendet (braucht Kiosk Mode)', kiosk_entity: 'Kioskschalter über diesen Helfer zwischen Geräten teilen', car: 'Elektroauto', car_battery: 'Akku des Autos', car_range: 'Reichweite', car_power: 'Leistung der Wallbox', car_plug: 'Angeschlossen', car_mode: 'Lademodus', car_target: 'Laden bis', car_departure: 'Abfahrt', car_start: 'Beginn des Ladens', car_end: 'Ende des Ladens', car_refresh: 'Taste oder Skript, das das Auto aktualisiert', animations: 'Animationen' },
+    en: { name: 'Name', weather_entity: 'Weather', indoor_entity: 'Indoor temperature', power_entity: 'Power from the grid now', solar_entity: 'Solar power now', battery_entity: 'Battery power now', price_entity: 'Electricity price', calendars: 'Calendars', todo: 'To-do lists', modes: 'Switches to show as modes under More', people: 'People', tabs: 'Tabs on the phone, three at most', cameras: 'Cameras', doorbell: 'Doorbell', doorbell_button: 'Doorbell, if Elstar doesn\'t find it', doorbell_camera: 'Camera to show when it rings', room_tiles: 'Number of room tiles', area_order: 'Rooms to show first, in this order', hide_areas: 'Rooms to hide', outdoor_areas: 'Outdoor areas: their lights don\'t count for "Lights on" and "All lights off"', hide: 'Entities to hide', hide_header: 'Start in kiosk mode: menu and sidebar hidden (needs Kiosk Mode)', kiosk_entity: 'Share the kiosk switch between devices through this helper', car: 'Electric car', car_battery: 'Battery of the car', car_range: 'Range', car_power: 'Power of the charger', car_plug: 'Plugged in', car_mode: 'Charging mode', car_target: 'Charge to', car_departure: 'Departure', car_start: 'Start of charging', car_end: 'End of charging', car_refresh: 'Button or script that refreshes the car', animations: 'Animations' },
+    nl: { name: 'Naam', weather_entity: 'Weer', indoor_entity: 'Binnentemperatuur', power_entity: 'Vermogen van het net nu', solar_entity: 'Vermogen van de zonnepanelen nu', battery_entity: 'Vermogen van de batterij nu', price_entity: 'Stroomprijs', calendars: 'Agenda\'s', todo: 'Takenlijsten', modes: 'Schakelaars die als modus onder Meer staan', people: 'Mensen', tabs: 'Tabs op de telefoon, hoogstens drie', cameras: 'Camera\'s', doorbell: 'Deurbel', doorbell_button: 'Deurbel, als Elstar die niet vindt', doorbell_camera: 'Camera die je ziet bij aanbellen', room_tiles: 'Aantal kamertegels', area_order: 'Ruimtes die vooraan staan, in deze volgorde', hide_areas: 'Ruimtes verbergen', outdoor_areas: 'Buiten: deze lampen tellen niet mee bij "Lampen aan" en "Alle lampen uit"', hide: 'Entiteiten verbergen', hide_header: 'Starten in kioskmodus: menu en zijbalk verborgen (vraagt Kiosk Mode)', kiosk_entity: 'Kioskschakelaar delen tussen apparaten via deze helper', car: 'Elektrische auto', car_battery: 'Accu van de auto', car_range: 'Bereik', car_power: 'Vermogen van de laadpaal', car_plug: 'Aangesloten', car_mode: 'Laadmodus', car_target: 'Laden tot', car_departure: 'Vertrek', car_start: 'Begin van het laden', car_end: 'Einde van het laden', car_refresh: 'Knop of script dat de auto ververst', animations: 'Animaties' },
+    de: { name: 'Name', weather_entity: 'Wetter', indoor_entity: 'Innentemperatur', power_entity: 'Leistung aus dem Netz jetzt', solar_entity: 'Solarleistung jetzt', battery_entity: 'Batterieleistung jetzt', price_entity: 'Strompreis', calendars: 'Kalender', todo: 'Aufgabenlisten', modes: 'Schalter, die unter Mehr als Modus erscheinen', people: 'Personen', tabs: 'Tabs auf dem Telefon, höchstens drei', cameras: 'Kameras', doorbell: 'Türklingel', doorbell_button: 'Türklingel, falls Elstar sie nicht findet', doorbell_camera: 'Kamera, die beim Klingeln erscheint', room_tiles: 'Anzahl der Raumkacheln', area_order: 'Räume, die zuerst kommen, in dieser Reihenfolge', hide_areas: 'Räume ausblenden', outdoor_areas: 'Außenbereiche: Ihre Lampen zählen nicht bei "Lampen an" und "Alle Lampen aus"', hide: 'Entitäten ausblenden', hide_header: 'Im Kioskmodus starten: Menü und Seitenleiste ausgeblendet (braucht Kiosk Mode)', kiosk_entity: 'Kioskschalter über diesen Helfer zwischen Geräten teilen', car: 'Elektroauto', car_battery: 'Akku des Autos', car_range: 'Reichweite', car_power: 'Leistung der Wallbox', car_plug: 'Angeschlossen', car_mode: 'Lademodus', car_target: 'Laden bis', car_departure: 'Abfahrt', car_start: 'Beginn des Ladens', car_end: 'Ende des Ladens', car_refresh: 'Taste oder Skript, das das Auto aktualisiert', animations: 'Animationen' },
   };
   const HELP = {
     en: { tabs: 'Between Home and More, which always stay. Anything not in the bar is a row under More.' },
@@ -2082,9 +2158,10 @@ ${SOLID}{:host{background:${CARD};-webkit-backdrop-filter:none;backdrop-filter:n
           e.stopPropagation();
           const next = { ...this._config, ...e.detail.value };
           for (const k of Object.keys(next)) if (next[k] === '' || next[k] == null || (k !== 'tabs' && Array.isArray(next[k]) && !next[k].length)) delete next[k];
-          if (next.car) {
-            next.car = Object.fromEntries(Object.entries(next.car).filter(([, x]) => x));
-            if (!Object.keys(next.car).length) delete next.car;
+          for (const k of ['car', 'doorbell']) {
+            if (!next[k]) continue;
+            next[k] = Object.fromEntries(Object.entries(next[k]).filter(([, x]) => x));
+            if (!Object.keys(next[k]).length) delete next[k];
           }
           if (String(next.tabs) === String(TABS)) delete next.tabs;
           if (next.animations === true) delete next.animations;
@@ -2104,6 +2181,7 @@ ${SOLID}{:host{background:${CARD};-webkit-backdrop-filter:none;backdrop-filter:n
   const define = (tag, cls) => { if (!customElements.get(tag)) customElements.define(tag, cls); };
   if (!customElements.get(`${ID}-strategy-editor`)) { startHold(); startMotion(); startActions(); startSidebar(); startKeys(); }
   define(`${ID}-glass`, Glass);
+  define(`${ID}-bell`, Bell);
   define(`${ID}-agenda`, Agenda);
   define(`${ID}-time`, Time);
   define(`${ID}-strategy-editor`, Editor);

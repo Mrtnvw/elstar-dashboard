@@ -6,6 +6,7 @@ New:
 
 - You choose the tabs at the bottom of the phone version. Home and More stay, the three in between are up to you, in your own order. Anything else is a row under More. Without a choice the bar stays as it was. Thanks to MarkdeBruijn80 for the idea ([#5](https://github.com/Mrtnvw/elstar-dashboard/pull/5)).
 - Choose your cameras in the settings and they get a view of their own, on a phone and on a large screen. A camera that belongs to an area is also in the pop-up of that room, without a setting ([#6](https://github.com/Mrtnvw/elstar-dashboard/issues/6)).
+- When someone rings the doorbell, its camera appears at the top of the home view for two minutes, or until you close it. Elstar finds the doorbell by itself when Home Assistant knows it as one, and you can also choose a button and a camera in the settings.
 - On a phone, your own views from `extra_views` are a row under More or a tab, and they have the tab bar. In kiosk mode you couldn't reach them.
 
 ## 0.2.1

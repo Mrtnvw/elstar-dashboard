@@ -168,6 +168,7 @@ Onder **Meer > Dashboard instellen** pas je het dashboard aan zonder code. Alles
 | Schakelaars die als modus onder Meer staan | `modes` | geen |
 | Mensen | `people` | iedereen met een gevolgd apparaat |
 | Camera's | `cameras` | geen |
+| Deurbel | `doorbell` | vindt Elstar zelf, zie [hieronder](#deurbel) |
 | Tabs op de telefoon, hoogstens drie | `tabs` | Energie, Klimaat en Agenda |
 | Aantal kamertegels | `room_tiles` | 4 |
 | Ruimtes die vooraan staan | `area_order` | op verdieping, dan op naam |
@@ -192,6 +193,20 @@ strategy:
   type: custom:elstar
   cameras: [camera.voordeur, camera.tuin]
   tabs: [cameras, energy, calendar]     # ook: climate, of het path van je eigen scherm
+```
+
+### Deurbel
+
+Als er iemand aanbelt, verschijnt de camera van de deurbel bovenaan het thuisscherm, met livebeeld. Na twee minuten gaat hij weg, of eerder als je op het kruisje tikt. Je ziet hem alleen als het thuisscherm open is: het is geen melding.
+
+Elstar vindt de deurbel zelf als Home Assistant hem als deurbel kent en de camera bij hetzelfde apparaat hoort, zoals bij Ring, Nest, DoorBird en Reolink. Heb je een losse knop en camera? Kies ze allebei onder **Deurbel** in de instellingen.
+
+```yaml
+strategy:
+  type: custom:elstar
+  doorbell:
+    button: binary_sensor.deurbel   # of een event, knop of schakelaar
+    camera: camera.voordeur
 ```
 
 ### Kioskmodus

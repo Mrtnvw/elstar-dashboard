@@ -280,6 +280,10 @@ One subject, the last 24 hours. The main line is smooth and 2.5 px with a soft g
 
 Floats 12 px from the edges and is at most 516 px wide. The current tab has a pill of 9% text colour and a blue icon. Five tabs at most: Home first, More last and three in between that people choose themselves. A view that isn't in the bar is a row at the top of More, and More is then the current tab.
 
+### Doorbell
+
+The only card that comes and goes by itself. It stands above everything else on Home while someone is at the door: an orange circle with a doorbell, "Someone is at the door", the name of the camera with the time, a 32 px cross and the live picture below it. It drops in from 12 px above in 0.32 s and leaves after two minutes. A screen reader reads it out at once.
+
 ### Sidebar and weather card
 
 ![Sidebar](images/sidebar.webp)
