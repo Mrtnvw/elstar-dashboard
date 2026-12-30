@@ -173,6 +173,8 @@ Under **More > Dashboard settings** you change the dashboard without any code. E
 | To-do lists | `todo` | all of them |
 | Switches to show as modes under More | `modes` | none |
 | People | `people` | everyone with a tracked device |
+| Cameras | `cameras` | none |
+| Tabs on the phone, three at most | `tabs` | Energy, Climate and Calendar |
 | Number of room tiles | `room_tiles` | 4 |
 | Rooms to show first | `area_order` | by floor, then by name |
 | Rooms to hide | `hide_areas` | none |
@@ -182,6 +184,19 @@ Under **More > Dashboard settings** you change the dashboard without any code. E
 | Share the kiosk switch between devices | `kiosk_entity` | each device has its own |
 | Electric car | `car` | not shown, see [below](#your-electric-car) |
 | Animations | `animations` | on |
+
+### Tab bar and cameras
+
+On a phone, Home and More are always in the bar at the bottom. You choose the three tabs in between: drag them into the order you want, remove them with the cross and add others. Anything not in the bar is a row under More. The choice counts for everyone who uses the dashboard.
+
+Choose your cameras under **Cameras** and they get a view of their own. You can then pick that view as a tab. Views you add yourself through `extra_views` can be a tab too, if they have a `path` of letters, digits and dashes. A view of the type `panel` can't.
+
+```yaml
+strategy:
+  type: custom:elstar
+  cameras: [camera.front_door, camera.garden]
+  tabs: [cameras, energy, calendar]     # also: climate, or the path of your own view
+```
 
 ### Kiosk mode
 
@@ -226,7 +241,7 @@ strategy:
         c: |
           [[[ const h = variables.h;
               return h.row('mdi:washing-machine', h.C.blue, 'Washing machine', entity.state, '', false); ]]]
-  extra_views:              # shown after the built-in views
+  extra_views:              # on a phone also a row under More, or a tab
     - title: Garden
       path: garden
       cards: []

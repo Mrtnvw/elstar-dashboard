@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+New:
+
+- You choose the tabs at the bottom of the phone version. Home and More stay, the three in between are up to you, in your own order. Anything else is a row under More. Without a choice the bar stays as it was. Thanks to MarkdeBruijn80 for the idea ([#5](https://github.com/Mrtnvw/elstar-dashboard/pull/5)).
+- Choose your cameras in the settings and they get a view of their own, on a phone and on a large screen.
+- On a phone, your own views from `extra_views` are a row under More or a tab, and they have the tab bar. In kiosk mode you couldn't reach them.
+
 ## 0.2.1
 
 New:

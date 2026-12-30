@@ -167,6 +167,8 @@ Onder **Meer > Dashboard instellen** pas je het dashboard aan zonder code. Alles
 | Takenlijsten | `todo` | allemaal |
 | Schakelaars die als modus onder Meer staan | `modes` | geen |
 | Mensen | `people` | iedereen met een gevolgd apparaat |
+| Camera's | `cameras` | geen |
+| Tabs op de telefoon, hoogstens drie | `tabs` | Energie, Klimaat en Agenda |
 | Aantal kamertegels | `room_tiles` | 4 |
 | Ruimtes die vooraan staan | `area_order` | op verdieping, dan op naam |
 | Ruimtes verbergen | `hide_areas` | geen |
@@ -176,6 +178,19 @@ Onder **Meer > Dashboard instellen** pas je het dashboard aan zonder code. Alles
 | Kioskschakelaar delen tussen apparaten | `kiosk_entity` | elk apparaat heeft zijn eigen |
 | Elektrische auto | `car` | niet getoond, zie [hieronder](#je-elektrische-auto) |
 | Animaties | `animations` | aan |
+
+### Menubalk en camera's
+
+Op een telefoon staan Thuis en Meer altijd in de balk onderaan. De drie tabs daartussen kies je zelf: sleep ze in de volgorde die je wilt, haal ze weg met het kruisje en voeg andere toe. Wat niet in de balk staat, is een rij onder Meer. De keuze geldt voor iedereen die het dashboard gebruikt.
+
+Kies je camera's onder **Camera's** en ze krijgen een eigen scherm. Dat scherm kun je daarna als tab kiezen. Schermen die je zelf toevoegt met `extra_views` kunnen ook een tab zijn, als ze een `path` hebben van letters, cijfers en streepjes. Een scherm van het type `panel` kan dat niet.
+
+```yaml
+strategy:
+  type: custom:elstar
+  cameras: [camera.voordeur, camera.tuin]
+  tabs: [cameras, energy, calendar]     # ook: climate, of het path van je eigen scherm
+```
 
 ### Kioskmodus
 
@@ -220,7 +235,7 @@ strategy:
         c: |
           [[[ const h = variables.h;
               return h.row('mdi:washing-machine', h.C.blue, 'Wasmachine', entity.state, '', false); ]]]
-  extra_views:              # na de ingebouwde schermen
+  extra_views:              # op een telefoon ook een rij onder Meer, of een tab
     - title: Tuin
       path: garden
       cards: []
