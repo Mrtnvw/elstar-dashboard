@@ -183,7 +183,9 @@ Onder **Meer > Dashboard instellen** pas je het dashboard aan zonder code. Alles
 
 Op een telefoon staan Thuis en Meer altijd in de balk onderaan. De drie tabs daartussen kies je zelf: sleep ze in de volgorde die je wilt, haal ze weg met het kruisje en voeg andere toe. Wat niet in de balk staat, is een rij onder Meer. De keuze geldt voor iedereen die het dashboard gebruikt.
 
-Kies je camera's onder **Camera's** en ze krijgen een eigen scherm. Dat scherm kun je daarna als tab kiezen. Schermen die je zelf toevoegt met `extra_views` kunnen ook een tab zijn, als ze een `path` hebben van letters, cijfers en streepjes. Een scherm van het type `panel` kan dat niet.
+Een camera die bij een ruimte hoort, staat vanzelf in de pop-up van die kamer. Het beeld laadt alleen als de pop-up open is. Wil je dat niet? Zet de camera bij **Entiteiten verbergen**.
+
+Kies je camera's onder **Camera's** en ze krijgen ook een eigen scherm. Dat scherm kun je daarna als tab kiezen. Schermen die je zelf toevoegt met `extra_views` kunnen ook een tab zijn, als ze een `path` hebben van letters, cijfers en streepjes. Een scherm van het type `panel` kan dat niet.
 
 ```yaml
 strategy:

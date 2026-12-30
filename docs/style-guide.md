@@ -29,7 +29,7 @@ The dashboard **Elstar** shows the phone version on a small screen and the large
 
 **Order of the home view:** greeting, people, three key figures, what is on now, status, climate, calendar, rooms. On a large screen the people move to the sidebar, and a weather card takes their place.
 
-**Order in a room:** title with the key figures, scenes, climate and openings, lights, covers, media, devices, automations. What you use most is at the top.
+**Order in a room:** title with the key figures, scenes, cameras, climate and openings, lights, covers, media, devices, automations. What you use most is at the top.
 
 **Columns.** Home Assistant adds a column for every 320 px. Elstar follows those same widths, so no empty column is left over:
 

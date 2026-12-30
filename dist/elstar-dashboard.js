@@ -358,9 +358,9 @@ ${FORCED}{.sw{box-sizing:border-box;border:1px solid ButtonText}.sw div{top:1px;
         temp: x.temperature_entity_id || sensor('temperature') || climate[0],
         hum: x.humidity_entity_id || sensor('humidity'), co2: sensor('carbon_dioxide'),
         covers: dom(e, 'cover'), fans: dom(e, 'fan'), media: dom(e, 'media_player'), scenes: dom(e, 'scene'),
-        switches: [...dom(e, 'switch'), ...dom(e, 'input_boolean')], automations: dom(e, 'automation'), locks: dom(e, 'lock'), openings: dom(e, 'binary_sensor').filter((id) => OPENING.includes(dc(id))),
+        switches: [...dom(e, 'switch'), ...dom(e, 'input_boolean')], automations: dom(e, 'automation'), locks: dom(e, 'lock'), cameras: dom(e, 'camera'), openings: dom(e, 'binary_sensor').filter((id) => OPENING.includes(dc(id))),
       };
-    }).filter((x) => x.lights.length || x.temp || x.climate.length || x.covers.length || x.fans.length || x.media.length || x.switches.length || x.locks.length || x.openings.length);
+    }).filter((x) => x.lights.length || x.temp || x.climate.length || x.covers.length || x.fans.length || x.media.length || x.switches.length || x.locks.length || x.openings.length || x.cameras.length);
 
     const order = cfg.area_order || [];
     const floor = (x) => hass.floors?.[x.floor]?.level ?? 0;
@@ -729,6 +729,7 @@ ${FORCED}{.bubble-pop-up-background{box-sizing:border-box;border:1px solid Canva
   const tile = (entity, more = {}) => ({ type: 'tile', entity, grid_options: { columns: 'full' }, ...(SWITCHES.includes(entity.split('.')[0]) ? {} : { icon_tap_action: more.tap_action || { action: 'more-info' } }), ...more });
   const pair = (list) => (list.length ? [{ type: 'grid', columns: 2, square: false, cards: list, grid_options: { columns: 'full' } }] : []);
 
+  const cameraCard = (e, name) => glass({ type: 'picture-entity', entity: e, camera_view: 'auto', show_state: false, ...(name ? { name } : {}) });
   const roomPopup = (c, x) => {
     const { hass, t, desktop } = c, st = (id) => hass.states[id]?.attributes || {};
     const cap = (k) => caption(t[k]);
@@ -762,6 +763,7 @@ ${FORCED}{.bubble-pop-up-background{box-sizing:border-box;border:1px solid Canva
         custom_fields: Object.fromEntries(pills.map((card, i) => [`p${i}`, { card }])),
       });
     }
+    if (x.cameras.length) cards.push(cap('cameras'), ...x.cameras.map((id) => cameraCard(id, short(id))));
     if (x.climate.length || x.temp || sens.length || x.fans.length) {
       cards.push(cap('climate'), ...x.climate.map((id) => tile(id, { name: short(id), features: [{ type: 'target-temperature' }], features_position: st(id).target_temp_low != null ? 'bottom' : 'inline' })));
       if (sens.length) {
@@ -1117,7 +1119,7 @@ ${FORCED}{.bubble-pop-up-background{box-sizing:border-box;border:1px solid Canva
     },
     cameras: (c) => { // one below the other on a phone, side by side on a large screen
       const out = Array.from({ length: c.desktop ? Math.min(3, c.cams.length) : 1 }, () => []);
-      c.cams.forEach((e, i) => out[i % out.length].push(glass({ type: 'picture-entity', entity: e, camera_view: 'auto', show_state: false })));
+      c.cams.forEach((e, i) => out[i % out.length].push(cameraCard(e)));
       out[0].unshift(title(c, 'cameras'));
       return out;
     },

@@ -189,7 +189,9 @@ Under **More > Dashboard settings** you change the dashboard without any code. E
 
 On a phone, Home and More are always in the bar at the bottom. You choose the three tabs in between: drag them into the order you want, remove them with the cross and add others. Anything not in the bar is a row under More. The choice counts for everyone who uses the dashboard.
 
-Choose your cameras under **Cameras** and they get a view of their own. You can then pick that view as a tab. Views you add yourself through `extra_views` can be a tab too, if they have a `path` of letters, digits and dashes. A view of the type `panel` can't.
+A camera that belongs to an area is in the pop-up of that room by itself. The picture only loads while the pop-up is open. Don't want it there? Add the camera to **Entities to hide**.
+
+Choose your cameras under **Cameras** and they get a view of their own too. You can then pick that view as a tab. Views you add yourself through `extra_views` can be a tab too, if they have a `path` of letters, digits and dashes. A view of the type `panel` can't.
 
 ```yaml
 strategy:
