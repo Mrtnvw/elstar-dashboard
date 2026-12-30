@@ -4,16 +4,13 @@
 
 [English](README.md) · **Nederlands**
 
+<img src="images/elstar.webp" alt="Een bureau met Elstar op een beeldscherm en een telefoon, half in de avond en half overdag. Tekst: Elstar, een dashboard voor Home Assistant geïnspireerd op glas. Gemaakt voor telefoon en desktop">
+
 Een dashboard voor Home Assistant in glasstijl. Het bouwt zichzelf op uit de ruimtes en apparaten die je al hebt, met een versie voor je telefoon en een voor een groot scherm.
 
 [![Elstar installeren](images/installeren.svg)](#installeren)
 
 Je opent vier links en voegt daarna het dashboard toe. Je hoeft geen code te schrijven.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/hero-dark.webp">
-  <img src="images/hero-light.webp" alt="Elstar Desktop op een groot scherm met Elstar Mobile ernaast">
-</picture>
 
 - Elstar maakt de pagina's voor kamers, lampen, klimaat, energie en agenda op basis van je ruimtes. Je hoeft geen YAML te kopiëren en geen entiteiten op te zoeken.
 - De kaarten tonen hoe het ervoor staat. Je tikt op een kaart voor de bediening.
@@ -98,6 +95,11 @@ De telefoonversie is één kolom die je met je duim bedient. De grote versie hee
 Het dashboard wordt opnieuw opgebouwd elke keer dat je het opent, dus een nieuwe lamp verschijnt vanzelf. Je instellingen staan in je eigen Home Assistant en een update overschrijft ze niet.
 
 ## Wat je ziet
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/hero-dark.webp">
+  <img src="images/hero-light.webp" alt="Elstar Desktop op een groot scherm met Elstar Mobile ernaast">
+</picture>
 
 ![Elstar Mobile in licht: thuis, een kamer, energie en klimaat](images/phone-light.webp)
 

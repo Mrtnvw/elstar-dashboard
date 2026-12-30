@@ -6,6 +6,8 @@
 **English** · [Nederlands](README.nl.md)
 <!-- ha-marketplace:exclude-end -->
 
+<img src="images/elstar.webp" alt="A desk with Elstar on a monitor and on a phone, half in the evening and half by day. Text: Elstar, a glass-inspired dashboard for Home Assistant. Made for phone and desktop">
+
 A dashboard for Home Assistant in a glass style. It builds itself from the areas and devices you already have, with one version for your phone and one for a large screen.
 
 <!-- ha-marketplace:exclude-start -->
@@ -13,11 +15,6 @@ A dashboard for Home Assistant in a glass style. It builds itself from the areas
 
 You open four links and then add the dashboard. There is no code to write.
 <!-- ha-marketplace:exclude-end -->
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/hero-dark.webp">
-  <img src="images/hero-light.webp" alt="Elstar Desktop on a large screen with Elstar Mobile next to it">
-</picture>
 
 - Elstar makes the pages for rooms, lights, climate, energy and calendar from your areas. You don't copy YAML or look up entity names.
 - The cards show how things are. You tap a card to get the controls.
@@ -104,6 +101,11 @@ The phone version is one column that you can use with one thumb. The large versi
 The dashboard is built again every time you open it, so a new lamp appears by itself. Your settings are kept in your own Home Assistant, and an update doesn't overwrite them.
 
 ## What you see
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/hero-dark.webp">
+  <img src="images/hero-light.webp" alt="Elstar Desktop on a large screen with Elstar Mobile next to it">
+</picture>
 
 ![Elstar Mobile in light: home, a room, energy and climate](images/phone-light.webp)
 
