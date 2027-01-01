@@ -29,7 +29,7 @@
       status: 'Status', safety: 'Safety', openings: 'Doors and windows', batteries: 'Low batteries', low: 'low', none: 'Nothing here',
       heating: 'heating', cooling: 'cooling', idle: 'idle', off: 'off', target: 'target', scenes: 'Scenes', covers: 'Covers',
       devices: 'Devices', media: 'Media', views: 'Views', people: 'People', settings: 'Settings',
-      automations: 'Automations', updates: 'Updates', updates_none: 'Everything is up to date', updates_n: 'updates available', updating: 'Updating', finishing: 'Finishing up', restart_due: 'Restart needed', reboot_due: 'Device restart needed', restart_for: 'Restart needed for {x}',
+      automations: 'Automations', updates: 'Updates', updates_none: 'Everything is up to date', updates_n: 'updates available', updating: 'Updating', finishing: 'Finishing up', restart_due: 'Restart needed', reboot_due: 'Device restart needed', repair_1: 'Open repair', repairs_n: 'open repairs', restart_for: 'Restart needed for {x}',
       update_1: 'update available', about: 'About', now: 'Now', sunrise: 'sunrise', sunset: 'sunset', closed: 'closed',
       temperature: 'Temperature', humidity: 'Humidity', humidity_in: 'humidity', on: 'on', room_temps: 'Temperature per room', other_rooms: 'Other rooms', turn_off_all: 'All lights off',
       turn_off_confirm: 'Turn off every light in the house?',
@@ -61,7 +61,7 @@
       status: 'Status', safety: 'Veiligheid', openings: 'Deuren en ramen', batteries: 'Lege batterijen', low: 'leeg', none: 'Niets te melden',
       heating: 'verwarmt', cooling: 'koelt', idle: 'in rust', off: 'uit', target: 'doel', scenes: 'Scènes', covers: 'Raambekleding',
       devices: 'Apparaten', media: 'Media', views: 'Weergaven', people: 'Mensen', settings: 'Instellingen',
-      automations: 'Automatiseringen', updates: 'Updates', updates_none: 'Alles is bijgewerkt', updates_n: 'updates beschikbaar', updating: 'Bezig met updaten', finishing: 'Bezig met afronden', restart_due: 'Herstart nodig', reboot_due: 'Apparaat herstarten nodig', restart_for: 'Herstart nodig voor {x}',
+      automations: 'Automatiseringen', updates: 'Updates', updates_none: 'Alles is bijgewerkt', updates_n: 'updates beschikbaar', updating: 'Bezig met updaten', finishing: 'Bezig met afronden', restart_due: 'Herstart nodig', reboot_due: 'Apparaat herstarten nodig', repair_1: 'Openstaande reparatie', repairs_n: 'openstaande reparaties', restart_for: 'Herstart nodig voor {x}',
       update_1: 'update beschikbaar', about: 'Over', now: 'Nu', sunrise: 'zon op', sunset: 'zon onder', closed: 'dicht',
       temperature: 'Temperatuur', humidity: 'Luchtvochtigheid', humidity_in: 'luchtvochtigheid', on: 'aan', room_temps: 'Temperatuur per ruimte', other_rooms: 'Andere ruimtes', turn_off_all: 'Alle lampen uit',
       turn_off_confirm: 'Alle lampen in huis uitzetten?',
@@ -93,7 +93,7 @@
       status: 'Status', safety: 'Sicherheit', openings: 'Türen und Fenster', batteries: 'Schwache Batterien', low: 'schwach', none: 'Nichts zu melden',
       heating: 'heizt', cooling: 'kühlt', idle: 'in Ruhe', off: 'aus', target: 'Soll', scenes: 'Szenen', covers: 'Vorhänge und Rollläden',
       devices: 'Geräte', media: 'Medien', views: 'Ansichten', people: 'Personen', settings: 'Einstellungen',
-      automations: 'Automationen', updates: 'Updates', updates_none: 'Alles ist aktuell', updates_n: 'Updates verfügbar', updating: 'Wird aktualisiert', finishing: 'Wird abgeschlossen', restart_due: 'Neustart nötig', reboot_due: 'Geräteneustart nötig', restart_for: 'Neustart nötig für {x}',
+      automations: 'Automationen', updates: 'Updates', updates_none: 'Alles ist aktuell', updates_n: 'Updates verfügbar', updating: 'Wird aktualisiert', finishing: 'Wird abgeschlossen', restart_due: 'Neustart nötig', reboot_due: 'Geräteneustart nötig', repair_1: 'Offene Reparatur', repairs_n: 'offene Reparaturen', restart_for: 'Neustart nötig für {x}',
       update_1: 'Update verfügbar', about: 'Über', now: 'Jetzt', sunrise: 'Sonnenaufgang', sunset: 'Sonnenuntergang', closed: 'geschlossen',
       temperature: 'Temperatur', humidity: 'Luftfeuchtigkeit', humidity_in: 'Luftfeuchtigkeit', on: 'an', room_temps: 'Temperatur je Raum', other_rooms: 'Andere Räume', turn_off_all: 'Alle Lampen aus',
       turn_off_confirm: 'Alle Lampen im Haus ausschalten?',
@@ -240,8 +240,10 @@ ${FORCED}{.sw{box-sizing:border-box;border:1px solid ButtonText}.sw div{top:1px;
     const due = () => window.elstarRestart || [];
     // After an update of the operating system the whole device has to restart, not only Home Assistant.
     const boot = () => !!window.elstarReboot;
+    // The other repairs of Home Assistant: { title, bad }.
+    const repairs = () => window.elstarRepairs || [];
     const pic = (e, size) => { const p = a(e, 'entity_picture'); return p ? `<img src="${esc(p)}" alt="" style="width:${size}px;height:${size}px;border-radius:50%;object-fit:cover;display:block">` : `<div style="width:${size}px;height:${size}px;border-radius:50%;background:${C.indigo};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600">${esc(name(e)[0])}</div>`; };
-    return { s, a, ok, n, on, open, low, charge, esc, num, deg, watt, pw, cap, day, hm, clock, today, part, steps, C, ic, chev, row, sw, swrow, date, days, ago, name, pic, release, versions, updating, progress, due, boot };
+    return { s, a, ok, n, on, open, low, charge, esc, num, deg, watt, pw, cap, day, hm, clock, today, part, steps, C, ic, chev, row, sw, swrow, date, days, ago, name, pic, release, versions, updating, progress, due, boot, repairs };
   };
 
   // Turns a function into a button-card JS template. The function only sees its arguments.
@@ -348,7 +350,7 @@ ${FORCED}{.sw{box-sizing:border-box;border:1px solid ButtonText}.sw div{top:1px;
     const row = restartRow({ ...t, restart_ask: t.reboot_ask, hold: { ...t.hold, busy: t.reboot_busy } }, motion, name);
     return { ...row, [`${ID}_hold`]: { ...row[`${ID}_hold`], device: true }, tap_action: { ...row.tap_action, perform_action: 'hassio.host_reboot' } };
   };
-  const DUE = '(variables.h.due().length && !variables.h.boot())', BOOT = 'variables.h.boot()';
+  const DUE = '(variables.h.due().length && !variables.h.boot())', BOOT = 'variables.h.boot()', REPAIRS = 'variables.h.repairs().length';
   const when = (x) => `[[[ return ${x} ? 'block' : 'none'; ]]]`;
 
   // ---------------------------------------------------------------- reading the home
@@ -501,7 +503,7 @@ ${FORCED}{.sw{box-sizing:border-box;border:1px solid ButtonText}.sw div{top:1px;
     return later.length ? h.steps([now, ...later].map((at) => [at, make(at)])) : make(now);
   }, { w: home.placed([...home.danger, ...home.openings, ...home.batteries]), danger: home.danger, openings: home.openings, garage: home.garage, batteries: home.batteries, low: 20, t: { low: t.low, ok: t.ok, ok_sub: t.ok_sub, open_one: t.open_one, open_many: t.open_many, offline: t.offline, detectors: t.detectors, maintenance: t.maintenance, more_n: t.more_n } },
   { tap_action: pop(`${ID}-status`) });
-  // For administrators, with rows under the maintenance line: the updates that are waiting, and a restart when one needs it.
+  // For administrators, with rows under the maintenance line: the updates that are waiting, the repairs, and a restart when one needs it.
   const status = (home, t, admin, motion) => {
     const box = statusCard(home, t);
     if (!admin) return box;
@@ -517,10 +519,10 @@ ${FORCED}{.sw{box-sizing:border-box;border:1px solid ButtonText}.sw div{top:1px;
     return {
       ...box, [`${ID}_due`]: true,
       styles: {
-        grid: css({ 'grid-template-areas': '"c" "up" "rs" "rb"', 'grid-template-rows': 'auto auto auto auto' }),
-        custom_fields: { up: place(NEWS, 'true', `!${DUE} && !${BOOT}`), rs: place(DUE, `!${NEWS}`, 'true'), rb: place(BOOT, `!${NEWS}`, 'true') },
+        grid: css({ 'grid-template-areas': '"c" "up" "rp" "rs" "rb"', 'grid-template-rows': 'repeat(5, auto)' }),
+        custom_fields: { up: place(NEWS, 'true', `!${REPAIRS} && !${DUE} && !${BOOT}`), rp: place(REPAIRS, `!${NEWS}`, `!${DUE} && !${BOOT}`), rs: place(DUE, `!${NEWS} && !${REPAIRS}`, 'true'), rb: place(BOOT, `!${NEWS} && !${REPAIRS}`, 'true') },
       },
-      custom_fields: { ...box.custom_fields, up: row(news), rs: row(restartRow(t, motion, t.restart_due)), rb: row(rebootRow(t, motion, t.reboot_due)) },
+      custom_fields: { ...box.custom_fields, up: row(news), rp: row(repairsRow(t)), rs: row(restartRow(t, motion, t.restart_due)), rb: row(rebootRow(t, motion, t.reboot_due)) },
     };
   };
 
@@ -842,6 +844,11 @@ ${BOOK}{.bubble-pop-up{translate:none;inset-inline-start:auto!important;left:${H
       return `<div style="padding:6px 0">${r}</div>`;
     }).join('');
   };
+  // Home Assistant explains a repair, and lets you ignore it, on its own page.
+  const repairsRow = (t) => ({ ...rowOf((h, d) => {
+    const l = h.repairs();
+    return l.length ? h.row('mdi:wrench', l.some((x) => x.bad) ? h.C.red : h.C.orange, l.length === 1 ? d.one : `${l.length} ${d.many}`, l.map((x) => x.title).join(', '), '', true) : '';
+  }, { one: t.repair_1, many: t.repairs_n }, { action: 'navigate', navigation_path: '/config/repairs' }), [`${ID}_due`]: true });
   const systemRows = (home, t) => [
     ...(home.backup ? [rowOf((h, d) => { const x = h.date(h.s(d.e)), late = !x || Date.now() - x > 3 * 864e5; return h.row('mdi:backup-restore', late ? h.C.orange : h.C.green, d.t.backup, x ? '' : d.t.no_backup, x ? h.ago(x) : '', false); }, { e: home.backup, t: { backup: t.backup, no_backup: t.no_backup } }, { action: 'navigate', navigation_path: '/config/backup' })] : []),
     rowOf((h, d) => {
@@ -855,7 +862,7 @@ ${BOOK}{.bubble-pop-up{translate:none;inset-inline-start:auto!important;left:${H
   ];
   const statusPopup = (home, t, desktop, admin, motion) => {
     const list = (k, ids, title) => (ids.length ? [caption(title), btn('thp', LIST, { k, w: home.placed(ids), list: ids, low: 20, b: t.low, x: t.detected, none: t.none, off: t.offline, o: t.open.toLowerCase(), c: t.closed })] : []);
-    return popup(`${ID}-status`, t.status, { data: {} }, [...list('danger', home.danger, t.safety), ...list('open', home.openings, t.openings), ...list('battery', home.batteries, t.batteries), ...(admin ? [caption('Home Assistant'), group([...systemRows(home, t), { ...restartRow(t, motion), shown: when(DUE) }, { ...rebootRow(t, motion), shown: when(BOOT) }], 'thp')] : [])], desktop, t.close);
+    return popup(`${ID}-status`, t.status, { data: {} }, [...list('danger', home.danger, t.safety), ...list('open', home.openings, t.openings), ...list('battery', home.batteries, t.batteries), ...(admin ? [caption('Home Assistant'), group([...systemRows(home, t), { ...repairsRow(t), shown: when(REPAIRS) }, { ...restartRow(t, motion), shown: when(DUE) }, { ...rebootRow(t, motion), shown: when(BOOT) }], 'thp')] : [])], desktop, t.close);
   };
 
   // ---------------------------------------------------------------- car
@@ -1179,7 +1186,7 @@ ${BOOK}{.bubble-pop-up{translate:none;inset-inline-start:auto!important;left:${H
       const upkeep = [cap('upkeep'), group([
         ...(admin ? [rowOf((h, d) => h.row('mdi:tune-variant', h.C.blue, d.a, d.b, '', true), { a: t.edit, b: t.edit_sub }, { action: 'fire-dom-event', [ID]: { do: 'edit' } })] : []),
         ...((c.has.kiosk || admin) && !PANEL ? [kiosk] : []), // Kiosk Satellite has a switch of its own
-        ...(admin ? systemRows(home, t).slice(-1) : []),
+        ...(admin ? [...systemRows(home, t).slice(-1), { ...repairsRow(t), shown: when(REPAIRS) }] : []),
         ...(admin ? [restartRow(t, c.motion)] : []),
         rowOf((h, d) => h.row('mdi:information-outline', h.C.grey, d.n, '', d.v, true), { n: `${t.about} ${NAME}`, v: VERSION }, { action: 'url', url_path: DOCS }),
       ])];
@@ -1820,13 +1827,13 @@ ${BOOK}{.bubble-pop-up{translate:none;inset-inline-start:auto!important;left:${H
     }));
   }
 
-  // ---------------------------------------------------------------- waiting for a restart
+  // ---------------------------------------------------------------- repairs, and waiting for a restart
   // An updated integration keeps running its old code until Home Assistant restarts, while its update entity already says "off".
   // The Marketplace reports that as a repair, other integrations through the system state (not in every version of Home Assistant).
   function watchRestart(conn) {
     if (!conn || watchRestart.conn === conn) return;
     watchRestart.conn = conn;
-    let repairs = [], system = [], boot = false;
+    let repairs = [], system = [], boot = false, other = [], turn = 0;
     // A group works out the texts of its rows, so the outermost card is the one to draw again.
     const redraw = (root, top) => { for (const el of root?.children || []) { const own = el.localName === 'button-card' ? el : null, card = top || own; if (own?._config?.[`${ID}_due`]) card.requestUpdate('_config', {}); if (el.shadowRoot) redraw(el.shadowRoot, card); redraw(el, card); } };
     const show = watchRestart.show = () => {
@@ -1834,14 +1841,27 @@ ${BOOK}{.bubble-pop-up{translate:none;inset-inline-start:auto!important;left:${H
       const known = repairs.map((x) => x.issue_domain);
       const names = [...repairs.map((x) => x.translation_placeholders?.name || x.issue_domain), ...system.filter((x) => !known.includes(x))];
       const next = [...new Set(names.map((x) => String(x).split(/ [—–|-] /)[0]))].sort();
-      if (next.join('|') === (window.elstarRestart || []).join('|') && boot === !!window.elstarReboot) return;
-      window.elstarRestart = next; window.elstarReboot = boot;
+      if (next.join('|') === (window.elstarRestart || []).join('|') && boot === !!window.elstarReboot && JSON.stringify(other) === JSON.stringify(window.elstarRepairs || [])) return;
+      window.elstarRestart = next; window.elstarReboot = boot; window.elstarRepairs = other;
       redraw(dashboardRoot()?.shadowRoot);
     };
-    const load = () => conn.sendMessagePromise({ type: 'repairs/list_issues' }).then(({ issues }) => {
-      repairs = issues.filter((x) => ['marketplace', 'hacs'].includes(x.domain) && x.issue_id.startsWith('restart_required') && !x.ignored);
+    // The title of a repair is in the translations of its integration. Without one, the integration is named.
+    const titles = async (list) => {
+      const hass = document.querySelector('home-assistant')?.hass, domains = [...new Set(list.map((x) => x.domain))];
+      const read = domains.length ? await Promise.all(['issues', 'title'].map((k) => hass?.loadBackendTranslation?.(k, domains))).catch(() => []) : [];
+      const say = (key, fill) => { for (const f of read) { try { const x = f?.(key, fill); if (x) return x; } catch { /* not a valid text */ } } return ''; };
+      const weight = { critical: 0, error: 1 };
+      return list.map((x) => ({ title: String(say(`component.${x.domain}.issues.${x.translation_key || x.issue_id}.title`, x.translation_placeholders || {}) || say(`component.${x.domain}.title`) || x.domain), bad: x.severity in weight, at: weight[x.severity] ?? 2 }))
+        .sort((p, q) => p.at - q.at).map(({ title, bad }) => ({ title, bad }));
+    };
+    const load = () => conn.sendMessagePromise({ type: 'repairs/list_issues' }).then(async ({ issues }) => {
+      const mine = ++turn, open = issues.filter((x) => !x.ignored);
+      const restart = (x) => ['marketplace', 'hacs'].includes(x.domain) && x.issue_id.startsWith('restart_required');
       // Supervisor reports this one, for example after an update of Home Assistant OS.
-      boot = issues.some((x) => x.domain === 'hassio' && x.translation_key === 'issue_system_reboot_required' && !x.ignored);
+      const device = (x) => x.domain === 'hassio' && x.translation_key === 'issue_system_reboot_required';
+      const rest = await titles(open.filter((x) => !restart(x) && !device(x))); // those two have a row of their own
+      if (mine !== turn) return; // a newer list has come in
+      repairs = open.filter(restart); boot = open.some(device); other = rest;
       show();
     }).catch(() => { /* not available */ });
     conn.addEventListener('ready', load); // connected again, for example after the restart

@@ -20,6 +20,7 @@ Changed:
 
 Fixed:
 
+- Open repairs of Home Assistant weren't on the dashboard. The status card, the Status pop-up and **More** now have a row with their number and titles, orange for a warning and red for an error. A tap opens the repairs of Home Assistant. Repairs you ignored there aren't shown, and neither are the ones that only ask for a restart: those have a row of their own. For administrators only.
 - After an update of Home Assistant OS the whole device has to restart, and the dashboard didn't say so. The status card and the Status pop-up now have a row for it. Hold that row for 1.2 seconds to restart the device. For administrators only, and only while Home Assistant asks for it.
 
 ## 0.2.1
