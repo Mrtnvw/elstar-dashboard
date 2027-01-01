@@ -29,7 +29,7 @@
       status: 'Status', safety: 'Safety', openings: 'Doors and windows', batteries: 'Low batteries', low: 'low', none: 'Nothing here',
       heating: 'heating', cooling: 'cooling', idle: 'idle', off: 'off', target: 'target', scenes: 'Scenes', covers: 'Covers',
       devices: 'Devices', media: 'Media', views: 'Views', people: 'People', settings: 'Settings',
-      automations: 'Automations', updates: 'Updates', updates_none: 'Everything is up to date', updates_n: 'updates available', updating: 'Updating', finishing: 'Finishing up', restart_due: 'Restart needed', restart_for: 'Restart needed for {x}',
+      automations: 'Automations', updates: 'Updates', updates_none: 'Everything is up to date', updates_n: 'updates available', updating: 'Updating', finishing: 'Finishing up', restart_due: 'Restart needed', reboot_due: 'Device restart needed', restart_for: 'Restart needed for {x}',
       update_1: 'update available', about: 'About', now: 'Now', sunrise: 'sunrise', sunset: 'sunset', closed: 'closed',
       temperature: 'Temperature', humidity: 'Humidity', humidity_in: 'humidity', on: 'on', room_temps: 'Temperature per room', other_rooms: 'Other rooms', turn_off_all: 'All lights off',
       turn_off_confirm: 'Turn off every light in the house?',
@@ -40,6 +40,7 @@
       kiosk: 'Kiosk mode', kiosk_on: 'Menu and sidebar are hidden', kiosk_off: 'Full menu visible', kiosk_need: 'Needs Kiosk Mode from the Marketplace',
       edit: 'Dashboard settings', edit_sub: 'Rooms, sensors and animations',
       restart: 'Restart Home Assistant', restart_ask: 'Restart Home Assistant? The dashboard and automations are unavailable for about a minute.', restart_rest: 'Asks for confirmation first',
+      reboot: 'Restart the device', reboot_ask: 'Restart the whole device? Home Assistant and all apps are unavailable for a few minutes.', reboot_busy: 'The device is restarting…',
       hold: { rest: 'Hold to restart', hold: 'Keep holding…', off: 'Released, nothing happened', busy: 'Restarting…', done: 'Connected again', fail: 'Restarting did not work' },
       lock: { is: { locked: 'Locked', unlocked: 'Unlocked', locking: 'One moment', unlocking: 'One moment', open: 'Open', opening: 'One moment', jammed: 'Jammed' }, rest: 'Hold to unlock', tap: 'Tap to lock', ask: 'Unlock {x}?', hold: 'Keep holding…', off: 'Released, still locked', busy: 'One moment' },
       say: { silent: 'no response. The switch is back where it was.', again: 'Retry' },
@@ -60,7 +61,7 @@
       status: 'Status', safety: 'Veiligheid', openings: 'Deuren en ramen', batteries: 'Lege batterijen', low: 'leeg', none: 'Niets te melden',
       heating: 'verwarmt', cooling: 'koelt', idle: 'in rust', off: 'uit', target: 'doel', scenes: 'Scènes', covers: 'Raambekleding',
       devices: 'Apparaten', media: 'Media', views: 'Weergaven', people: 'Mensen', settings: 'Instellingen',
-      automations: 'Automatiseringen', updates: 'Updates', updates_none: 'Alles is bijgewerkt', updates_n: 'updates beschikbaar', updating: 'Bezig met updaten', finishing: 'Bezig met afronden', restart_due: 'Herstart nodig', restart_for: 'Herstart nodig voor {x}',
+      automations: 'Automatiseringen', updates: 'Updates', updates_none: 'Alles is bijgewerkt', updates_n: 'updates beschikbaar', updating: 'Bezig met updaten', finishing: 'Bezig met afronden', restart_due: 'Herstart nodig', reboot_due: 'Apparaat herstarten nodig', restart_for: 'Herstart nodig voor {x}',
       update_1: 'update beschikbaar', about: 'Over', now: 'Nu', sunrise: 'zon op', sunset: 'zon onder', closed: 'dicht',
       temperature: 'Temperatuur', humidity: 'Luchtvochtigheid', humidity_in: 'luchtvochtigheid', on: 'aan', room_temps: 'Temperatuur per ruimte', other_rooms: 'Andere ruimtes', turn_off_all: 'Alle lampen uit',
       turn_off_confirm: 'Alle lampen in huis uitzetten?',
@@ -71,6 +72,7 @@
       kiosk: 'Kioskmodus', kiosk_on: 'Menu en zijbalk zijn verborgen', kiosk_off: 'Volledig menu zichtbaar', kiosk_need: 'Vraagt Kiosk Mode uit de Marketplace',
       edit: 'Dashboard instellen', edit_sub: 'Ruimtes, sensoren en animaties',
       restart: 'Home Assistant herstarten', restart_ask: 'Home Assistant herstarten? Het dashboard en alle automatiseringen zijn dan ongeveer een minuut niet beschikbaar.', restart_rest: 'Vraagt eerst om bevestiging',
+      reboot: 'Apparaat herstarten', reboot_ask: 'Het hele apparaat herstarten? Home Assistant en alle apps zijn dan een paar minuten niet beschikbaar.', reboot_busy: 'Apparaat start opnieuw op…',
       hold: { rest: 'Houd ingedrukt om te herstarten', hold: 'Blijf vasthouden…', off: 'Losgelaten, er is niets gebeurd', busy: 'Bezig met herstarten…', done: 'Weer verbonden', fail: 'Herstarten is niet gelukt' },
       lock: { is: { locked: 'Op slot', unlocked: 'Niet op slot', locking: 'Even geduld', unlocking: 'Even geduld', open: 'Open', opening: 'Even geduld', jammed: 'Geblokkeerd' }, rest: 'Houd ingedrukt om te openen', tap: 'Tik om op slot te doen', ask: '{x} ontgrendelen?', hold: 'Blijf vasthouden…', off: 'Losgelaten, nog op slot', busy: 'Even geduld' },
       say: { silent: 'geen reactie. De schakelaar staat terug.', again: 'Opnieuw' },
@@ -91,7 +93,7 @@
       status: 'Status', safety: 'Sicherheit', openings: 'Türen und Fenster', batteries: 'Schwache Batterien', low: 'schwach', none: 'Nichts zu melden',
       heating: 'heizt', cooling: 'kühlt', idle: 'in Ruhe', off: 'aus', target: 'Soll', scenes: 'Szenen', covers: 'Vorhänge und Rollläden',
       devices: 'Geräte', media: 'Medien', views: 'Ansichten', people: 'Personen', settings: 'Einstellungen',
-      automations: 'Automationen', updates: 'Updates', updates_none: 'Alles ist aktuell', updates_n: 'Updates verfügbar', updating: 'Wird aktualisiert', finishing: 'Wird abgeschlossen', restart_due: 'Neustart nötig', restart_for: 'Neustart nötig für {x}',
+      automations: 'Automationen', updates: 'Updates', updates_none: 'Alles ist aktuell', updates_n: 'Updates verfügbar', updating: 'Wird aktualisiert', finishing: 'Wird abgeschlossen', restart_due: 'Neustart nötig', reboot_due: 'Geräteneustart nötig', restart_for: 'Neustart nötig für {x}',
       update_1: 'Update verfügbar', about: 'Über', now: 'Jetzt', sunrise: 'Sonnenaufgang', sunset: 'Sonnenuntergang', closed: 'geschlossen',
       temperature: 'Temperatur', humidity: 'Luftfeuchtigkeit', humidity_in: 'Luftfeuchtigkeit', on: 'an', room_temps: 'Temperatur je Raum', other_rooms: 'Andere Räume', turn_off_all: 'Alle Lampen aus',
       turn_off_confirm: 'Alle Lampen im Haus ausschalten?',
@@ -102,6 +104,7 @@
       kiosk: 'Kioskmodus', kiosk_on: 'Menü und Seitenleiste ausgeblendet', kiosk_off: 'Ganzes Menü sichtbar', kiosk_need: 'Braucht Kiosk Mode aus dem Marketplace',
       edit: 'Dashboard einrichten', edit_sub: 'Räume, Sensoren und Animationen',
       restart: 'Home Assistant neu starten', restart_ask: 'Home Assistant neu starten? Das Dashboard und die Automationen sind dann etwa eine Minute nicht verfügbar.', restart_rest: 'Fragt vorher nach',
+      reboot: 'Gerät neu starten', reboot_ask: 'Das ganze Gerät neu starten? Home Assistant und alle Apps sind dann einige Minuten nicht verfügbar.', reboot_busy: 'Gerät startet neu…',
       hold: { rest: 'Zum Neustarten gedrückt halten', hold: 'Weiter gedrückt halten…', off: 'Losgelassen, nichts passiert', busy: 'Startet neu…', done: 'Wieder verbunden', fail: 'Neustart hat nicht geklappt' },
       lock: { is: { locked: 'Abgeschlossen', unlocked: 'Aufgeschlossen', locking: 'Moment', unlocking: 'Moment', open: 'Geöffnet', opening: 'Moment', jammed: 'Klemmt' }, rest: 'Halten zum Aufschließen', tap: 'Zum Abschließen tippen', ask: '{x} aufschließen?', hold: 'Weiter gedrückt halten…', off: 'Losgelassen, noch abgeschlossen', busy: 'Moment' },
       say: { silent: 'keine Antwort. Der Schalter steht wieder wie vorher.', again: 'Nochmal' },
@@ -235,8 +238,10 @@ ${FORCED}{.sw{box-sizing:border-box;border:1px solid ButtonText}.sw div{top:1px;
     };
     // What waits for a restart of Home Assistant, by name. Filled by watchRestart(), for administrators only.
     const due = () => window.elstarRestart || [];
+    // After an update of the operating system the whole device has to restart, not only Home Assistant.
+    const boot = () => !!window.elstarReboot;
     const pic = (e, size) => { const p = a(e, 'entity_picture'); return p ? `<img src="${esc(p)}" alt="" style="width:${size}px;height:${size}px;border-radius:50%;object-fit:cover;display:block">` : `<div style="width:${size}px;height:${size}px;border-radius:50%;background:${C.indigo};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600">${esc(name(e)[0])}</div>`; };
-    return { s, a, ok, n, on, open, low, charge, esc, num, deg, watt, pw, cap, day, hm, clock, today, part, steps, C, ic, chev, row, sw, swrow, date, days, ago, name, pic, release, versions, updating, progress, due };
+    return { s, a, ok, n, on, open, low, charge, esc, num, deg, watt, pw, cap, day, hm, clock, today, part, steps, C, ic, chev, row, sw, swrow, date, days, ago, name, pic, release, versions, updating, progress, due, boot };
   };
 
   // Turns a function into a button-card JS template. The function only sees its arguments.
@@ -338,7 +343,13 @@ ${FORCED}{.sw{box-sizing:border-box;border:1px solid ButtonText}.sw div{top:1px;
     [`${ID}_hold`]: { ...t.hold, ask: t.restart_ask }, tap_action: { action: 'perform-action', perform_action: 'homeassistant.restart', confirmation: { text: t.restart_ask } },
     custom_fields: { c: js((h, d) => `<div class="row" data-rest="${h.esc(d.b)}">${h.ic('mdi:restart', h.C.red)}<div class="tx"><div class="nm">${h.esc(d.a)}</div><div class="sb">${h.esc(d.b)}</div></div></div>`, { a: name, b: motion ? t.hold.rest : t.restart_rest }) },
   });
-  const WHEN_DUE = `[[[ return variables.h.due().length ? 'block' : 'none'; ]]]`;
+  // Restarting the device restarts Home Assistant too, so only one of the two rows is there.
+  const rebootRow = (t, motion, name = t.reboot) => {
+    const row = restartRow({ ...t, restart_ask: t.reboot_ask, hold: { ...t.hold, busy: t.reboot_busy } }, motion, name);
+    return { ...row, [`${ID}_hold`]: { ...row[`${ID}_hold`], device: true }, tap_action: { ...row.tap_action, perform_action: 'hassio.host_reboot' } };
+  };
+  const DUE = '(variables.h.due().length && !variables.h.boot())', BOOT = 'variables.h.boot()';
+  const when = (x) => `[[[ return ${x} ? 'block' : 'none'; ]]]`;
 
   // ---------------------------------------------------------------- reading the home
   const OPENING = ['door', 'window', 'garage_door', 'opening'];
@@ -494,7 +505,7 @@ ${FORCED}{.sw{box-sizing:border-box;border:1px solid ButtonText}.sw div{top:1px;
   const status = (home, t, admin, motion) => {
     const box = statusCard(home, t);
     if (!admin) return box;
-    const NEWS = `${JSON.stringify(home.updates)}.some((e) => variables.h.on(e) || variables.h.updating(e))`, DUE = 'variables.h.due().length';
+    const NEWS = `${JSON.stringify(home.updates)}.some((e) => variables.h.on(e) || variables.h.updating(e))`;
     const place = (own, top, bottom) => css({ display: `[[[ return ${own} ? 'block' : 'none'; ]]]`, margin: `[[[ return \`\${${top} ? 10 : 0}px -16px \${${bottom} ? -14 : 0}px -10px\`; ]]]` });
     const news = rowOf((h, d) => {
       const busy = h.progress(d.l, d.t), wait = d.l.filter((e) => h.on(e) && !h.updating(e)), k = wait.length;
@@ -506,10 +517,10 @@ ${FORCED}{.sw{box-sizing:border-box;border:1px solid ButtonText}.sw div{top:1px;
     return {
       ...box, [`${ID}_due`]: true,
       styles: {
-        grid: css({ 'grid-template-areas': '"c" "up" "rs"', 'grid-template-rows': 'auto auto auto' }),
-        custom_fields: { up: place(NEWS, 'true', `!${DUE}`), rs: place(DUE, `!${NEWS}`, 'true') },
+        grid: css({ 'grid-template-areas': '"c" "up" "rs" "rb"', 'grid-template-rows': 'auto auto auto auto' }),
+        custom_fields: { up: place(NEWS, 'true', `!${DUE} && !${BOOT}`), rs: place(DUE, `!${NEWS}`, 'true'), rb: place(BOOT, `!${NEWS}`, 'true') },
       },
-      custom_fields: { ...box.custom_fields, up: row(news), rs: row(restartRow(t, motion, t.restart_due)) },
+      custom_fields: { ...box.custom_fields, up: row(news), rs: row(restartRow(t, motion, t.restart_due)), rb: row(rebootRow(t, motion, t.reboot_due)) },
     };
   };
 
@@ -835,16 +846,16 @@ ${BOOK}{.bubble-pop-up{translate:none;inset-inline-start:auto!important;left:${H
     ...(home.backup ? [rowOf((h, d) => { const x = h.date(h.s(d.e)), late = !x || Date.now() - x > 3 * 864e5; return h.row('mdi:backup-restore', late ? h.C.orange : h.C.green, d.t.backup, x ? '' : d.t.no_backup, x ? h.ago(x) : '', false); }, { e: home.backup, t: { backup: t.backup, no_backup: t.no_backup } }, { action: 'navigate', navigation_path: '/config/backup' })] : []),
     rowOf((h, d) => {
       const all = d.l.filter((e) => h.on(e)), own = d.ha.filter((e) => h.on(e)), ha = h.release(own, own.length > 1), k = all.length, rest = k - ha.length;
-      const busy = h.progress(d.l, d.t), news = busy ? `${busy.title} · ${busy.names}` : ha.length ? ha.join(' · ') + (rest ? ` · +${rest} ${d.t.more_n}` : '') : k ? `${k} ${k === 1 ? d.t.update_1 : d.t.updates_n}` : '', due = h.due();
-      const sub = due.length ? (news ? `${d.t.restart_due} · ${news}` : d.t.restart_for.replace('{x}', () => due.join(', '))) : news || d.t.updates_none;
-      return h.row('mdi:update', busy || k || due.length ? h.C.orange : h.C.grey, d.t.updates, sub, '', true);
-    }, { l: home.updates, ha: home.ha, t: { more_n: t.more_n, updating: t.updating, finishing: t.finishing, updates: t.updates, updates_none: t.updates_none, updates_n: t.updates_n, update_1: t.update_1, restart_due: t.restart_due, restart_for: t.restart_for } },
+      const busy = h.progress(d.l, d.t), news = busy ? `${busy.title} · ${busy.names}` : ha.length ? ha.join(' · ') + (rest ? ` · +${rest} ${d.t.more_n}` : '') : k ? `${k} ${k === 1 ? d.t.update_1 : d.t.updates_n}` : '', due = h.due(), boot = h.boot();
+      const sub = boot ? [d.t.reboot_due, news].filter(Boolean).join(' · ') : due.length ? (news ? `${d.t.restart_due} · ${news}` : d.t.restart_for.replace('{x}', () => due.join(', '))) : news || d.t.updates_none;
+      return h.row('mdi:update', busy || k || boot || due.length ? h.C.orange : h.C.grey, d.t.updates, sub, '', true);
+    }, { l: home.updates, ha: home.ha, t: { more_n: t.more_n, updating: t.updating, finishing: t.finishing, updates: t.updates, updates_none: t.updates_none, updates_n: t.updates_n, update_1: t.update_1, restart_due: t.restart_due, restart_for: t.restart_for, reboot_due: t.reboot_due } },
     // With nothing left to update, the repairs page is where Home Assistant offers the restart.
-    { action: 'navigate', navigation_path: `[[[ return variables.h.due().length && !${JSON.stringify(home.updates)}.some((e) => variables.h.on(e)) ? '/config/repairs' : '/config/updates'; ]]]` }, { [`${ID}_due`]: true }),
+    { action: 'navigate', navigation_path: `[[[ return (variables.h.due().length || ${BOOT}) && !${JSON.stringify(home.updates)}.some((e) => variables.h.on(e)) ? '/config/repairs' : '/config/updates'; ]]]` }, { [`${ID}_due`]: true }),
   ];
   const statusPopup = (home, t, desktop, admin, motion) => {
     const list = (k, ids, title) => (ids.length ? [caption(title), btn('thp', LIST, { k, w: home.placed(ids), list: ids, low: 20, b: t.low, x: t.detected, none: t.none, off: t.offline, o: t.open.toLowerCase(), c: t.closed })] : []);
-    return popup(`${ID}-status`, t.status, { data: {} }, [...list('danger', home.danger, t.safety), ...list('open', home.openings, t.openings), ...list('battery', home.batteries, t.batteries), ...(admin ? [caption('Home Assistant'), group([...systemRows(home, t), { ...restartRow(t, motion), shown: WHEN_DUE }], 'thp')] : [])], desktop, t.close);
+    return popup(`${ID}-status`, t.status, { data: {} }, [...list('danger', home.danger, t.safety), ...list('open', home.openings, t.openings), ...list('battery', home.batteries, t.batteries), ...(admin ? [caption('Home Assistant'), group([...systemRows(home, t), { ...restartRow(t, motion), shown: when(DUE) }, { ...rebootRow(t, motion), shown: when(BOOT) }], 'thp')] : [])], desktop, t.close);
   };
 
   // ---------------------------------------------------------------- car
@@ -1518,7 +1529,7 @@ ${BOOK}{.bubble-pop-up{translate:none;inset-inline-start:auto!important;left:${H
     };
     function paint() {
       // The cards build themselves again when Home Assistant comes back, so draw the current step into whatever stands there.
-      rows(dashboardRoot()?.shadowRoot).forEach(step);
+      rows(dashboardRoot()?.shadowRoot).filter((el) => !job || !el._config[KEY].device === !job.device).forEach(step);
     }
     function step(el) {
       const row = el.shadowRoot?.querySelector('.row');
@@ -1534,27 +1545,28 @@ ${BOOK}{.bubble-pop-up{translate:none;inset-inline-start:auto!important;left:${H
       if (!still.matches) a.firstChild.animate([{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1.12)', opacity: 1, offset: 0.6 }, { transform: 'none' }], { duration: 380, easing: 'ease-out' });
       row.append(st, a);
     }
-    function restart() {
+    const service = (device) => (device ? ['hassio', 'host_reboot'] : ['homeassistant', 'restart']);
+    function restart(device) {
       watchRestart.busy = true;
-      const me = (job = { step: 'busy', t0: Date.now() }), conn = app().hass.connection;
+      const me = (job = { step: 'busy', t0: Date.now(), device }), conn = app().hass.connection;
       let gone = false;
       const off = () => { gone = true; };
       const timer = setInterval(() => {
         if (job !== me) { clearInterval(timer); return; }
         const h = app()?.hass;
         if (me.step === 'busy' && gone && h?.connected && h.config?.state === 'RUNNING') end('done');
-        if (me.step === 'busy' && Date.now() - me.t0 > 600000) end('fail');
+        if (me.step === 'busy' && Date.now() - me.t0 > (device ? 1200000 : 600000)) end('fail');
         paint();
       }, 200);
       const end = (step) => { if (job !== me || me.step !== 'busy') return; me.step = step; conn.removeEventListener('disconnected', off); setTimeout(() => { if (job === me) job = null; paint(); watchRestart.busy = false; watchRestart.show?.(); }, step === 'fail' ? 5000 : 2600); };
       conn.addEventListener('disconnected', off);
       paint();
       // The connection drops during a restart, so only an answer while it is still there means it was refused.
-      app().hass.callService('homeassistant', 'restart').catch(() => setTimeout(() => { if (!gone && app()?.hass?.connected) end('fail'); }, 1000));
+      app().hass.callService(...service(device)).catch(() => setTimeout(() => { if (!gone && app()?.hass?.connected) end('fail'); }, 1000));
     }
     function ask(el) {
-      const { call, ask: text } = el._config[KEY], e = el._config.entity;
-      const tap_action = { action: 'perform-action', perform_action: (call || ['homeassistant', 'restart']).join('.'), ...(call ? { target: { entity_id: e } } : {}), confirmation: { text } };
+      const { call, device, ask: text } = el._config[KEY], e = el._config.entity;
+      const tap_action = { action: 'perform-action', perform_action: (call || service(device)).join('.'), ...(call ? { target: { entity_id: e } } : {}), confirmation: { text } };
       el.dispatchEvent(new CustomEvent('hass-action', { bubbles: true, composed: true, detail: { config: { entity: e, tap_action }, action: 'tap' } }));
     }
     function start(el, e) {
@@ -1570,14 +1582,14 @@ ${BOOK}{.bubble-pop-up{translate:none;inset-inline-start:auto!important;left:${H
         held = null; spent = true;
         fill.animate([{ opacity: 0.22 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }).onfinish = () => fill.remove();
         dispatchEvent(new CustomEvent('haptic', { detail: 'heavy' }));
-        const { call, busy } = el._config[KEY];
+        const { call, device, busy } = el._config[KEY];
         if (call) { // the row draws itself again as soon as the entity changes
           line(el, busy);
           const back = () => { if (el.isConnected) line(el); };
           app().hass.callService(...call, { entity_id: el._config.entity }).then(() => setTimeout(back, 6000), back);
           return;
         }
-        restart();
+        restart(device);
       };
     }
     function stop() {
@@ -1814,7 +1826,7 @@ ${BOOK}{.bubble-pop-up{translate:none;inset-inline-start:auto!important;left:${H
   function watchRestart(conn) {
     if (!conn || watchRestart.conn === conn) return;
     watchRestart.conn = conn;
-    let repairs = [], system = [];
+    let repairs = [], system = [], boot = false;
     // A group works out the texts of its rows, so the outermost card is the one to draw again.
     const redraw = (root, top) => { for (const el of root?.children || []) { const own = el.localName === 'button-card' ? el : null, card = top || own; if (own?._config?.[`${ID}_due`]) card.requestUpdate('_config', {}); if (el.shadowRoot) redraw(el.shadowRoot, card); redraw(el, card); } };
     const show = watchRestart.show = () => {
@@ -1822,12 +1834,14 @@ ${BOOK}{.bubble-pop-up{translate:none;inset-inline-start:auto!important;left:${H
       const known = repairs.map((x) => x.issue_domain);
       const names = [...repairs.map((x) => x.translation_placeholders?.name || x.issue_domain), ...system.filter((x) => !known.includes(x))];
       const next = [...new Set(names.map((x) => String(x).split(/ [—–|-] /)[0]))].sort();
-      if (next.join('|') === (window.elstarRestart || []).join('|')) return;
-      window.elstarRestart = next;
+      if (next.join('|') === (window.elstarRestart || []).join('|') && boot === !!window.elstarReboot) return;
+      window.elstarRestart = next; window.elstarReboot = boot;
       redraw(dashboardRoot()?.shadowRoot);
     };
     const load = () => conn.sendMessagePromise({ type: 'repairs/list_issues' }).then(({ issues }) => {
       repairs = issues.filter((x) => ['marketplace', 'hacs'].includes(x.domain) && x.issue_id.startsWith('restart_required') && !x.ignored);
+      // Supervisor reports this one, for example after an update of Home Assistant OS.
+      boot = issues.some((x) => x.domain === 'hassio' && x.translation_key === 'issue_system_reboot_required' && !x.ignored);
       show();
     }).catch(() => { /* not available */ });
     conn.addEventListener('ready', load); // connected again, for example after the restart
