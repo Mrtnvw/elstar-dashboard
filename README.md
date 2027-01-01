@@ -127,6 +127,12 @@ Tap a room to open it. You see its scenes, climate, windows, lights, blinds, med
 
 ![Elstar Mobile in dark: home, a room, calendar and more](images/phone-dark.webp)
 
+![Someone at the door, the Cameras view, a room with its camera and More](images/phone-cameras.webp)
+
+![Elstar Mobile on an open iPhone Duo and on an iPhone on its side](images/phone-wide.webp)
+
+The camera pictures were made for this page and don't show a real house.
+
 ## Movement and touch
 
 ![Switching tabs, opening a room, a switch and hold to restart](images/motion.gif)

@@ -121,6 +121,12 @@ Tik op een kamer om hem te openen. Je ziet de scènes, het klimaat, de ramen, la
 
 ![Elstar Mobile in donker: thuis, een kamer, agenda en meer](images/phone-dark.webp)
 
+![Iemand aan de deur, het scherm Camera's, een kamer met zijn camera en Meer](images/phone-cameras.webp)
+
+![Elstar Mobile op een open iPhone Duo en op een gekantelde iPhone](images/phone-wide.webp)
+
+De camerabeelden zijn voor deze pagina gemaakt en tonen geen echt huis.
+
 ## Beweging en aanraken
 
 ![Van tab wisselen, een kamer openen, een schakelaar en vasthouden om te herstarten](images/motion.gif)

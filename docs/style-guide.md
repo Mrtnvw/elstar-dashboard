@@ -298,9 +298,13 @@ One subject, the last 24 hours. The main line is smooth and 2.5 px with a soft g
 
 ![Tab bar](images/tabbar.webp)
 
+![Tab bar on a phone on its side](images/tabbar-low.webp)
+
 Floats 12 px from the edges, or from the strip a phone keeps for itself at the side, and is at most 516 px wide. On a screen lower than 500 px and at least 560 px wide, so a phone on its side, it is 56 px high instead of 66, with the name next to a 22 px icon. A tab is still 44 px high and the name 11 px. Pop-ups then start 12 px from the top. The current tab has a pill of 9% text colour and a blue icon. Five tabs at most: Home first, More last and three in between that people choose themselves. A view that isn't in the bar is a row at the top of More, and More is then the current tab.
 
 ### Doorbell
+
+![Doorbell](images/bell.webp)
 
 The only card that comes and goes by itself. It stands above everything else on Home while someone is at the door: an orange circle with a doorbell, "Someone is at the door", the name of the camera with the time, a 32 px cross and the live picture below it. It drops in from 12 px above in 0.32 s and leaves after two minutes. A screen reader reads it out at once.
 
