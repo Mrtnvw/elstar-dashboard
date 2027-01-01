@@ -114,7 +114,7 @@ The dashboard is built again every time you open it, so a new lamp appears by it
 | **Home** | Greeting and weather, who is home, power, temperature and lights, what is on now, status, climate, today and tomorrow in your calendar and your rooms |
 | **Energy** | Where your power comes from and goes to at this moment, today's totals, what uses the most, and a graph of the last 24 hours |
 | **Climate** | Every thermostat, the temperature and humidity in the other rooms, and a graph |
-| **Calendar** | The next two weeks from all your calendars, and your to-do lists |
+| **Calendar** | The next two weeks from all your calendars, and your to-do lists, sorted by due date |
 | **More** | All lights, status, automations, your own modes such as Holiday, and maintenance, with a direct way to the updates and a note when one needs a restart. **Home** then has a row to restart as well |
 
 A view that has nothing to show is left out, so without a calendar there is no calendar tab.

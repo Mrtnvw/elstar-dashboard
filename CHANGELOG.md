@@ -9,6 +9,10 @@ New:
 - When someone rings the doorbell, its camera appears at the top of the home view for two minutes, or until you close it. Elstar finds the doorbell by itself when Home Assistant knows it as one, and you can also choose a button and a camera in the settings.
 - On a phone, your own views from `extra_views` are a row under More or a tab, and they have the tab bar. In kiosk mode you couldn't reach them.
 
+Changed:
+
+- To-do lists are sorted by due date, with the earliest on top and tasks without a date at the bottom. You can't drag tasks into your own order in those lists any more. Lists that don't support due dates, such as the shopping list of Home Assistant, keep their own order. Thanks to HaJoSa for the suggestion ([#4](https://github.com/Mrtnvw/elstar-dashboard/issues/4)).
+
 ## 0.2.1
 
 New:

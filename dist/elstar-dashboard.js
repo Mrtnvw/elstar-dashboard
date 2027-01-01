@@ -1121,7 +1121,8 @@ ${FORCED}{.bubble-pop-up-background{box-sizing:border-box;border:1px solid Canva
         day_separator_width: '1px', day_separator_color: 'var(--divider-color)', weekday_font_size: '13px', weekday_color: line, day_font_size: '24px', day_color: 'var(--primary-text-color)', month_font_size: '12px', month_color: line,
         event_font_size: '15px', event_color: 'var(--primary-text-color)', time_font_size: '13px', time_color: line, location_font_size: '13px', location_color: line,
       } : { type: 'calendar', entities: home.calendars, initial_view: 'listWeek' }, c.has.agenda ? {} : { height: '520px' })];
-      const lists = home.todo.flatMap((e) => [caption(name(e), true), glass({ type: 'todo-list', entity: e, hide_completed: true, title: '' })]);
+      const due = (e) => c.hass.states[e]?.attributes.supported_features & 48 ? { display_order: 'duedate_asc' } : {}; // 16 = due date, 32 = due time; a sorted list can't be put in your own order, so one without dates stays as it is
+      const lists = home.todo.flatMap((e) => [caption(name(e), true), glass({ type: 'todo-list', entity: e, hide_completed: true, title: '', ...due(e) })]);
       return [[title(c, 'calendar', true), ...cal], lists].filter((x) => x.length);
     },
     cameras: (c) => { // one below the other on a phone, side by side on a large screen
