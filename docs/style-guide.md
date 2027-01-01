@@ -260,6 +260,10 @@ A calendar that can't be reached keeps the events it had. When a second try fail
 
 A room and its light. The lamp button acts, the rest of the tile opens the room. The tile is made of the same glass as the other cards. With the light on, the glass takes on a touch of amber: 10% in light mode, 7% in dark. A small badge appears only for an exception: a door or window is open, or the room is heating. Two next to each other, four in total by default; other rooms are rows below.
 
+### Air quality
+
+One row in a room with a CO₂ or PM2.5 sensor: the verdict on the right, the readings on the second line. Good is green, fair is amber, poor is orange, for the icon and the word. The word takes 55% of the colour and the rest from the text colour, so it stays readable. The worst reading decides, and without a reading the row is grey and says "Unknown". The limits are 1000 and 2000 ppm for CO₂, and 12 and 35 µg/m³ for PM2.5. The line below the title of the pop-up repeats the verdict.
+
 ### Scene pills
 
 ![Scene pills](images/pills.webp)
@@ -375,7 +379,7 @@ The templates of the dashboard also work in your own cards, under `extra_cards` 
 | `th_pill` | a pill, such as a scene |
 | `th_seg` | one option in a row of choices |
 
-`variables.h` holds the building blocks: `h.row(icon, colour, name, secondLine, value, arrow)`, `h.swrow(icon, colour, name, secondLine, isOn)`, `h.ic(icon, colour)` for an icon circle, `h.C.amber` and the other colours, `h.deg(20.4)`, `h.watt(640)` and `h.esc(text)` for text that comes from elsewhere.
+`variables.h` holds the building blocks: `h.row(icon, colour, name, secondLine, value, arrow, valueColour)`, `h.swrow(icon, colour, name, secondLine, isOn)`, `h.ic(icon, colour)` for an icon circle, `h.C.amber` and the other colours, `h.deg(20.4)`, `h.watt(640)` and `h.esc(text)` for text that comes from elsewhere.
 
 ```yaml
 type: custom:button-card

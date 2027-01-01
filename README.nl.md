@@ -115,6 +115,15 @@ Een scherm dat niets te tonen heeft, wordt weggelaten. Zonder agenda is er dus g
 
 Tik op een kamer om hem te openen. Je ziet de scènes, het klimaat, de ramen, lampen, gordijnen, media, apparaten en automatiseringen. De scène die je het laatst koos, blijft opgelicht.
 
+Een kamer met een sensor voor CO₂ of fijnstof (PM2,5) laat zien of de lucht goed, redelijk of slecht is. De slechtste van de twee telt:
+
+| | Goed | Redelijk | Slecht |
+| --- | --- | --- | --- |
+| CO₂ | tot en met 1000 ppm | tot en met 2000 ppm | boven 2000 ppm |
+| PM2,5 | tot en met 12 µg/m³ | tot en met 35 µg/m³ | boven 35 µg/m³ |
+
+Een ventilator of luchtreiniger staat er ook bij, met de snelheden en standen die hij heeft.
+
 ![Een kamer op een groot scherm](images/desktop-room.webp)
 
 ![Energie op een groot scherm in donker](images/desktop-energy.webp)

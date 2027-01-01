@@ -31,7 +31,7 @@
       devices: 'Devices', media: 'Media', views: 'Views', people: 'People', settings: 'Settings',
       automations: 'Automations', updates: 'Updates', updates_none: 'Everything is up to date', updates_n: 'updates available', updating: 'Updating', finishing: 'Finishing up', restart_due: 'Restart needed', reboot_due: 'Device restart needed', repair_1: 'Open repair', repairs_n: 'open repairs', restart_for: 'Restart needed for {x}',
       update_1: 'update available', about: 'About', now: 'Now', sunrise: 'sunrise', sunset: 'sunset', closed: 'closed',
-      temperature: 'Temperature', humidity: 'Humidity', humidity_in: 'humidity', on: 'on', room_temps: 'Temperature per room', other_rooms: 'Other rooms', turn_off_all: 'All lights off',
+      temperature: 'Temperature', humidity: 'Humidity', humidity_in: 'humidity', air: 'Air quality', air_in: 'air', air_levels: ['Good', 'Fair', 'Poor'], pm25: 'PM2.5', on: 'on', room_temps: 'Temperature per room', other_rooms: 'Other rooms', turn_off_all: 'All lights off',
       turn_off_confirm: 'Turn off every light in the house?',
       calendar: 'Calendar', today: 'Today', tomorrow: 'Tomorrow', all_day: 'All day', nothing_planned: 'Nothing planned', unreachable: '{x} can’t be reached', unreachable_all: 'Can’t be reached', until: 'to {x}', till: 'till {x}', event: 'Event', todo: 'To do', order: { due: 'By due date', own: 'Your own order' },
       all_lights: 'All lights', lamps_on: 'lights on', lamp_on: 'light on', modes: 'Modes', upkeep: 'Maintenance and setup', last24: 'Last 24 hours', period: 'Period',
@@ -63,7 +63,7 @@
       devices: 'Apparaten', media: 'Media', views: 'Weergaven', people: 'Mensen', settings: 'Instellingen',
       automations: 'Automatiseringen', updates: 'Updates', updates_none: 'Alles is bijgewerkt', updates_n: 'updates beschikbaar', updating: 'Bezig met updaten', finishing: 'Bezig met afronden', restart_due: 'Herstart nodig', reboot_due: 'Apparaat herstarten nodig', repair_1: 'Openstaande reparatie', repairs_n: 'openstaande reparaties', restart_for: 'Herstart nodig voor {x}',
       update_1: 'update beschikbaar', about: 'Over', now: 'Nu', sunrise: 'zon op', sunset: 'zon onder', closed: 'dicht',
-      temperature: 'Temperatuur', humidity: 'Luchtvochtigheid', humidity_in: 'luchtvochtigheid', on: 'aan', room_temps: 'Temperatuur per ruimte', other_rooms: 'Andere ruimtes', turn_off_all: 'Alle lampen uit',
+      temperature: 'Temperatuur', humidity: 'Luchtvochtigheid', humidity_in: 'luchtvochtigheid', air: 'Luchtkwaliteit', air_in: 'lucht', air_levels: ['Goed', 'Redelijk', 'Slecht'], pm25: 'PM2,5', on: 'aan', room_temps: 'Temperatuur per ruimte', other_rooms: 'Andere ruimtes', turn_off_all: 'Alle lampen uit',
       turn_off_confirm: 'Alle lampen in huis uitzetten?',
       calendar: 'Agenda', today: 'Vandaag', tomorrow: 'Morgen', all_day: 'Hele dag', nothing_planned: 'Niets gepland', unreachable: '{x} niet bereikbaar', unreachable_all: 'Niet bereikbaar', until: 't/m {x}', till: 'tot {x}', event: 'Afspraak', todo: 'Te doen', order: { due: 'Op einddatum', own: 'Eigen volgorde' },
       all_lights: 'Alle lampen', lamps_on: 'lampen aan', lamp_on: 'lamp aan', modes: 'Modi', upkeep: 'Onderhoud en instellingen', last24: 'Afgelopen 24 uur', period: 'Periode',
@@ -95,7 +95,7 @@
       devices: 'Geräte', media: 'Medien', views: 'Ansichten', people: 'Personen', settings: 'Einstellungen',
       automations: 'Automationen', updates: 'Updates', updates_none: 'Alles ist aktuell', updates_n: 'Updates verfügbar', updating: 'Wird aktualisiert', finishing: 'Wird abgeschlossen', restart_due: 'Neustart nötig', reboot_due: 'Geräteneustart nötig', repair_1: 'Offene Reparatur', repairs_n: 'offene Reparaturen', restart_for: 'Neustart nötig für {x}',
       update_1: 'Update verfügbar', about: 'Über', now: 'Jetzt', sunrise: 'Sonnenaufgang', sunset: 'Sonnenuntergang', closed: 'geschlossen',
-      temperature: 'Temperatur', humidity: 'Luftfeuchtigkeit', humidity_in: 'Luftfeuchtigkeit', on: 'an', room_temps: 'Temperatur je Raum', other_rooms: 'Andere Räume', turn_off_all: 'Alle Lampen aus',
+      temperature: 'Temperatur', humidity: 'Luftfeuchtigkeit', humidity_in: 'Luftfeuchtigkeit', air: 'Luftqualität', air_in: 'Luft', air_levels: ['Gut', 'Mäßig', 'Schlecht'], pm25: 'PM2,5', on: 'an', room_temps: 'Temperatur je Raum', other_rooms: 'Andere Räume', turn_off_all: 'Alle Lampen aus',
       turn_off_confirm: 'Alle Lampen im Haus ausschalten?',
       calendar: 'Kalender', today: 'Heute', tomorrow: 'Morgen', all_day: 'Ganztägig', nothing_planned: 'Nichts geplant', unreachable: '{x} nicht erreichbar', unreachable_all: 'Nicht erreichbar', until: 'bis {x}', till: 'bis {x}', event: 'Termin', todo: 'Aufgaben', order: { due: 'Nach Fälligkeit', own: 'Eigene Reihenfolge' },
       all_lights: 'Alle Lampen', lamps_on: 'Lampen an', lamp_on: 'Lampe an', modes: 'Modi', upkeep: 'Wartung und Einrichtung', last24: 'Letzte 24 Stunden', period: 'Zeitraum',
@@ -211,7 +211,7 @@ ${FORCED}{.sw{box-sizing:border-box;border:1px solid ButtonText}.sw div{top:1px;
     const ic = (i, c) => `<div class="ic" style="background:color-mix(in srgb, ${c} 18%, transparent)"><ha-icon icon="${esc(i)}" style="color:${c}"></ha-icon></div>`;
     const chev = '<ha-icon class="chev" icon="mdi:chevron-right"></ha-icon>';
     // Text arguments are escaped here; pass plain text.
-    const row = (i, c, nm, sb, vl, nav) => `<div class="row">${ic(i, c)}<div class="tx"><div class="nm">${esc(nm)}</div>${sb ? `<div class="sb">${esc(sb)}</div>` : ''}</div>${vl ? `<div class="vl">${esc(vl)}</div>` : ''}${nav ? chev : ''}</div>`;
+    const row = (i, c, nm, sb, vl, nav, vc) => `<div class="row">${ic(i, c)}<div class="tx"><div class="nm">${esc(nm)}</div>${sb ? `<div class="sb">${esc(sb)}</div>` : ''}</div>${vl ? `<div class="vl"${vc ? ` style="font-weight:600;color:color-mix(in srgb, ${vc} 55%, var(--primary-text-color))"` : ''}>${esc(vl)}</div>` : ''}${nav ? chev : ''}</div>`;
     const sw = (x) => `<div class="sw${x ? ' on' : ''}"><div></div></div>`;
     const swrow = (i, c, nm, sb, x) => `<div class="row">${ic(i, x ? c : C.grey)}<div class="tx"><div class="nm">${esc(nm)}</div>${sb ? `<div class="sb">${esc(sb)}</div>` : ''}</div>${sw(x)}</div>`;
     const date = (x) => { const d = x ? new Date(String(x).replace(' ', 'T')) : null; return d && !isNaN(d) ? d : null; };
@@ -242,8 +242,13 @@ ${FORCED}{.sw{box-sizing:border-box;border:1px solid ButtonText}.sw div{top:1px;
     const boot = () => !!window.elstarReboot;
     // The other repairs of Home Assistant: { title, bad }.
     const repairs = () => window.elstarRepairs || [];
+    // The air in a room: 0 good, 1 fair, 2 poor, by the worst of CO₂ (ppm) and PM2.5 (µg/m³). Undefined without a reading.
+    const air = (co2, pm) => {
+      const l = [[co2, 1000, 2000], [pm, 12, 35]].filter(([e]) => e && !isNaN(n(e, NaN))).map(([e, good, fair]) => (n(e, NaN) <= good ? 0 : n(e, NaN) <= fair ? 1 : 2));
+      return l.length ? Math.max(...l) : undefined;
+    };
     const pic = (e, size) => { const p = a(e, 'entity_picture'); return p ? `<img src="${esc(p)}" alt="" style="width:${size}px;height:${size}px;border-radius:50%;object-fit:cover;display:block">` : `<div style="width:${size}px;height:${size}px;border-radius:50%;background:${C.indigo};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600">${esc(name(e)[0])}</div>`; };
-    return { s, a, ok, n, on, open, low, charge, esc, num, deg, watt, pw, cap, day, hm, clock, today, part, steps, C, ic, chev, row, sw, swrow, date, days, ago, name, pic, release, versions, updating, progress, due, boot, repairs };
+    return { s, a, ok, n, on, open, low, charge, esc, num, deg, watt, pw, cap, day, hm, clock, today, part, steps, C, ic, chev, row, sw, swrow, date, days, ago, name, pic, release, versions, updating, progress, due, boot, repairs, air };
   };
 
   // Turns a function into a button-card JS template. The function only sees its arguments.
@@ -381,7 +386,7 @@ ${FORCED}{.sw{box-sizing:border-box;border:1px solid ButtonText}.sw div{top:1px;
         id: x.area_id, name: x.name, icon: /^[\w-]+:[\w-]+$/.test(x.icon || '') ? x.icon : 'mdi:sofa-outline', floor: x.floor_id, hash: `${ID}-${['lights', 'status', 'car'].includes(x.area_id) ? 'room-' : ''}${x.area_id}`, // a room can be called like one of our own pop-ups
         lights, members: all.filter((id) => members.has(id)), climate,
         temp: x.temperature_entity_id || sensor('temperature') || climate[0],
-        hum: x.humidity_entity_id || sensor('humidity'), co2: sensor('carbon_dioxide'),
+        hum: x.humidity_entity_id || sensor('humidity'), co2: sensor('carbon_dioxide'), pm: sensor('pm25'),
         covers: dom(e, 'cover'), fans: dom(e, 'fan'), media: dom(e, 'media_player'), scenes: dom(e, 'scene'),
         switches: [...dom(e, 'switch'), ...dom(e, 'input_boolean')], automations: dom(e, 'automation'), locks: dom(e, 'lock'), cameras: dom(e, 'camera'), openings: dom(e, 'binary_sensor').filter((id) => OPENING.includes(dc(id))),
       };
@@ -744,6 +749,8 @@ ${BOOK}{.bubble-pop-up{translate:none;inset-inline-start:auto!important;left:${H
         c: js((h, d) => {
           const val = (e) => (e.startsWith('climate.') ? parseFloat(h.a(e, 'current_temperature')) : h.n(e, NaN));
           const s = [d.temp && !isNaN(val(d.temp)) ? h.deg(val(d.temp)) : '', d.hum && h.ok(d.hum) ? `${h.num(h.n(d.hum), 0)}%` : ''].filter(Boolean);
+          const air = h.air(d.co2, d.pm);
+          if (air !== undefined) s.push(`${d.air} ${d.levels[air].toLowerCase()}`);
           if (d.lights) { const k = d.lights.filter((e) => h.on(e)).length; s.push(`${k} ${k === 1 ? d.one : d.many}`); }
           return `<div style="font-size:28px;font-weight:700;letter-spacing:-0.4px;line-height:34px;color:var(--primary-text-color)">${h.esc(d.title)}</div>${s.length ? `<div class="sb" style="font-size:15px;margin-top:2px">${s.join(' · ')}</div>` : ''}`;
         }, { title, ...sub.data }),
@@ -788,7 +795,11 @@ ${BOOK}{.bubble-pop-up{translate:none;inset-inline-start:auto!important;left:${H
         styles: { card: css({ background: look([v('amber'), '#747479'], pane(CELL, '78%')) }), name: css({ color: look(['#1C1C1E', '#FFFFFF'], 'var(--primary-text-color)') }) },
       };
     };
-    const sens = [...x.openings.map((e) => ({ e, k: 'open' })), ...(x.co2 ? [{ e: x.co2, k: 'co2' }] : [])];
+    // Auto, sleep and the like, for a fan or an air purifier that has them.
+    const fan = (id) => {
+      const speed = st(id).supported_features & 1, modes = (st(id).supported_features & 8) && st(id).preset_modes?.length;
+      return tile(id, { name: short(id), tap_action: { action: 'toggle' }, features: [...(speed || !modes ? [{ type: 'fan-speed' }] : []), ...(modes ? [{ type: 'fan-preset-modes', style: 'dropdown' }] : [])], features_position: modes ? 'bottom' : 'inline' });
+    };
     const cards = [];
     if (x.scenes.length) {
       const pills = [...x.scenes.map((id) => pillOf(short(id), { perform_action: 'scene.turn_on', target: { entity_id: id } }, id)),
@@ -800,15 +811,21 @@ ${BOOK}{.bubble-pop-up{translate:none;inset-inline-start:auto!important;left:${H
       });
     }
     if (x.cameras.length) cards.push(cap('cameras'), ...x.cameras.map((id) => cameraCard(id, t.offline, short(id))));
-    if (x.climate.length || x.temp || sens.length || x.fans.length) {
+    if (x.climate.length || x.temp || x.co2 || x.pm || x.openings.length || x.fans.length) {
       cards.push(cap('climate'), ...x.climate.map((id) => tile(id, { name: short(id), features: [{ type: 'target-temperature' }], features_position: st(id).target_temp_low != null ? 'bottom' : 'inline' })));
-      if (sens.length) {
-        cards.push(group(sens.map(({ e, k }) => rowOf((h, d) => (d.k === 'co2'
-          ? h.row('mdi:molecule-co2', h.n(d.e, 0) > 1200 ? h.C.orange : h.C.grey, 'CO₂', '', h.ok(d.e) ? `${h.num(h.n(d.e), 0)} ppm` : '–', false)
-          : h.row(h.on(d.e) ? 'mdi:door-open' : 'mdi:door-closed', h.on(d.e) ? h.C.orange : h.C.grey, d.nm, '', h.ok(d.e) ? (h.on(d.e) ? d.o : d.c) : d.u, false)),
-        { e, k, nm: short(e), o: t.open.toLowerCase(), c: t.closed, u: t.unknown }, { action: 'more-info', entity: e })), 'thp'));
+      if (x.co2 || x.pm) {
+        cards.push(group([rowOf((h, d) => {
+          const a = h.air(d.co2, d.pm), c = a === undefined ? h.C.grey : [h.C.green, h.C.amber, h.C.orange][a];
+          const of = (e, name, unit) => (e ? `${name} ${h.ok(e) ? `${h.num(h.n(e), 0)}${d.co2 && d.pm ? '' : ` ${unit}`}` : '–'}` : ''); // two readings with their units don't fit on a phone
+          return h.row('mdi:air-filter', c, d.nm, [of(d.co2, 'CO₂', 'ppm'), of(d.pm, d.pm25, 'µg/m³')].filter(Boolean).join(' · '),
+            a === undefined ? d.u : d.levels[a], false, a === undefined ? '' : c);
+        }, { co2: x.co2, pm: x.pm, nm: t.air, pm25: t.pm25, levels: t.air_levels, u: t.unknown }, { action: 'more-info', entity: x.co2 || x.pm })], 'thp'));
       }
-      cards.push(...x.fans.map((id) => tile(id, { name: short(id), tap_action: { action: 'toggle' }, features: [{ type: 'fan-speed' }], features_position: 'inline' })), ...tempChart(c, x.temp, x.climate[0]));
+      if (x.openings.length) {
+        cards.push(group(x.openings.map((e) => rowOf((h, d) => h.row(h.on(d.e) ? 'mdi:door-open' : 'mdi:door-closed', h.on(d.e) ? h.C.orange : h.C.grey, d.nm, '', h.ok(d.e) ? (h.on(d.e) ? d.o : d.c) : d.u, false),
+          { e, nm: short(e), o: t.open.toLowerCase(), c: t.closed, u: t.unknown }, { action: 'more-info', entity: e })), 'thp'));
+      }
+      cards.push(...x.fans.map(fan), ...tempChart(c, x.temp, x.climate[0]));
     }
     if (x.lights.length) cards.push(cap('lights'), ...x.lights.map(light), ...pair(x.members.map((id) => ({ ...tile(id, { name: short(id), color: 'amber', tap_action: { action: 'toggle' } }), grid_options: undefined }))));
     if (x.covers.length) cards.push(cap('covers'), ...x.covers.map((id) => tile(id, { name: short(id), features: [{ type: 'cover-open-close' }], features_position: 'inline' })));
@@ -821,7 +838,7 @@ ${BOOK}{.bubble-pop-up{translate:none;inset-inline-start:auto!important;left:${H
       if (rows.length) cards.push(group(rows, 'thp'));
     }
     if (x.automations.length) cards.push(cap('automations'), group(x.automations.map((id) => switchRow(id, short(id), 'mdi:robot-outline', 'indigo')), 'thp'));
-    return popup(x.hash, x.name, { data: { temp: x.temp, hum: x.hum } }, cards, desktop, t.close);
+    return popup(x.hash, x.name, { data: { temp: x.temp, hum: x.hum, co2: x.co2, pm: x.pm, air: t.air_in, levels: t.air_levels } }, cards, desktop, t.close);
   };
 
   const lightsPopup = (c) => {

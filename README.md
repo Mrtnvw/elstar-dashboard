@@ -121,6 +121,15 @@ A view that has nothing to show is left out, so without a calendar there is no c
 
 Tap a room to open it. You see its scenes, climate, windows, lights, blinds, media, devices and automations. The scene you chose last stays lit.
 
+A room with a sensor for CO₂ or particles (PM2.5) says whether the air is good, fair or poor. The worst of the two counts:
+
+| | Good | Fair | Poor |
+| --- | --- | --- | --- |
+| CO₂ | up to 1000 ppm | up to 2000 ppm | above 2000 ppm |
+| PM2.5 | up to 12 µg/m³ | up to 35 µg/m³ | above 35 µg/m³ |
+
+A fan or air purifier is there too, with its speeds and modes when it has them.
+
 ![A room on a large screen](images/desktop-room.webp)
 
 ![Energy on a large screen in dark](images/desktop-energy.webp)
