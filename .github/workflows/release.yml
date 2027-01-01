@@ -1,8 +1,9 @@
 # A new version number at the top of CHANGELOG.md, pushed to main, becomes a release.
+# A version such as 0.3.0-beta.1, pushed to the branch beta, becomes a pre-release: the Marketplace only offers it to people who ask for it.
 name: Release
 on:
   push:
-    branches: [main]
+    branches: [main, beta]
     paths: [CHANGELOG.md]
   workflow_dispatch:
 permissions:
@@ -21,9 +22,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version=$(grep -m1 -oP '^## \K[0-9]+\.[0-9]+\.[0-9]+' CHANGELOG.md)
+          version=$(grep -m1 -oP '^## \K[0-9]+\.[0-9]+\.[0-9]+(-beta\.[0-9]+)?' CHANGELOG.md)
+          case "$GITHUB_REF_NAME:$version" in
+            main:*-beta.*) echo "$version belongs on the branch beta"; exit 1 ;;
+            beta:*-beta.*) kind="--prerelease --latest=false" ;;
+            main:*) kind="--latest" ;;
+            *) echo "No beta version at the top of the changelog"; exit 0 ;;
+          esac
           if gh release view "v$version" >/dev/null 2>&1; then echo "v$version already exists"; exit 0; fi
           awk '/^## /{n++; next} n==1' CHANGELOG.md > notes.md
           node --check dist/elstar-dashboard.js
           grep -q "VERSION = '$version'" dist/elstar-dashboard.js || { echo "VERSION in the script differs from the changelog"; exit 1; }
-          gh release create "v$version" --title "v$version" --notes-file notes.md --target "$GITHUB_SHA" dist/elstar-dashboard.js
+          gh release create "v$version" --title "v$version" --notes-file notes.md --target "$GITHUB_SHA" $kind dist/elstar-dashboard.js
