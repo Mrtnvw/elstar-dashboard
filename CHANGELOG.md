@@ -1,13 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.3.0-beta.1
 
 New:
 
 - You choose the tabs at the bottom of the phone version. Home and More stay, the three in between are up to you, in your own order. Anything else is a row under More. Without a choice the bar stays as it was. Thanks to MarkdeBruijn80 for the idea ([#5](https://github.com/Mrtnvw/elstar-dashboard/pull/5)).
 - Choose your cameras in the settings and they get a view of their own, on a phone and on a large screen. A camera that belongs to an area is also in the pop-up of that room, without a setting. The name stands below the picture, so nothing covers what the camera sees, and next to it you see when the picture was taken if the camera tells ([#6](https://github.com/Mrtnvw/elstar-dashboard/issues/6)).
 - A tap on a camera of the integration Anker eufy Home Security opens a pop-up with the live picture and a button to talk, for the models that can. It stops after two minutes to save the battery. Other cameras open in Home Assistant's own window.
-- Recordings: fill in the folder where your cameras save their clips, and the Cameras view has a row **Recordings**. It lists the clips per day and plays them there.
+- Recordings: fill in the folder where your cameras save their clips, and the Cameras view has a row **Recordings**. It lists the clips per day and plays them there. The folder needs a folder for every camera, and the name of a clip has to start with its date and time, as the eufy integration does it.
 - When someone rings the doorbell, its camera appears at the top of the home view for two minutes, or until you close it. Elstar finds the doorbell by itself when Home Assistant knows it as one, and you can also choose a button and a camera in the settings.
 - Your electric car can be a tab on the phone, with a view of its own.
 - On a phone, your own views from `extra_views` are a row under More or a tab, and they have the tab bar. In kiosk mode you couldn't reach them.

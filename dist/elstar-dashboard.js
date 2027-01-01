@@ -11,7 +11,7 @@
 (() => {
   'use strict';
 
-  const VERSION = '0.2.1';
+  const VERSION = '0.3.0-beta.1';
   const NAME = 'Elstar';
   const ID = 'elstar';
   const DOCS = 'https://github.com/Mrtnvw/elstar-dashboard';
