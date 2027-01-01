@@ -1996,7 +1996,7 @@ button{position:relative;flex:0 0 32px;height:32px;border:0;border-radius:50%;pa
   // ---------------------------------------------------------------- text that follows the clock
   // The room under the tab bar. It also makes the view around it fit the phone version: the parts of a view are as far apart
   // as the cards in them, and two columns stand in the middle of the screen, so the fold of a phone runs between them.
-  // In a view of your own it only keeps the tab bar in place.
+  // In a view of your own it only keeps the tab bar where it is in the other views.
   class Foot extends HTMLElement {
     setConfig(config) { this._own = config.own; this.style.cssText = 'display:block;height:90px'; }
     getCardSize() { return 2; }
@@ -2017,9 +2017,9 @@ button{position:relative;flex:0 0 32px;height:32px;border:0;border-radius:50%;pa
         const start = menu ? `${Math.round(left)}px` : inset('left');
         // Beside the menu of Home Assistant the columns can't be in the middle, but the tab bar stays above them.
         const most = `max(${inset('left')}, ${inset('right')})`;
-        if (!this._own) pad(most, most);
-        const two = !this._own && !menu && width - 2 * parseFloat(look.paddingLeft) >= 2 * MIN + 3 * (parseFloat(look.getPropertyValue('--ha-view-sections-column-gap')) || 32);
-        if (!two && !this._own) pad('', '');
+        pad(most, most);
+        const two = !menu && width - 2 * parseFloat(look.paddingLeft) >= 2 * MIN + 3 * (parseFloat(look.getPropertyValue('--ha-view-sections-column-gap')) || 32);
+        if (!two || this._own) pad('', '');
         keep(two ? most : menu ? start : '', two ? most : '');
       };
       (this._seen = new ResizeObserver(fit)).observe(box);
