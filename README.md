@@ -114,7 +114,7 @@ The dashboard is built again every time you open it, so a new lamp appears by it
 | **Home** | Greeting and weather, who is home, power, temperature and lights, what is on now, status, climate, today and tomorrow in your calendar and your rooms |
 | **Energy** | Where your power comes from and goes to at this moment, today's totals, what uses the most, and a graph of the last 24 hours |
 | **Climate** | Every thermostat, the temperature and humidity in the other rooms, and a graph |
-| **Calendar** | The next two weeks from all your calendars, and your to-do lists, by due date or in your own order |
+| **Calendar** | The next two weeks from all your calendars, and your to-do lists, by due date or in the order of the list itself |
 | **More** | All lights, status, automations, your own modes such as Holiday, and maintenance, with a direct way to the updates and the open repairs of Home Assistant, and a note when something needs a restart. **Home** then has a row to restart as well |
 
 A view that has nothing to show is left out, so without a calendar there is no calendar tab.
@@ -136,7 +136,7 @@ A fan or air purifier is there too, with its speeds and modes when it has them.
 
 ![Elstar Mobile in dark: home, a room, calendar and more](images/phone-dark.webp)
 
-![Someone at the door, the Cameras view, a room with its camera and More](images/phone-cameras.webp)
+![Someone at the door, the Cameras view, a room with its camera and the recordings](images/phone-cameras.webp)
 
 ![Elstar Mobile on an open iPhone Duo and on an iPhone on its side](images/phone-wide.webp)
 
@@ -186,10 +186,11 @@ Under **More > Dashboard settings** you change the dashboard without any code. E
 | Electricity price | `price_entity` | not shown |
 | Calendars | `calendars` | all of them |
 | To-do lists | `todo` | all of them |
-| Order of to-do lists: by due date (`due`) or your own order (`own`) | `todo_order` | `due` |
+| Order of to-do lists: by due date (`due`) or the list's own order (`own`) | `todo_order` | `due` |
 | Switches to show as modes under More | `modes` | none |
 | People | `people` | everyone with a tracked device |
 | Cameras | `cameras` | none |
+| Folder with recordings | `recordings` | not shown, see [below](#live-picture-and-recordings) |
 | Doorbell | `doorbell` | found by itself, see [below](#doorbell) |
 | Tabs on the phone, three at most | `tabs` | Energy, Climate and Calendar |
 | Number of room tiles | `room_tiles` | 4 |
@@ -208,13 +209,28 @@ On a phone, Home and More are always in the bar at the bottom. You choose the th
 
 A camera that belongs to an area is in the pop-up of that room by itself. The picture only loads while the pop-up is open. Don't want it there? Add the camera to **Entities to hide**.
 
-Choose your cameras under **Cameras** and they get a view of their own too. You can then pick that view as a tab. Views you add yourself through `extra_views` can be a tab too, if they have a `path` of letters, digits and dashes. A view of the type `panel` can't.
+Choose your cameras under **Cameras** and they get a view of their own too. You can then pick that view as a tab. Below a picture you see when it was taken, if the camera tells. Views you add yourself through `extra_views` can be a tab too, if they have a `path` of letters, digits and dashes. A view of the type `panel` can't.
 
 ```yaml
 strategy:
   type: custom:elstar
   cameras: [camera.front_door, camera.garden]
-  tabs: [cameras, energy, calendar]     # also: climate, or the path of your own view
+  tabs: [cameras, energy, calendar]     # also: climate, car, or the path of your own view
+```
+
+### Live picture and recordings
+
+Tap a camera for its live picture. Most cameras open in Home Assistant's own window. Cameras of the integration [Anker eufy Home Security](https://github.com/alaraun/homeassistant-eufy-home-security) open in a pop-up of Elstar with a button to talk, for the models that can. The camera only sends while that pop-up is open, and stops after two minutes to save its battery. Talking needs an `https` address, because a browser doesn't give the microphone to a page without one.
+
+Does your camera save clips in Home Assistant's media folder? Fill in that folder at **Folder with recordings**, and the Cameras view has a row **Recordings**. You see the clips per day, pick a camera and play them in the same list. Elstar only reads the folder; it doesn't record and doesn't delete anything.
+
+It works for a folder with a folder for every camera in it, and clips whose names start with the date and time, such as `2027-01-31_18-05-00_Garden_motion.mp4`. The integration for eufy saves them like that in `eufy_home_security`.
+
+```yaml
+strategy:
+  type: custom:elstar
+  cameras: [camera.front_door, camera.garden]
+  recordings: eufy_home_security        # in My media, or a full media-source:// address
 ```
 
 ### Doorbell
@@ -256,7 +272,7 @@ This was tested in a browser at the size of the ThinkSmart View with Kiosk Satel
 
 ### Your electric car
 
-Do you charge at home? Choose the sensors of your car and charger under **Electric car** in the settings. You then get a row on the Energy view and under More, and on the home page while the car is plugged in. Tap it for the battery, the charging plan and the settings. Everything is optional, as long as there is a battery or a charger.
+Do you charge at home? Choose the sensors of your car and charger under **Electric car** in the settings. You then get a row on the Energy view and under More, and on the home page while the car is plugged in. Tap it for the battery, the charging plan and the settings. You can also pick **Car** as a tab on the phone: it then has a view of its own, and the row under More goes away. Everything is optional, as long as there is a battery or a charger.
 
 ```yaml
 strategy:

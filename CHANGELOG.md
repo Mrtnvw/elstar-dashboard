@@ -5,8 +5,11 @@
 New:
 
 - You choose the tabs at the bottom of the phone version. Home and More stay, the three in between are up to you, in your own order. Anything else is a row under More. Without a choice the bar stays as it was. Thanks to MarkdeBruijn80 for the idea ([#5](https://github.com/Mrtnvw/elstar-dashboard/pull/5)).
-- Choose your cameras in the settings and they get a view of their own, on a phone and on a large screen. A camera that belongs to an area is also in the pop-up of that room, without a setting. The name stands below the picture, so nothing covers what the camera sees ([#6](https://github.com/Mrtnvw/elstar-dashboard/issues/6)).
+- Choose your cameras in the settings and they get a view of their own, on a phone and on a large screen. A camera that belongs to an area is also in the pop-up of that room, without a setting. The name stands below the picture, so nothing covers what the camera sees, and next to it you see when the picture was taken if the camera tells ([#6](https://github.com/Mrtnvw/elstar-dashboard/issues/6)).
+- A tap on a camera of the integration Anker eufy Home Security opens a pop-up with the live picture and a button to talk, for the models that can. It stops after two minutes to save the battery. Other cameras open in Home Assistant's own window.
+- Recordings: fill in the folder where your cameras save their clips, and the Cameras view has a row **Recordings**. It lists the clips per day and plays them there.
 - When someone rings the doorbell, its camera appears at the top of the home view for two minutes, or until you close it. Elstar finds the doorbell by itself when Home Assistant knows it as one, and you can also choose a button and a camera in the settings.
+- Your electric car can be a tab on the phone, with a view of its own.
 - On a phone, your own views from `extra_views` are a row under More or a tab, and they have the tab bar. In kiosk mode you couldn't reach them.
 - Made to fit the iPhone Duo. Open, the phone version has two columns with the fold between them. Closed, the tab bar and pop-ups stay clear of the strip with the clock and the camera, which covered the More tab and the buttons on the right.
 - A phone on its side has a layout of its own. The tab bar is lower, with the name next to the icon, most iPhones have two columns, and pop-ups use nearly the whole height. Upright nothing changes.
@@ -18,7 +21,8 @@ New:
 
 Changed:
 
-- To-do lists are sorted by due date, with the earliest on top and tasks without a date at the bottom. Would you rather drag tasks into your own order, as before? Choose **Your own order** under **Order of to-do lists** in the settings. Lists that don't support due dates, such as the shopping list of Home Assistant, keep their own order. Thanks to HaJoSa for the suggestion ([#4](https://github.com/Mrtnvw/elstar-dashboard/issues/4)).
+- To-do lists are sorted by due date, with the earliest on top and tasks without a date at the bottom. Would you rather drag tasks into your own order, as before? Choose **The list's own order** under **Order of to-do lists** in the settings. Lists that don't support due dates, such as the shopping list of Home Assistant, keep their own order. Thanks to HaJoSa for the suggestion ([#4](https://github.com/Mrtnvw/elstar-dashboard/issues/4)).
+- The settings are in groups that fold, such as **Rooms**, **Energy** and **Cameras and doorbell**. Nothing changes for what you filled in before.
 
 Fixed:
 

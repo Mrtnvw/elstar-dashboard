@@ -278,7 +278,7 @@ For a setting with two to four short options, all in view. The strip is 38 px hi
 
 ### Car
 
-A system card for one car. The row says what happens now or next: "Charging · 10.7 kW", "Charges from 02:15", or "Not plugged in". The icon is green while it charges, blue when a plan is waiting and grey otherwise. It is on the home page only while the car is plugged in. The pop-up starts with the battery, then the plan, then the settings. Without a battery sensor it starts with what the charger is doing. The bar is red under 20%, amber under 50% and green above that.
+A system card for one car. The row says what happens now or next: "Charging · 10.7 kW", "Charges from 02:15", or "Not plugged in". The icon is green while it charges, blue when a plan is waiting and grey otherwise. It is on the home page only while the car is plugged in. On a phone the car can also be a tab: that view has the same cards as the pop-up, as glass on the wallpaper, and the row under More is left out. The pop-up starts with the battery, then the plan, then the settings. Without a battery sensor it starts with what the charger is doing. The bar is red under 20%, amber under 50% and green above that.
 
 ### Controls
 
@@ -310,7 +310,17 @@ Floats 12 px from the edges, or from the strip a phone keeps for itself at the s
 
 ![Camera](images/camera.webp)
 
-The picture fills the card to its edges, and nothing lies on top of it: what matters may be at the bottom. Below it is a row with the name on the left, like any other row, and an arrow. A camera without a connection says "offline" there. The picture is a still that is renewed every ten seconds. The whole card is one button with the name of the camera, and it opens the live picture.
+The picture fills the card to its edges, and nothing lies on top of it: what matters may be at the bottom. Below it is a row with the name on the left, like any other row, and an arrow. On the right, in grey, stands when the picture was taken: a time today, a date before that. A camera without a connection says "offline" there, one that has no picture yet "No picture" with a crossed-out camera where the picture would be. Every picture is 16:9, whatever the camera sends; a taller one is cut off at the top and bottom, a little more at the top. The picture is a still that is renewed every ten seconds. The whole card is one button with the name of the camera, and it opens the live picture.
+
+On the Cameras view the cards stand in one grid under the title, so they line up. A phone has one column. Where there are two or three columns, two or four cameras stand in pairs and one camera is larger than a column.
+
+The pop-up with the live picture has the name of the camera as its title, the picture with its own buttons, and one grey line that says when it stops. It sends only while the pop-up is open.
+
+### Recordings
+
+![Recordings](images/recordings.webp)
+
+A list of clips per day: "Today", "Yesterday", then the day in full. A row has a teal circle with a play sign, the name of the camera, what it saw, and the time on the right. With more than one camera there are buttons above the list to choose one; the chosen one is blue with white text. A tap plays the clip below its row and stops the one that was playing. Thirty clips at a time, then a button for more. An empty folder, a folder that can't be read and a clip that won't play each have a line that says so.
 
 ### Doorbell
 

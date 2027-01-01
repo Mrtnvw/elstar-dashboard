@@ -108,7 +108,7 @@ Het dashboard wordt opnieuw opgebouwd elke keer dat je het opent, dus een nieuwe
 | **Thuis** | Begroeting en weer, wie er thuis is, stroom, temperatuur en lampen, wat nu aanstaat, status, klimaat, vandaag en morgen in je agenda en je kamers |
 | **Energie** | Waar je stroom op dit moment vandaan komt en heen gaat, de totalen van vandaag, wat het meeste gebruikt en een grafiek van de laatste 24 uur |
 | **Klimaat** | Elke thermostaat, de temperatuur en luchtvochtigheid in de andere kamers en een grafiek |
-| **Agenda** | De komende twee weken uit al je agenda's, en je takenlijsten, op einddatum of in je eigen volgorde |
+| **Agenda** | De komende twee weken uit al je agenda's, en je takenlijsten, op einddatum of in de volgorde van de lijst zelf |
 | **Meer** | Alle lampen, status, automatiseringen, je eigen modi zoals Vakantie, en onderhoud, met een directe weg naar de updates en de openstaande reparaties van Home Assistant, en een melding als er een herstart nodig is. Op **Thuis** staat dan ook een rij om te herstarten |
 
 Een scherm dat niets te tonen heeft, wordt weggelaten. Zonder agenda is er dus geen tab Agenda.
@@ -130,7 +130,7 @@ Een ventilator of luchtreiniger staat er ook bij, met de snelheden en standen di
 
 ![Elstar Mobile in donker: thuis, een kamer, agenda en meer](images/phone-dark.webp)
 
-![Iemand aan de deur, het scherm Camera's, een kamer met zijn camera en Meer](images/phone-cameras.webp)
+![Iemand aan de deur, het scherm Camera's, een kamer met zijn camera en de opnames](images/phone-cameras.webp)
 
 ![Elstar Mobile op een open iPhone Duo en op een gekantelde iPhone](images/phone-wide.webp)
 
@@ -180,10 +180,11 @@ Onder **Meer > Dashboard instellen** pas je het dashboard aan zonder code. Alles
 | Stroomprijs | `price_entity` | niet getoond |
 | Agenda's | `calendars` | allemaal |
 | Takenlijsten | `todo` | allemaal |
-| Volgorde van takenlijsten: op einddatum (`due`) of eigen volgorde (`own`) | `todo_order` | `due` |
+| Volgorde van takenlijsten: op einddatum (`due`) of volgorde van de lijst zelf (`own`) | `todo_order` | `due` |
 | Schakelaars die als modus onder Meer staan | `modes` | geen |
 | Mensen | `people` | iedereen met een gevolgd apparaat |
 | Camera's | `cameras` | geen |
+| Map met opnames | `recordings` | niet getoond, zie [hieronder](#livebeeld-en-opnames) |
 | Deurbel | `doorbell` | vindt Elstar zelf, zie [hieronder](#deurbel) |
 | Tabs op de telefoon, hoogstens drie | `tabs` | Energie, Klimaat en Agenda |
 | Aantal kamertegels | `room_tiles` | 4 |
@@ -202,13 +203,28 @@ Op een telefoon staan Thuis en Meer altijd in de balk onderaan. De drie tabs daa
 
 Een camera die bij een ruimte hoort, staat vanzelf in de pop-up van die kamer. Het beeld laadt alleen als de pop-up open is. Wil je dat niet? Zet de camera bij **Entiteiten verbergen**.
 
-Kies je camera's onder **Camera's** en ze krijgen ook een eigen scherm. Dat scherm kun je daarna als tab kiezen. Schermen die je zelf toevoegt met `extra_views` kunnen ook een tab zijn, als ze een `path` hebben van letters, cijfers en streepjes. Een scherm van het type `panel` kan dat niet.
+Kies je camera's onder **Camera's** en ze krijgen ook een eigen scherm. Dat scherm kun je daarna als tab kiezen. Onder een beeld staat van wanneer het is, als de camera dat doorgeeft. Schermen die je zelf toevoegt met `extra_views` kunnen ook een tab zijn, als ze een `path` hebben van letters, cijfers en streepjes. Een scherm van het type `panel` kan dat niet.
 
 ```yaml
 strategy:
   type: custom:elstar
   cameras: [camera.voordeur, camera.tuin]
-  tabs: [cameras, energy, calendar]     # ook: climate, of het path van je eigen scherm
+  tabs: [cameras, energy, calendar]     # ook: climate, car, of het path van je eigen scherm
+```
+
+### Livebeeld en opnames
+
+Tik op een camera voor het livebeeld. De meeste camera's openen in het venster van Home Assistant zelf. Camera's van de integratie [Anker eufy Home Security](https://github.com/alaraun/homeassistant-eufy-home-security) openen in een pop-up van Elstar met een knop om te praten, bij de modellen die dat kunnen. De camera zendt alleen zolang die pop-up open is, en stopt na twee minuten om de accu te sparen. Praten vraagt een `https`-adres, want zonder geeft een browser de microfoon niet vrij.
+
+Bewaart je camera filmpjes in de mediamap van Home Assistant? Vul die map in bij **Map met opnames**, en onder Camera's staat een rij **Opnames**. Je ziet de filmpjes per dag, kiest een camera en speelt ze af in dezelfde lijst. Elstar leest de map alleen. Opnemen en opruimen doet het niet.
+
+Het werkt met een map waarin elke camera een eigen map heeft, en met filmpjes waarvan de naam begint met de datum en tijd, zoals `2027-01-31_18-05-00_Tuin_motion.mp4`. De integratie voor eufy bewaart ze zo in `eufy_home_security`.
+
+```yaml
+strategy:
+  type: custom:elstar
+  cameras: [camera.voordeur, camera.tuin]
+  recordings: eufy_home_security        # in Mijn media, of een volledig media-source://-adres
 ```
 
 ### Deurbel
@@ -250,7 +266,7 @@ Dit is getest in een browser op de maat van de ThinkSmart View, met de scripts v
 
 ### Je elektrische auto
 
-Laad je thuis? Kies de sensoren van je auto en laadpaal onder **Elektrische auto** in de instellingen. Je krijgt dan een rij op Energie en onder Meer, en op het scherm Thuis zolang de auto is aangesloten. Tik erop voor de accu, het laadplan en de instellingen. Alles is optioneel, zolang er een accu of een laadpaal is.
+Laad je thuis? Kies de sensoren van je auto en laadpaal onder **Elektrische auto** in de instellingen. Je krijgt dan een rij op Energie en onder Meer, en op het scherm Thuis zolang de auto is aangesloten. Tik erop voor de accu, het laadplan en de instellingen. Je kunt **Auto** ook als tab op de telefoon kiezen: dan heeft de auto een eigen scherm en vervalt de rij onder Meer. Alles is optioneel, zolang er een accu of een laadpaal is.
 
 ```yaml
 strategy:
