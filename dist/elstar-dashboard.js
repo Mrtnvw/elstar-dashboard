@@ -763,7 +763,7 @@ ${BOOK}{.bubble-pop-up{translate:none;inset-inline-start:auto!important;left:${H
   const tile = (entity, more = {}) => ({ type: 'tile', entity, grid_options: { columns: 'full' }, ...(SWITCHES.includes(entity.split('.')[0]) ? {} : { icon_tap_action: more.tap_action || { action: 'more-info' } }), ...more });
   const pair = (list) => (list.length ? [{ type: 'grid', columns: 2, square: false, cards: list, grid_options: { columns: 'full' } }] : []);
 
-  const cameraCard = (e, name) => glass({ type: 'picture-entity', entity: e, camera_view: 'auto', show_state: false, ...(name ? { name } : {}) });
+  const cameraCard = (e, offline, name) => glass({ type: `custom:${ID}-camera`, entity: e, offline, ...(name ? { name } : {}) });
   const roomPopup = (c, x) => {
     const { hass, t, desktop } = c, st = (id) => hass.states[id]?.attributes || {};
     const cap = (k) => caption(t[k]);
@@ -797,7 +797,7 @@ ${BOOK}{.bubble-pop-up{translate:none;inset-inline-start:auto!important;left:${H
         custom_fields: Object.fromEntries(pills.map((card, i) => [`p${i}`, { card }])),
       });
     }
-    if (x.cameras.length) cards.push(cap('cameras'), ...x.cameras.map((id) => cameraCard(id, short(id))));
+    if (x.cameras.length) cards.push(cap('cameras'), ...x.cameras.map((id) => cameraCard(id, t.offline, short(id))));
     if (x.climate.length || x.temp || sens.length || x.fans.length) {
       cards.push(cap('climate'), ...x.climate.map((id) => tile(id, { name: short(id), features: [{ type: 'target-temperature' }], features_position: st(id).target_temp_low != null ? 'bottom' : 'inline' })));
       if (sens.length) {
@@ -1156,7 +1156,7 @@ ${BOOK}{.bubble-pop-up{translate:none;inset-inline-start:auto!important;left:${H
     },
     cameras: (c) => { // side by side on a large screen, in two halves on a phone, so they keep their order when they stand one below the other
       const n = c.cams.length, half = Math.ceil(n / 2), out = Array.from({ length: Math.min(c.desktop ? 3 : 2, n) }, () => []);
-      c.cams.forEach((e, i) => out[c.desktop ? i % out.length : Math.floor(i / half)].push(cameraCard(e)));
+      c.cams.forEach((e, i) => out[c.desktop ? i % out.length : Math.floor(i / half)].push(cameraCard(e, c.t.offline)));
       out[0].unshift(title(c, 'cameras'));
       return out;
     },
@@ -1943,6 +1943,43 @@ ${PANE}#in{--ha-card-background:transparent;--ha-card-border-width:0px;--ha-card
   }
   Glass.seen = new Set();
 
+  // ---------------------------------------------------------------- camera
+  // Nothing lies on top of the picture: the name stands in a row below it. The whole card is one button that opens the live picture.
+  class Camera extends HTMLElement {
+    setConfig(config) {
+      if (!config?.entity) throw new Error('entity is required');
+      this._config = config;
+      const root = this.shadowRoot || this.attachShadow({ mode: 'open' });
+      root.innerHTML = `<style>:host{display:block}${CSS}.box{cursor:pointer;border-radius:20px;outline:none}.box:focus-visible{outline:2px solid ${v('blue')};outline-offset:-3px}
+.row{padding:11px 14px 12px 16px;box-sizing:border-box}.chev{margin-left:-2px}#cam{--ha-card-border-radius:0px;min-height:120px}</style><div class="box" role="button" tabindex="0"><div id="cam" inert></div><div class="row"><div class="tx"><div class="nm"></div></div><div class="vl"></div><ha-icon class="chev" icon="mdi:chevron-right"></ha-icon></div></div>`;
+      const box = root.querySelector('.box'), open = () => this.dispatchEvent(new CustomEvent('hass-more-info', { detail: { entityId: config.entity }, bubbles: true, composed: true }));
+      box.addEventListener('click', open);
+      box.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); open(); } });
+      this._card = null;
+      this._say();
+      this._build(config);
+    }
+    set hass(hass) { this._hass = hass; if (this._card) this._card.hass = hass; this._say(); }
+    get hass() { return this._hass; }
+    getCardSize() { return 5; }
+    _say() {
+      if (!this._hass || !this._config) return;
+      const x = this._hass.states[this._config.entity], off = !x || x.state === 'unavailable', q = (k) => this.shadowRoot.querySelector(k);
+      const name = String(this._config.name || x?.attributes.friendly_name || this._config.entity), late = off ? this._config.offline || '' : '';
+      q('.nm').textContent = name;
+      q('.vl').textContent = late;
+      q('.box').setAttribute('aria-label', [name, late].filter(Boolean).join(', '));
+    }
+    async _build(config) {
+      const make = (await window.loadCardHelpers()).createCardElement;
+      if (this._config !== config) return;
+      const el = make({ type: 'picture-entity', entity: config.entity, camera_view: 'auto', show_state: false, show_name: false });
+      if (this._hass) el.hass = this._hass;
+      this.shadowRoot.getElementById('cam').replaceChildren(el);
+      this._card = el;
+    }
+  }
+
   // ---------------------------------------------------------------- doorbell
   // Someone rings: the camera of the doorbell stands at the top of Home for two minutes, or until you close it. The rest of the time the card takes no room.
   class Bell extends HTMLElement {
@@ -2287,6 +2324,7 @@ button{position:relative;flex:0 0 32px;height:32px;border:0;border-radius:50%;pa
   if (!customElements.get(`${ID}-strategy-editor`)) { startHold(); startMotion(); startActions(); startSidebar(); startPanel(); startKeys(); }
   define(`${ID}-glass`, Glass);
   define(`${ID}-bell`, Bell);
+  define(`${ID}-camera`, Camera);
   define(`${ID}-agenda`, Agenda);
   define(`${ID}-time`, Time);
   define(`${ID}-foot`, Foot);
