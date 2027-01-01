@@ -16,7 +16,7 @@ New:
 
 Changed:
 
-- To-do lists are sorted by due date, with the earliest on top and tasks without a date at the bottom. You can't drag tasks into your own order in those lists any more. Lists that don't support due dates, such as the shopping list of Home Assistant, keep their own order. Thanks to HaJoSa for the suggestion ([#4](https://github.com/Mrtnvw/elstar-dashboard/issues/4)).
+- To-do lists are sorted by due date, with the earliest on top and tasks without a date at the bottom. Would you rather drag tasks into your own order, as before? Choose **Your own order** under **Order of to-do lists** in the settings. Lists that don't support due dates, such as the shopping list of Home Assistant, keep their own order. Thanks to HaJoSa for the suggestion ([#4](https://github.com/Mrtnvw/elstar-dashboard/issues/4)).
 
 Fixed:
 

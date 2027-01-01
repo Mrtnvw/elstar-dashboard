@@ -108,7 +108,7 @@ Het dashboard wordt opnieuw opgebouwd elke keer dat je het opent, dus een nieuwe
 | **Thuis** | Begroeting en weer, wie er thuis is, stroom, temperatuur en lampen, wat nu aanstaat, status, klimaat, vandaag en morgen in je agenda en je kamers |
 | **Energie** | Waar je stroom op dit moment vandaan komt en heen gaat, de totalen van vandaag, wat het meeste gebruikt en een grafiek van de laatste 24 uur |
 | **Klimaat** | Elke thermostaat, de temperatuur en luchtvochtigheid in de andere kamers en een grafiek |
-| **Agenda** | De komende twee weken uit al je agenda's, en je takenlijsten, op einddatum gesorteerd |
+| **Agenda** | De komende twee weken uit al je agenda's, en je takenlijsten, op einddatum of in je eigen volgorde |
 | **Meer** | Alle lampen, status, automatiseringen, je eigen modi zoals Vakantie, en onderhoud, met een directe weg naar de updates en een melding als er daarna een herstart nodig is. Op **Thuis** staat dan ook een rij om te herstarten |
 
 Een scherm dat niets te tonen heeft, wordt weggelaten. Zonder agenda is er dus geen tab Agenda.
@@ -165,6 +165,7 @@ Onder **Meer > Dashboard instellen** pas je het dashboard aan zonder code. Alles
 | Stroomprijs | `price_entity` | niet getoond |
 | Agenda's | `calendars` | allemaal |
 | Takenlijsten | `todo` | allemaal |
+| Volgorde van takenlijsten: op einddatum (`due`) of eigen volgorde (`own`) | `todo_order` | `due` |
 | Schakelaars die als modus onder Meer staan | `modes` | geen |
 | Mensen | `people` | iedereen met een gevolgd apparaat |
 | Camera's | `cameras` | geen |
