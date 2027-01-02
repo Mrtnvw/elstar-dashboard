@@ -281,6 +281,7 @@ strategy:
     departure: input_datetime.car_departure
     start: input_datetime.charge_start    # het plan, ook een sensor met een tijd
     end: input_datetime.charge_end
+    waiting: binary_sensor.waiting_for_prices  # aan zolang het plan op nieuwe prijzen wacht
     refresh: script.car_refresh           # vraagt de auto om nieuwe gegevens
 ```
 

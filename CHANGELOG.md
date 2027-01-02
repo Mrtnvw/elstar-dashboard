@@ -10,6 +10,7 @@ New:
 - Recordings: fill in the folder where your cameras save their clips, and the Cameras view has a row **Recordings**. It lists the clips per day and plays them there. The folder needs a folder for every camera, and the name of a clip has to start with its date and time, as the eufy integration does it.
 - When someone rings the doorbell, its camera appears at the top of the home view for two minutes, or until you close it. Elstar finds the doorbell by itself when Home Assistant knows it as one, and you can also choose a button and a camera in the settings.
 - Your electric car can be a tab on the phone, with a view of its own.
+- Does your own charging plan wait until the electricity prices of tomorrow are known? Choose a sensor that is on during that time under **Electric car**. The car card then says **Waiting for new prices**, with the time charging will probably start. Elstar doesn't control the charger.
 - On a phone, your own views from `extra_views` are a row under More or a tab, and they have the tab bar. In kiosk mode you couldn't reach them.
 - Made to fit the iPhone Duo. Open, the phone version has two columns with the fold between them. Closed, the tab bar and pop-ups stay clear of the strip with the clock and the camera, which covered the More tab and the buttons on the right.
 - A phone on its side has a layout of its own. The tab bar is lower, with the name next to the icon, most iPhones have two columns, and pop-ups use nearly the whole height. Upright nothing changes.

@@ -278,7 +278,7 @@ For a setting with two to four short options, all in view. The strip is 38 px hi
 
 ### Car
 
-A system card for one car. The row says what happens now or next: "Charging · 10.7 kW", "Charges from 02:15", or "Not plugged in". The icon is green while it charges, blue when a plan is waiting and grey otherwise. It is on the home page only while the car is plugged in. On a phone the car can also be a tab: that view has the same cards as the pop-up, as glass on the wallpaper, and the row under More is left out. The pop-up starts with the battery, then the plan, then the settings. Without a battery sensor it starts with what the charger is doing. The bar is red under 20%, amber under 50% and green above that.
+A system card for one car. The row says what happens now or next: "Charging · 10.7 kW", "Charges from 02:15", or "Not plugged in". While the plan waits for the prices of tomorrow it says "Waiting for new prices", with "Probably charges from 01:15" below it. The icon is green while it charges, blue when a plan is waiting and grey otherwise. It is on the home page only while the car is plugged in. On a phone the car can also be a tab: that view has the same cards as the pop-up, as glass on the wallpaper, and the row under More is left out. The pop-up starts with the battery, then the plan, then the settings. Without a battery sensor it starts with what the charger is doing. The bar is red under 20%, amber under 50% and green above that.
 
 ### Controls
 
